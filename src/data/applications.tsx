@@ -258,6 +258,17 @@ const Applications: Application[] = [
     playStoreUrl: 'https://play.google.com/store/apps/details?id=com.airapport.idletowerbuilder',
   },
   {
+    title: 'Mix Monster',
+    description:
+      'Defeated by your archenemy, the Demon Castle lies in ruins. Swipe to merge identical monsters, evolve them into stronger creatures, and earn gold to rebuild your castle. A pixel-art 2048-style puzzle with no level limit, made by one developer in Japan.',
+    preview: require('./showcase/mixmonster.png'),
+    publishDate: new Date(2026, 9, 5),
+    tags: ['game', 'mobile'],
+    website: 'https://pixelart-game.blogspot.com',
+    appStoreUrl: 'https://apps.apple.com/app/id1096617170',
+    playStoreUrl: 'https://play.google.com/store/apps/details?id=com.toshi.mixmonster',
+  },
+  {
     title: 'Pink',
     description:
       'Can you make the screen pink in 50 levels? Each level has its own logic. The 6th part in the colour puzzle series. After yellow, red, black, blue and green, it\'s time to solve 50 new conundrums!',
@@ -266,6 +277,36 @@ const Applications: Application[] = [
     tags: ['game', 'mobile'],
     appStoreUrl: 'https://apps.apple.com/app/pink-game/id1548980409',
     playStoreUrl: 'https://play.google.com/store/apps/details?id=air.com.bartbonte.pink',
+  },
+  {
+    title: 'PPKP',
+    description:
+      'Suddenly the Monster Corps attacks and breaks the city. Be the hero who revives it while taking down monsters with just two buttons. Smash cars for building materials, eat at the restaurant to level up, and learn martial arts at the dojo. A pixel-art beat \'em up drawn and animated by one developer in Japan.',
+    preview: require('./showcase/ppkp.png'),
+    publishDate: new Date(2017, 5, 14),
+    tags: ['game', 'mobile'],
+    website: 'https://pixelart-game.blogspot.com',
+    appStoreUrl: 'https://apps.apple.com/app/id1151287237',
+  },
+  {
+    title: 'PPKP F',
+    description:
+      'A new two-button pixel-art beat \'em up for Android, based on PPKP. No in-app purchases, plus a new mini game. Fight monsters, eat to level up, and rebuild your ruined town shop by shop. Every frame is drawn and animated by hand by one developer in Japan.',
+    preview: require('./showcase/ppkp_f.png'),
+    publishDate: new Date(2026, 9, 2),
+    tags: ['game', 'mobile'],
+    website: 'https://pixelart-game.blogspot.com',
+    playStoreUrl: 'https://play.google.com/store/apps/details?id=com.toshi.ppkpf',
+  },
+  {
+    title: 'PPKP+',
+    description:
+      'The Apple Arcade edition of the two-button pixel-art beat \'em up. Punch through ten stages, eat to level up, rebuild the town and restore the map, then face the final boss. No ads, no in-app purchases, playable offline with Game Center achievements. Drawn and animated frame by frame by one developer in Japan.',
+    preview: require('./showcase/ppkp_plus.png'),
+    publishDate: new Date(2023, 4, 4),
+    tags: ['game', 'mobile'],
+    website: 'https://pixelart-game.blogspot.com',
+    appStoreUrl: 'https://apps.apple.com/us/app/ppkp/id6445910008?itscg=30200&itsct=arcade_box_details&app=arcade&mttnsubad=6445910008',
   },
   {
     title: 'Shapik: the Quest',
