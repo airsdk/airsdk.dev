@@ -268,6 +268,36 @@ const Applications: Application[] = [
     playStoreUrl: 'https://play.google.com/store/apps/details?id=air.com.bartbonte.pink',
   },
   {
+    title: 'PPKP',
+    description:
+      'Suddenly the Monster Corps attacks and breaks the city. Be the hero who revives it while taking down monsters with just two buttons. Smash cars for building materials, eat at the restaurant to level up, and learn martial arts at the dojo. A pixel-art beat \'em up drawn and animated by one developer in Japan.',
+    preview: require('./showcase/ppkp.jpg'),
+    publishDate: new Date(2017, 5, 14),
+    tags: ['game', 'mobile'],
+    website: 'https://pixelart-game.blogspot.com',
+    appStoreUrl: 'https://apps.apple.com/app/id1151287237',
+  },
+  {
+    title: 'PPKP F',
+    description:
+      'A new two-button pixel-art beat \'em up for Android, based on PPKP. No in-app purchases, plus a new mini game. Fight monsters, eat to level up, and rebuild your ruined town shop by shop. Every frame is drawn and animated by hand by one developer in Japan.',
+    preview: require('./showcase/ppkp_f.jpg'),
+    publishDate: new Date(2026, 9, 2),
+    tags: ['game', 'mobile'],
+    website: 'https://pixelart-game.blogspot.com',
+    playStoreUrl: 'https://play.google.com/store/apps/details?id=com.toshi.ppkpf',
+  },
+  {
+    title: 'PPKP+',
+    description:
+      'The Apple Arcade edition of the two-button pixel-art beat \'em up. Punch through ten stages, eat to level up, rebuild the town and restore the map, then face the final boss. No ads, no in-app purchases, playable offline with Game Center achievements. Drawn and animated frame by frame by one developer in Japan.',
+    preview: require('./showcase/ppkp_plus.jpg'),
+    publishDate: new Date(2023, 4, 4),
+    tags: ['game', 'mobile'],
+    website: 'https://pixelart-game.blogspot.com',
+    appStoreUrl: 'https://apps.apple.com/us/app/ppkp/id6445910008?itscg=30200&itsct=arcade_box_details&app=arcade&mttnsubad=6445910008',
+  },
+  {
     title: 'Shapik: the Quest',
     description:
       'This is a story of Shapik, traveling through magic forest in search of his missing sister. Explore a beautiful world, full of mystery, magic and danger and find your missing sister, solving puzzles on your way.',
