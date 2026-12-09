@@ -19,8 +19,6 @@ following:
 
 - JavaScript (AIR only)
 
-<!-- -->
-
 ## Loading SWF files and images with the Loader class
 
 You use the Loader class to load SWF files and images (JPG, GIF, or PNG files).

@@ -7,6 +7,13 @@ module.exports = {
     'Develop beautiful cross-platform applications from a single code base using the AIR SDK and ActionScript',
   url: 'https://airsdk.dev',
   baseUrl: '/',
+  future: {
+    v4: {
+      removeLegacyPostBuildHeadAttribute: true,
+      siteStorageNamespacing: true,
+      mdx1CompatDisabledByDefault: true,
+    },
+  },
   onBrokenLinks: 'throw',
   markdown: {
     hooks: {

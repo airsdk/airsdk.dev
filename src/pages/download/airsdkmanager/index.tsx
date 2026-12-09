@@ -1,4 +1,4 @@
-import React, { useState, useMemo, useCallback, useEffect } from 'react';
+import React, { useState, useMemo, useEffect } from 'react';
 import RedirectToDownloadAIRSDKManager from '../../../components/download/RedirectToDownloadAIRSDKManager';
 
 function useSearchParams(): [URLSearchParams] {

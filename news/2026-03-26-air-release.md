@@ -8,7 +8,7 @@ New AIR SDK Release **51.3.1.3**
 
 - [Release Notes](https://airsdk.harman.com/api/versions/51.3.1.3/release-notes/Release_Notes_AIR_SDK_51.3.1.pdf) 
 
-<!-- truncate -->
+{/* truncate */}
 
 :::note
 Please note this updates the Windows, macOS and Android runtimes only. The Linux and iOS apps would still report a version number of 51.3.1.2.

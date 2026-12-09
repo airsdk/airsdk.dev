@@ -14,7 +14,7 @@ tags: [ airsdk, updates ]
 Discussion on the new features can be found [here](https://github.com/airsdk/Adobe-Runtime-Support/discussions/3081).
 
 
-<!-- truncate -->
+{/* truncate */}
 
 ## New features
 

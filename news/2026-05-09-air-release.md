@@ -8,7 +8,7 @@ New AIR SDK Release **51.3.2.2**
 
 - [Release Notes](https://airsdk.harman.com/api/versions/51.3.2.2/release-notes/Release_Notes_AIR_SDK_51.3.2.pdf)
 
-<!-- truncate -->
+{/* truncate */}
 
 ## Download
 

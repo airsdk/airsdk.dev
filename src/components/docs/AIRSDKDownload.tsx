@@ -57,7 +57,6 @@ class AIRSDKDownload extends Component<{ platform?: string }> {
         urlType += 'Linux';
         break;
     }
-    this.props.platform;
     return (
       this.airDownloadURL +
       this.state.airsdkurls[urlType] +

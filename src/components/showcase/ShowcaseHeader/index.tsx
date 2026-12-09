@@ -1,11 +1,9 @@
 import React from 'react';
-import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 import clsx from 'clsx';
 import Link from '@docusaurus/Link';
 import styles from './styles.module.css';
 
 export default function ShowcaseHeader({ title, description, linkText, linkUrl }) {
-  const { siteConfig } = useDocusaurusContext();
   return (
     <header className={clsx('hero hero--primary', styles.showcaseHeader)}>
       <div className="container">

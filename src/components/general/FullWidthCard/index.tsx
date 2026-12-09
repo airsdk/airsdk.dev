@@ -1,11 +1,8 @@
 import React from 'react';
-import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 import clsx from 'clsx';
-import Link from '@docusaurus/Link';
 import styles from './styles.module.css';
 
 export default function FullWidthCard(props) {
-  const { siteConfig } = useDocusaurusContext();
   return (
     <div className={clsx('card', 'margin-bottom--lg', styles.fullwidthCard)}>
       <div className={clsx('row')}>

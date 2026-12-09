@@ -1,7 +1,5 @@
-import React, { useState, useMemo, useCallback, useEffect } from 'react';
-import clsx from 'clsx';
+import React from 'react';
 import Layout from '@theme/Layout';
-import { useHistory, useLocation } from '@docusaurus/router';
 import CommunityHeader from '../../components/community/CommunityHeader';
 import FullWidthCard from '../../components/general/FullWidthCard';
 import Link from '@docusaurus/Link';

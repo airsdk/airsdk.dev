@@ -89,7 +89,6 @@ https://coolors.co/e5f9e0-a3f7b5-235789-161925-ed1c23
   --ifm-footer-background-color: var(--ifm-color-primary);
   --ifm-footer-color: #7ea2aa;
   --ifm-footer-link-color: #7ea2aa;
-  --ifm-footer-link-color: #7ea2aa;
   --ifm-footer-title-color: #7ea2aa;
 
   --ifm-font-size-base: 16px;
@@ -175,10 +174,6 @@ body {
   /* font-family: 'Noto Sans JP', sans-serif; */
   /* font-family: 'Open Sans', sans-serif; */
   background-color: var(--ifm-color-secondary-lightest);
-}
-
-.navbar__title {
-  /* font-family: 'Noto Sans JP', sans-serif; */
 }
 
 h1,

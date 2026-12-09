@@ -4,7 +4,6 @@ import Layout from '@theme/Layout';
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 import HomepageCodeBlock from '@site/src/components/homepage/HomepageCodeBlock';
 import HomepageFeature from '@site/src/components/homepage/HomepageFeature';
-import HomepageFeatureAlt from '@site/src/components/homepage/HomepageFeatureAlt';
 import HomepageHeader from '@site/src/components/homepage/HomepageHeader';
 import HomepageLink from '@site/src/components/homepage/HomepageLink';
 import styles from './index.module.css';
@@ -159,13 +158,9 @@ export default function Home() {
         <section className={styles.codeExamples}>
           <div className="container">
             <div>
-              {CodeBlocks.map((props, idx) => {
-                if (idx % 2 == 0) {
-                  return <HomepageCodeBlock key={idx} id={idx} {...props} />;
-                } else {
-                  return <HomepageCodeBlock key={idx} id={idx} {...props} />;
-                }
-              })}
+              {CodeBlocks.map((props, idx) => (
+                <HomepageCodeBlock key={idx} id={idx} {...props} />
+              ))}
             </div>
           </div>
         </section>

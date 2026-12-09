@@ -13,7 +13,7 @@ To fix a couple of major issues in the previous version, Harman have rushed thro
 - [Download](https://airsdk.harman.com/download/51.1.1.2)  
 
 
-<!-- truncate -->
+{/* truncate */}
 
 ### Bug fixes
 

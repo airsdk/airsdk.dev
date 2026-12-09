@@ -10,7 +10,7 @@ This is the final planned release on the 51.2 branch, we have 51.3 coming shortl
 
 - [Release Notes](https://airsdk.harman.com/api/versions/51.2.2.7/release-notes/Release_Notes_AIR_SDK_51.2.2.pdf) 
 
-<!-- truncate -->
+{/* truncate */}
 
 ## Download
 

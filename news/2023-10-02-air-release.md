@@ -11,7 +11,7 @@ tags: [ airsdk, updates ]
 - [Download](https://airsdk.harman.com/download/50.2.3.6)  
 
 
-<!-- truncate -->
+{/* truncate */}
 
 ### Bug Fixes    
 

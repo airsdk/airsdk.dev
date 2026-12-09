@@ -1,12 +1,11 @@
-import React, { useEffect, Component } from 'react';
+import React, { Component } from 'react';
 import clsx from 'clsx';
 import styles from './AIRSDKAcceptLicenseButton.module.css';
 
-class AIRSDKAcceptLicenseButton extends Component<{ handleAccept?: Function }> {
+class AIRSDKAcceptLicenseButton extends Component<{ handleAccept?: () => void }> {
   acceptButtonClick = () => {
-    console.log('acceptButtonClick()');
     const { handleAccept } = this.props;
-    handleAccept();
+    handleAccept?.();
   };
   render() {
     return (

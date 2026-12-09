@@ -10,7 +10,7 @@ tags: [ airsdk, updates ]
 - [Release Notes](https://airsdk.harman.com/api/versions/33.1.1.743/release-notes/Release_Notes_AIR_SDK_33.1.1.743.pdf)
 - [Download](https://airsdk.harman.com/download/33.1.1.743)
 
-<!-- truncate -->
+{/* truncate */}
 
 ### Bug Fixes  
 - [github-183](https://github.com/airsdk/Adobe-Runtime-Support/issues/183): Fixing crash when cleaning up Windows StageWebView when debugger is active  

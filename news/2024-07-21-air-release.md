@@ -15,7 +15,7 @@ Please note that you cannot download this release from the website. It only cont
 If you need the fixes, please use the AIR SDK Manager: https://airsdk.dev/docs/basics/getting-started
 :::
 
-<!-- truncate -->
+{/* truncate */}
 
 ### Release Notes
 

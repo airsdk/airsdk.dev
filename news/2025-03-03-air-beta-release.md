@@ -24,7 +24,7 @@ Finally, our first 51.2 BETA version is available for download. There are a numb
 
   ![](images/airsdkmanager-prereleases.png)
 
-<!-- truncate -->
+{/* truncate */}
 
 ### Features
 

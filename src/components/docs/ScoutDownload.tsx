@@ -1,37 +1,42 @@
-import React, { useEffect, Component } from 'react';
+import React, { Component } from 'react';
 import clsx from 'clsx';
 import styles from './AIRSDKDownload.module.css';
 import Link from '@docusaurus/Link';
-import { Octokit, App } from "octokit";
+import { Octokit } from 'octokit';
 
-class AIRSDKManagerDownload extends Component<{ platform?: string }> {
-
+class ScoutDownload extends Component<{ platform?: string }> {
   state = {
     loading: true,
     downloadUrl: '',
-    acceptedLicense: false,
   };
 
   componentDidMount() {
-    this.state.acceptedLicense = sessionStorage.getItem('acceptedLicense') === 'true';
-
     const octokit = new Octokit({});
-    octokit.rest.repos.getLatestRelease({
-      owner: "airsdk",
-      repo: "Adobe-Scout"
-    })
+    octokit.rest.repos
+      .getLatestRelease({
+        owner: 'airsdk',
+        repo: 'Adobe-Scout',
+      })
       .then((data) => {
-        if (data.status != 200) return;
-        const { data: { assets } } = data;
+        if (data.status !== 200) return;
+        const {
+          data: { assets },
+        } = data;
         const assetExt = this.getExtForPlatform();
-        const [platformAsset] = assets.filter(asset => asset.name.endsWith(assetExt));
+        const [platformAsset] = assets.filter((asset) => asset.name.endsWith(assetExt));
         this.setState({
           loading: false,
-          downloadUrl: platformAsset.browser_download_url
+          downloadUrl:
+            platformAsset?.browser_download_url ??
+            'https://github.com/airsdk/Adobe-Scout/releases/latest',
         });
       })
-      .catch(console.log);
-
+      .catch(() => {
+        this.setState({
+          loading: false,
+          downloadUrl: 'https://github.com/airsdk/Adobe-Scout/releases/latest',
+        });
+      });
   }
 
   getExtForPlatform = () => {
@@ -97,4 +102,4 @@ class AIRSDKManagerDownload extends Component<{ platform?: string }> {
   }
 }
 
-export default AIRSDKManagerDownload;
+export default ScoutDownload;

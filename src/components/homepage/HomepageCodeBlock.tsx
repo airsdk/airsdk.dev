@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React from 'react';
 import clsx from 'clsx';
 import styles from './HomepageCodeBlock.module.css';
 
@@ -7,7 +7,6 @@ import { Highlight, themes } from 'prism-react-renderer';
 const vsDark = themes.vsDark;
 
 export default function HomepageCodeBlock({ id, code, language, title, description }) {
-  useEffect(() => {}, []);
   return (
     <div className={clsx('row', styles.feature, 'box')}>
       <div className={clsx('col col--7')}>

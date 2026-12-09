@@ -20,8 +20,6 @@ Connection:
 
 - [Startup Options](https://web.archive.org/web/20150921204315/http://www.adobe.com/devnet/air/flex/quickstart/articles/startup_options.html)
 
-<!-- -->
-
 ## Application invocation
 
 An AIR application is invoked when the user (or the operating system):

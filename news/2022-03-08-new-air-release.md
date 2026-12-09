@@ -11,7 +11,7 @@ tags: [ airsdk, updates ]
 - [Release Notes](https://airsdk.harman.com/api/versions/33.1.1.795/release-notes/Release_Notes_AIR_SDK_33.1.1.795.pdf)  
 - [Download](https://airsdk.harman.com/download/33.1.1.795)  
 
-<!-- truncate -->
+{/* truncate */}
 
 ### Features  
 - [github-1724](https://github.com/airsdk/Adobe-Runtime-Support/issues/1724): Adding 'preventDeviceModelAccess' tag in the ‘android’ section of the application descriptor to stop Build.MODEL call  

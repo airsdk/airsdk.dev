@@ -13,7 +13,7 @@ This release is primarily intended to revert the problems we'd caused when tryin
 - [Download](https://airsdk.harman.com/download/50.2.3.7)  
 
 
-<!-- truncate -->
+{/* truncate */}
 
 ### Bug Fixes    
 

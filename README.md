@@ -29,7 +29,7 @@ Read the [contributing guide](CONTRIBUTING.md) to learn about how you can contri
 
 ### Requirements
 
-- [Node.js](https://nodejs.org/en/download/) version >= 12.13.0 or above (which can be checked by running `node -v`). You can use [`nvm`](https://github.com/nvm-sh/nvm) for managing multiple Node versions on a single machine installed
+- [Node.js](https://nodejs.org/en/download/) version `20.18.3` (see `.nvmrc`; check with `node -v`). You can use [`nvm`](https://github.com/nvm-sh/nvm) for managing multiple Node versions on a single machine.
 
 
 
@@ -48,15 +48,15 @@ Read the [contributing guide](CONTRIBUTING.md) to learn about how you can contri
 │   ├── css
 │   │   └── custom.css
 │   └── pages
-│       ├── styles.module.css
-│       └── index.js
+│       ├── index.module.css
+│       └── index.tsx
 ├── static
-│   └── img
+│   └── images
 ├── docusaurus.config.js
 ├── package.json
+├── package-lock.json
 ├── README.md
-├── sidebars.js
-└── yarn.lock
+└── sidebars.js
 ```
 
 - `news` contains news articles. Generally these will only be published by Harman.

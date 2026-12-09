@@ -12,7 +12,7 @@ tags: [ airsdk, updates ]
 
 
 
-<!-- truncate -->
+{/* truncate */}
 
 ## New features
 

@@ -1,61 +1,57 @@
-import React, { useState, useMemo, useCallback, useEffect, Component } from 'react';
-import { Octokit, App } from "octokit";
+import React, { Component } from 'react';
+import { Octokit } from 'octokit';
 import Platform from 'react-platform-js';
-
-type Operator = 'OR' | 'AND';
-
-const TITLE = 'Download AIR SDK Manager';
-const DESCRIPTION = '';
-
 
 /**
  * Redirects the user to the appropriate AIR SDK Manager download based on platform and architecture.
  * If a single matching asset is found, initiates the download and navigates back.
  * If multiple assets are found, redirects to the installation instructions page.
- * 
+ *
  * This is a bit of a workaround since we can't do server-side redirects to external URLs easily.
- * Will be used mainly as a utility for download links from other sites. 
+ * Will be used mainly as a utility for download links from other sites.
  */
 
-class RedirectToDownloadAIRSDKManager extends Component<{ platform?: string, architecture?: string }> {
-
+class RedirectToDownloadAIRSDKManager extends Component<{
+  platform?: string;
+  architecture?: string;
+}> {
   state = {
     loading: true,
     platform: '',
     architecture: '',
-    downloadUrl: '',
     assets: [],
   };
 
   componentDidMount() {
-    var { platform, architecture } = this.props;
+    let { platform, architecture } = this.props;
     if (!platform || platform.length === 0) {
       platform = this.detectOS();
     }
     if (!architecture || architecture.length === 0) {
       architecture = this.detectArchitecture();
     }
-    console.log("Detected platform: " + platform + ", architecture: " + architecture);
     this.setState({ architecture, platform });
 
     const octokit = new Octokit({});
-    octokit.rest.repos.getLatestRelease({
-      owner: "airsdk",
-      repo: "airsdkmanager-releases"
-    })
+    octokit.rest.repos
+      .getLatestRelease({
+        owner: 'airsdk',
+        repo: 'airsdkmanager-releases',
+      })
       .then((data) => {
-        if (data.status != 200) return;
-        const { data: { assets: allAssets } } = data;
-        const assetExt = this.getExtForPlatform();
+        if (data.status !== 200) return;
+        const {
+          data: { assets: allAssets },
+        } = data;
+        const assetExt = this.getExtForPlatform(platform);
 
-        const checkArchitecture = (this.state.architecture && this.state.architecture.length > 0);
-        let platformAssets = allAssets.filter(asset => {
+        let platformAssets = allAssets.filter((asset) => {
           return asset.name.endsWith(assetExt);
         });
 
-        if (platformAssets.length > 1) {
-          platformAssets = platformAssets.filter(asset => {
-            return asset.name.toLowerCase().includes(this.state.architecture);
+        if (platformAssets.length > 1 && architecture) {
+          platformAssets = platformAssets.filter((asset) => {
+            return asset.name.toLowerCase().includes(architecture);
           });
         }
 
@@ -63,21 +59,19 @@ class RedirectToDownloadAIRSDKManager extends Component<{ platform?: string, arc
           loading: false,
           assets: platformAssets,
         });
-
       })
-      .catch(console.log);
-
+      .catch(() => {
+        this.setState({ loading: false });
+      });
   }
 
-
-  componentDidUpdate(prevProps: Readonly<{ platform?: string; architecture?: string; }>, prevState: Readonly<{}>, snapshot?: any): void {
+  componentDidUpdate(): void {
     if (this.state.assets) {
-      if (this.state.assets.length == 1) {
+      if (this.state.assets.length === 1) {
         const url = this.state.assets[0].browser_download_url;
         this.startDownloadAndGoBack(url);
-      }
-      else if (this.state.assets.length >= 1) {
-        window.location.href = "/docs/basics/install/" + this.state.platform;
+      } else if (this.state.assets.length > 1) {
+        window.location.href = '/docs/basics/install/' + this.state.platform;
       }
     }
   }
@@ -156,14 +150,17 @@ class RedirectToDownloadAIRSDKManager extends Component<{ platform?: string, arc
     return "";
   }
 
-  getExtForPlatform = () => {
-    switch (this.state.platform) {
-      case 'macos': return 'pkg';
-      case 'windows': return 'msi';
-      case 'linux': return 'zip';
+  getExtForPlatform = (platform = this.state.platform) => {
+    switch (platform) {
+      case 'macos':
+        return 'pkg';
+      case 'windows':
+        return 'msi';
+      case 'linux':
+        return 'zip';
     }
     return '___';
-  }
+  };
 
   render() {
     return (

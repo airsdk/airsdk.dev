@@ -1,4 +1,4 @@
-import React, { useEffect, Component } from 'react';
+import React, { Component } from 'react';
 import clsx from 'clsx';
 import styles from './APMDownload.module.css';
 import Link from '@docusaurus/Link';
@@ -17,21 +17,24 @@ class APMDownload extends Component<{ platform?: string }> {
       .then((data) => {
         this.setState({
           loading: false,
-          releases: data,
+          releases: Array.isArray(data) ? data : [],
         });
       })
-      .catch(console.log);
+      .catch(() => {
+        this.setState({ loading: false, releases: [] });
+      });
   }
 
   downloadURL = () => {
-    var latestRelease = this.state.releases[0];
-    var version = latestRelease.name;
-    var assetName = 'apm_' + version + '.zip';
+    const latestRelease = this.state.releases[0];
+    if (!latestRelease) {
+      return 'https://github.com/airsdk/apm/releases';
+    }
+    const version = latestRelease.name;
+    const assetName = 'apm_' + version + '.zip';
 
-    for (var index in latestRelease.assets) {
-      var asset = latestRelease.assets[index];
-      console.log(asset);
-      if (asset.name == assetName) {
+    for (const asset of latestRelease.assets ?? []) {
+      if (asset.name === assetName) {
         return asset.browser_download_url;
       }
     }

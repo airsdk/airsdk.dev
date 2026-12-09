@@ -11,7 +11,7 @@ tags: [ airsdk, updates ]
 - [Download](https://airsdk.harman.com/download/51.1.1.3)  
 
 
-<!-- truncate -->
+{/* truncate */}
 
 ### Bug fixes
 

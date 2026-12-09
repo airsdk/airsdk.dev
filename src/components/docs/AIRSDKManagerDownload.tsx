@@ -1,62 +1,54 @@
-import React, { useEffect, Component } from 'react';
+import React, { Component } from 'react';
 import styles from './AIRSDKDownload.module.css';
-import { Octokit, App } from "octokit";
+import { Octokit } from 'octokit';
 import Platform from 'react-platform-js';
 import DownloadButton from './DownloadButton';
 
 class AIRSDKManagerDownload extends Component<{ platform?: string }> {
-
   state = {
     loading: true,
-    downloadUrl: '',
-    acceptedLicense: false,
     architecture: '',
     assets: [],
   };
 
   componentDidMount() {
-    this.state.acceptedLicense = sessionStorage.getItem('acceptedLicense') === 'true';
-
     // Detect system architecture
     const architecture = this.detectArchitecture();
     this.setState({ architecture });
 
     const octokit = new Octokit({});
-    octokit.rest.repos.getLatestRelease({
-      owner: "airsdk",
-      repo: "airsdkmanager-releases"
-    })
+    octokit.rest.repos
+      .getLatestRelease({
+        owner: 'airsdk',
+        repo: 'airsdkmanager-releases',
+      })
       .then((data) => {
-        if (data.status != 200) return;
-        const { data: { assets } } = data;
+        if (data.status !== 200) return;
+        const {
+          data: { assets },
+        } = data;
         const assetExt = this.getExtForPlatform();
 
-        const checkArchitecture = (this.state.architecture && this.state.architecture.length > 0);
-        console.log( checkArchitecture +":"+ this.state.architecture );
-        let platformAssets = assets.filter(asset => {
+        let platformAssets = assets.filter((asset) => {
           return asset.name.endsWith(assetExt);
         });
-
-        console.log( this.state.architecture);
 
         platformAssets = platformAssets.sort((a, b) => {
           const aName = a.name.toLowerCase();
           const bName = b.name.toLowerCase();
-          if (aName.includes(this.state.architecture)) return -1;
-          if (bName.includes(this.state.architecture)) return 1;
+          if (architecture && aName.includes(architecture)) return -1;
+          if (architecture && bName.includes(architecture)) return 1;
           return 0;
         });
-          
-        console.log('Platform Assets:', platformAssets);
 
         this.setState({
           loading: false,
           assets: platformAssets,
         });
-        
       })
-      .catch(console.log);
-
+      .catch(() => {
+        this.setState({ loading: false });
+      });
   }
 
   getDisplayArchitecture = () => {

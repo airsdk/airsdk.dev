@@ -15,8 +15,6 @@ for interacting with the application task bar icon through the
 - [Using the system tray and dock icons](https://web.archive.org/web/20120623063842/http://www.adobe.com/devnet/air/flash/quickstart/articles/stopwatch_dock_system_tray.html)
   (Flash)
 
-<!-- -->
-
 ## About taskbar icons
 
 AIR creates the `NativeApplication.nativeApplication.icon` object automatically.

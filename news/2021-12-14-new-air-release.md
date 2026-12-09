@@ -10,7 +10,7 @@ tags: [ airsdk, updates ]
 - [Release Notes](https://airsdk.harman.com/api/versions/33.1.1.713/release-notes/Release_Notes_AIR_SDK_33.1.1.713.pdf)
 - [Download](https://airsdk.harman.com/download/33.1.1.713)
 
-<!-- truncate -->
+{/* truncate */}
 
 ## Changes and Issues
 3.1 Changes in this Release  
