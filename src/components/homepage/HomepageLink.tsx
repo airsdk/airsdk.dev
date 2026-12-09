@@ -1,20 +1,35 @@
 import React from 'react';
-import clsx from 'clsx';
-import styles from './HomepageLink.module.css';
 import Link from '@docusaurus/Link';
+import styles from './HomepageLink.module.css';
 
-export default function HomepageLink({ Svg, title, description, link }) {
+interface HomepageLinkProps {
+  icon: React.ReactNode;
+  title: string;
+  description: React.ReactNode;
+  link: string;
+  ctaLabel?: string;
+}
+
+export default function HomepageLink({
+  icon,
+  title,
+  description,
+  link,
+  ctaLabel = 'Open',
+}: HomepageLinkProps) {
   return (
-    <div className={clsx('col col--4', styles.linkItem)}>
-      <Link to={link}>
-        <div className={styles.linkItemHeader}>
-          <Svg className={styles.linkItemSvg} alt={title} />
-        </div>
-      </Link>
+    <Link to={link} className={styles.linkCard}>
+      <div className={styles.linkItemHeader}>{icon}</div>
       <div className={styles.linkItemContent}>
-        <h3>{title}</h3>
-        <p>{description}</p>
+        <h3 className={styles.linkTitle}>{title}</h3>
+        <p className={styles.linkDescription}>{description}</p>
+        <span className={styles.linkCta}>
+          {ctaLabel}
+          <span className={styles.linkArrow} aria-hidden="true">
+            &rarr;
+          </span>
+        </span>
       </div>
-    </div>
+    </Link>
   );
 }

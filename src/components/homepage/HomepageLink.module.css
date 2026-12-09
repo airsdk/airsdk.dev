@@ -1,29 +1,80 @@
-/* stylelint-disable docusaurus/copyright-header */
+.linkCard {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+  padding: 1.75rem;
+  border-radius: 18px;
+  background-color: var(--air-bg-surface);
+  border: 1px solid var(--air-border-subtle);
+  box-shadow: var(--air-shadow-sm);
+  text-decoration: none;
+  color: inherit;
+  height: 100%;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
 
+@media (prefers-reduced-motion: no-preference) {
+  .linkCard {
+    transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+  }
 
-.linkItem {
-  text-align: center;
-  /* padding: 1rem !important;
-  border: var(--ifm-color-info) 1px solid; */
+  .linkCard:hover {
+    transform: translateY(-3px);
+  }
+
+  .linkCard:hover .linkArrow {
+    transform: translateX(4px);
+  }
+}
+
+.linkCard:hover {
+  border-color: var(--air-border-accent);
+  box-shadow: var(--air-shadow-md);
+  text-decoration: none;
+  color: inherit;
 }
 
 .linkItemHeader {
-  margin: 0 auto;
-  text-align: center;
-  border-radius: 9999px;
-  background-color: var(--ifm-color-info);
-  padding: 20px;
-  height: 90px;
-  width: 90px;
-}
-
-.linkItemSvg {
-  height: 50px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   width: 50px;
+  height: 50px;
+  border-radius: 14px;
+  background-color: var(--air-crimson-soft);
+  color: var(--ifm-color-primary);
 }
 
 .linkItemContent {
-  text-align: center;
-  padding: 1rem 0;
-  /* color: var(--ifm-color-primary); */
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.linkTitle {
+  font-size: 1.2rem;
+  font-weight: 700;
+  margin-bottom: 0.45rem;
+  color: var(--air-text-primary);
+}
+
+.linkDescription {
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: var(--air-text-secondary);
+  margin-bottom: 1.15rem;
+  flex: 1;
+}
+
+.linkCta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--ifm-color-primary);
+}
+
+.linkArrow {
+  transition: transform 0.18s ease;
 }

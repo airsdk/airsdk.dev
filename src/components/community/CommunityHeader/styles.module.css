@@ -1,21 +1,64 @@
 .communityHeader {
-  text-align: center;
   position: relative;
   overflow: hidden;
-
-  /* background: rgb(22, 25, 37);
-  background: linear-gradient(rgba(22, 25, 37, 1) 0%, rgba(95, 11, 14, 1) 100%); */
+  background-color: var(--air-bg-hero);
+  color: #ffffff;
+  padding: 4.5rem 0 4.75rem;
+  text-align: center;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.14);
 }
 
-.communityHeader img {
-  max-width: 400px;
+.headerAtmosphere {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(50% 85% at 50% 10%, rgba(237, 28, 35, 0.22), transparent 70%),
+    radial-gradient(45% 70% at 85% 90%, rgba(59, 130, 246, 0.15), transparent 65%);
+}
+
+.headerInner {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.36rem 0.85rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #e2e8f0;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  margin-bottom: 1.15rem;
+}
+
+.badgeDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background-color: var(--air-crimson);
+  box-shadow: 0 0 10px var(--air-crimson);
+}
+
+.title {
+  font-size: clamp(2.1rem, 3.8vw, 3.1rem);
+  font-weight: 800;
+  line-height: 1.12;
+  color: #ffffff;
+  margin-bottom: 1rem;
 }
 
 .communityContent {
-  font-size: 1.2em;
-  max-width: 600px;
+  font-size: 1.08rem;
+  line-height: 1.65;
+  color: #cbd5e1;
+  max-width: 62ch;
   margin: 0 auto;
-}
-
-@media screen and (max-width: 996px) {
 }

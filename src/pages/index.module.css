@@ -1,24 +1,166 @@
-.buttons {
-  display: flex;
-  align-items: center;
-  justify-content: center;
+.mainContent {
+  padding-bottom: 5rem;
 }
 
-.features {
-  display: flex;
-  align-items: center;
-  width: 100%;
+.quickLinksSection {
+  margin-top: -2.25rem;
+  position: relative;
+  z-index: 2;
+  margin-bottom: 4.5rem;
 }
 
-.links {
+.quickLinksGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+.featuresSection {
+  padding: 1rem 0 3rem;
+}
+
+.sectionHeader {
+  text-align: center;
+  max-width: 680px;
+  margin: 0 auto 3.25rem;
+}
+
+.sectionEyebrow {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--ifm-color-primary);
+  margin-bottom: 0.6rem;
+}
+
+.sectionTitle {
+  font-size: clamp(1.75rem, 3vw, 2.45rem);
+  font-weight: 800;
+  line-height: 1.15;
+  margin-bottom: 0.9rem;
+}
+
+.sectionSubtitle {
+  font-size: 1.05rem;
+  line-height: 1.65;
+  color: var(--air-text-secondary);
+  margin: 0;
+}
+
+.codeSection {
+  padding: 2rem 0 4.5rem;
+}
+
+.ctaBandSection {
+  padding-top: 1rem;
+}
+
+.ctaBand {
+  position: relative;
+  overflow: hidden;
   display: flex;
   align-items: center;
-  width: 100%;
-  margin-bottom: 4rem;
+  justify-content: space-between;
+  gap: 2.5rem;
+  padding: 3rem 3.25rem;
+  border-radius: 24px;
+  background:
+    radial-gradient(55% 110% at 88% 20%, rgba(237, 28, 35, 0.28), transparent 65%),
+    linear-gradient(135deg, #0b0f1a 0%, #131b30 100%);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: var(--air-shadow-lg);
+  color: #ffffff;
+}
+
+.ctaBandCopy {
+  max-width: 600px;
+}
+
+.ctaBandTitle {
+  font-size: clamp(1.5rem, 2.5vw, 2.05rem);
+  font-weight: 800;
+  color: #ffffff;
+  margin-bottom: 0.65rem;
+}
+
+.ctaBandText {
+  font-size: 1.02rem;
+  line-height: 1.6;
+  color: #cbd5e1;
+  margin: 0;
+}
+
+.ctaBandActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+  flex-shrink: 0;
+}
+
+.ctaBandPrimary,
+.ctaBandSecondary {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.82rem 1.45rem;
+  border-radius: 12px;
+  font-weight: 600;
+  font-size: 0.975rem;
+  text-decoration: none;
+  transition: background-color 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ctaBandPrimary,
+  .ctaBandSecondary {
+    transition: transform 0.18s ease, background-color 0.18s ease, border-color 0.18s ease,
+      box-shadow 0.18s ease;
+  }
+
+  .ctaBandPrimary:hover,
+  .ctaBandSecondary:hover {
+    transform: translateY(-2px);
+  }
+}
+
+.ctaBandPrimary {
+  background: linear-gradient(135deg, #f1272e 0%, #c81319 100%);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: 0 12px 24px -8px rgba(237, 28, 35, 0.55);
+}
+
+.ctaBandPrimary:hover {
+  color: #ffffff;
+  text-decoration: none;
+}
+
+.ctaBandSecondary {
+  background: rgba(255, 255, 255, 0.08);
+  color: #f8fafc;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.ctaBandSecondary:hover {
+  background: rgba(255, 255, 255, 0.15);
+  color: #ffffff;
+  text-decoration: none;
 }
 
 @media screen and (max-width: 996px) {
-  .feature {
-    padding: 0;
+  .quickLinksSection {
+    margin-top: 2rem;
+    margin-bottom: 3rem;
+  }
+
+  .quickLinksGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .ctaBand {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 2rem 1.75rem;
   }
 }

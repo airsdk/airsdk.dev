@@ -1,10 +1,55 @@
 .downloadButton {
-  margin-right: 1em;
-  margin-bottom: 1em;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.72rem 1.3rem;
+  margin-right: 0.75rem;
+  margin-bottom: 0.75rem;
+  border-radius: 10px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  text-decoration: none;
+  transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease,
+    box-shadow 0.16s ease;
 }
+
+@media (prefers-reduced-motion: no-preference) {
+  .downloadButton {
+    transition: transform 0.16s ease, background-color 0.16s ease, border-color 0.16s ease,
+      color 0.16s ease, box-shadow 0.16s ease;
+  }
+
+  .downloadButton:hover {
+    transform: translateY(-1px);
+  }
+}
+
+.primary {
+  background: linear-gradient(135deg, #f1272e 0%, #c81319 100%);
+  color: #ffffff;
+  border: 1px solid transparent;
+  box-shadow: 0 8px 20px -6px var(--air-crimson-glow);
+}
+
+.primary:hover {
+  color: #ffffff;
+  text-decoration: none;
+  box-shadow: 0 12px 24px -6px var(--air-crimson-glow);
+}
+
+.secondary {
+  background-color: var(--air-bg-surface);
+  color: var(--air-text-primary);
+  border: 1px solid var(--air-border-strong);
+  box-shadow: var(--air-shadow-sm);
+}
+
+.secondary:hover {
+  border-color: var(--air-border-accent);
+  color: var(--ifm-color-primary);
+  text-decoration: none;
+}
+
 .downloadIcon {
-  height: 1em;
-  width: 1em;
-  color: #fff;
-  margin-right: 0.5em;
+  flex-shrink: 0;
 }

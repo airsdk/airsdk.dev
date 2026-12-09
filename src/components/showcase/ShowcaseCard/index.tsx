@@ -1,103 +1,107 @@
 import React, { memo } from 'react';
-
 import styles from './styles.module.css';
-import clsx from 'clsx';
 import Image from '@theme/IdealImage';
 import { Application } from '../../../data/applications';
 import { Tag, TagType, Tags, TagList } from '../../../data/tags';
 import { sortBy } from '../../../utils/jsUtils';
 
-function TagIcon({ label, description, icon }: Tag) {
+function TagBadge({ label, description, icon }: Tag) {
   return (
-    <span className={styles.tagIcon} title={`${label}: ${description}`}>
-      {icon}
+    <span className={styles.tagBadge} title={`${label}: ${description}`}>
+      <span className={styles.tagIconWrap} aria-hidden="true">
+        {icon}
+      </span>
+      <span className={styles.tagLabel}>{label}</span>
     </span>
   );
 }
 
-function ShowcaseCardTagIcons({ tags }: { tags: TagType[] }) {
+function ShowcaseCardTags({ tags }: { tags: TagType[] }) {
   const tagObjects = tags
     .map((tag) => ({ tag, ...Tags[tag] }))
-    .filter((tagObject) => !!tagObject.icon);
+    .filter((tagObject) => !!tagObject.label);
 
   const tagObjectsSorted = sortBy(tagObjects, (tagObject) =>
     TagList.indexOf(tagObject.tag)
   );
 
   return (
-    <>
-      {tagObjectsSorted.map((tagObject, index) => (
-        <TagIcon key={index} {...tagObject} />
+    <div className={styles.tagRow}>
+      {tagObjectsSorted.map((tagObject) => (
+        <TagBadge key={tagObject.tag} {...tagObject} />
       ))}
-    </>
+    </div>
   );
 }
 
-const ShowcaseCard = memo(function ({ application }: { application: Application }) {
+const ShowcaseCard = memo(function ShowcaseCard({
+  application,
+}: {
+  application: Application;
+}) {
+  const isHighlighted = application.tags.includes('highlight');
+
   return (
-    <div key={application.title} className="col col--4 margin-bottom--lg">
-      <div className={clsx('card', styles.showcaseCard)}>
-        <div className={clsx('card__image', styles.showcaseCardImage)}>
-          <Image img={application.preview} alt={application.title} />
-          {/* <img src={application.preview.default} alt={application.title} /> */}
-          {/* <img src={require('@site/static/showcase/airpackagemanager.png').default} /> */}
-        </div>
-        <div className="card__body">
-          <div className="avatar">
-            <div className="avatar__intro margin-left--none">
-              <div className={styles.titleIconsRow}>
-                <div className={styles.titleIconsRowTitle}>
-                  <div className="avatar__name">{application.title}</div>
-                </div>
-                <div className={styles.titleIconsRowIcons}>
-                  <ShowcaseCardTagIcons tags={application.tags} />
-                </div>
-              </div>
-              <small className="avatar__subtitle">{application.description}</small>
-            </div>
-          </div>
-        </div>
-        {(application.website || application.appStoreUrl || application.playStoreUrl) && (
-          <div className="card__footer">
-            <div className={clsx(styles.storeButtons)}>
+    <article className={styles.showcaseCard}>
+      <div className={styles.showcaseCardImage}>
+        <Image img={application.preview} alt={application.title} />
+        {isHighlighted && <span className={styles.featuredBadge}>Featured</span>}
+      </div>
+
+      <div className={styles.cardBody}>
+        <h3 className={styles.cardTitle}>{application.title}</h3>
+        <ShowcaseCardTags tags={application.tags} />
+        <p className={styles.cardDescription}>{application.description}</p>
+      </div>
+
+      {(application.website || application.appStoreUrl || application.playStoreUrl) && (
+        <div className={styles.cardFooter}>
+          {(application.appStoreUrl || application.playStoreUrl) && (
+            <div className={styles.storeButtons}>
               {application.appStoreUrl && (
                 <a
-                  className=""
+                  className={styles.storeLink}
                   href={application.appStoreUrl}
                   target="_blank"
                   rel="noreferrer noopener"
                 >
-                  <img src="/images/appstore.svg" alt="Download on the App Store" />
+                  <img
+                    src="/images/appstore.svg"
+                    alt={`Download ${application.title} on the App Store`}
+                    loading="lazy"
+                  />
                 </a>
               )}
               {application.playStoreUrl && (
                 <a
-                  className=""
+                  className={styles.storeLink}
                   href={application.playStoreUrl}
                   target="_blank"
                   rel="noreferrer noopener"
                 >
-                  <img src="/images/playstore.png" alt="Get it on Google Play" />
+                  <img
+                    src="/images/playstore.png"
+                    alt={`Get ${application.title} on Google Play`}
+                    loading="lazy"
+                  />
                 </a>
               )}
             </div>
+          )}
 
-            <div className="button-group button-group--block">
-              {application.website && (
-                <a
-                  className="button button--small button--info button--block"
-                  href={application.website}
-                  target="_blank"
-                  rel="noreferrer noopener"
-                >
-                  Website
-                </a>
-              )}
-            </div>
-          </div>
-        )}
-      </div>
-    </div>
+          {application.website && (
+            <a
+              className={styles.websiteButton}
+              href={application.website}
+              target="_blank"
+              rel="noreferrer noopener"
+            >
+              Visit Website &rarr;
+            </a>
+          )}
+        </div>
+      )}
+    </article>
   );
 });
 

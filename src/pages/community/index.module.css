@@ -1,12 +1,78 @@
-.screenshot {
-  padding: 30px;
-}
-.screenshot img {
-  box-shadow: rgba(0, 0, 0, 0.1) 0px 0px 10px 5px;
+.communityMain {
+  padding: 3rem 0 5rem;
 }
 
-@media screen and (max-width: 996px) {
-  .screenshot {
-    padding-left: 0;
-  }
+.channelCopy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.logoBadge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.65rem 1rem;
+  border-radius: 14px;
+  background-color: #ffffff;
+  border: 1px solid var(--air-border-subtle);
+  box-shadow: var(--air-shadow-sm);
+  margin-bottom: 1.15rem;
+}
+
+.logoBadge img {
+  height: 36px;
+  width: auto;
+  max-width: 130px;
+  object-fit: contain;
+  display: block;
+}
+
+.eyebrow {
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ifm-color-primary);
+  margin-bottom: 0.4rem;
+}
+
+.channelTitle {
+  font-size: 1.55rem;
+  font-weight: 800;
+  margin-bottom: 0.7rem;
+}
+
+.channelDescription {
+  font-size: 0.98rem;
+  margin-bottom: 1.4rem;
+}
+
+.screenshotFrame {
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid var(--air-border-subtle);
+  background-color: var(--air-bg-subtle);
+  box-shadow: var(--air-shadow-md);
+}
+
+.browserBar {
+  display: flex;
+  gap: 0.38rem;
+  padding: 0.6rem 0.85rem;
+  background-color: var(--air-bg-subtle);
+  border-bottom: 1px solid var(--air-border-subtle);
+}
+
+.browserBar span {
+  width: 9px;
+  height: 9px;
+  border-radius: 999px;
+  background-color: var(--air-border-strong);
+}
+
+.screenshotImg {
+  display: block;
+  width: 100%;
+  height: auto;
 }
