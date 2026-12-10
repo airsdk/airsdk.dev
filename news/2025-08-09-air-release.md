@@ -6,7 +6,7 @@ tags: [ airsdk, updates ]
 
 New AIR SDK Release **51.2.2.3**
 
-- [Release Notes](https://airsdk.harman.com/api/versions/51.2.2.3/release-notes/Release_Notes_AIR_SDK_51.2.2.pdf) 
+- [Release Notes](https://airsdk.wxlift.com/api/versions/51.2.2.3/release-notes/Release_Notes_AIR_SDK_51.2.2.pdf) 
 
 :::note
 Only updating iOS components plus ADT to fix linking of IPAs that include Swift.

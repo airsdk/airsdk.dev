@@ -7,8 +7,8 @@ tags: [ airsdk, updates ]
 
 **AIR SDK 51.0.1.4** has been released by Harman.  
 
-- [Release Notes](https://airsdk.harman.com/api/versions/51.0.1.4/release-notes/Release_Notes_AIR_SDK_51.0.1.pdf)  
-- [Download](https://airsdk.harman.com/download/51.0.1.4)  
+- [Release Notes](https://airsdk.wxlift.com/api/versions/51.0.1.4/release-notes/Release_Notes_AIR_SDK_51.0.1.pdf)  
+- [Download](https://airsdk.wxlift.com/download/51.0.1.4)  
 
 With 51.0.1.4, additional ELS stability improvements have been made, with a key fix also for the handling of the Android Gradle Plug-in depending on the availability of different Java runtime versions. If your latest Android platform needs an update to the Android Gradle Plug-in, this will only be applied if the appropriate Java runtime version is detected.
 

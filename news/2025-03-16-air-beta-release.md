@@ -16,7 +16,7 @@ We have been having some issues on Linux which may be related to the distributio
 [Feedback and bug reports](https://github.com/airsdk/Adobe-Runtime-Support/issues/new/choose) are welcome, of course! But please don't use this in any production software.
 :::
 
-- [Release Notes](https://airsdk.harman.com/api/versions/51.2.0.2/release-notes/Release_Notes_AIR_SDK_51.2.0.pdf)  
+- [Release Notes](https://airsdk.wxlift.com/api/versions/51.2.0.2/release-notes/Release_Notes_AIR_SDK_51.2.0.pdf)  
 - Download: Please use the [AIR SDK Manager](https://airsdk.dev/docs/basics/getting-started) 
   - Go to "Settings" 
   - Enable "Show Pre-releases"

@@ -1,15 +1,20 @@
 import React from 'react';
-import clsx from 'clsx';
 import styles from './styles.module.css';
 
-export default function CommunityHeader({ title, description }) {
-  return (
-    <header className={clsx('hero hero--primary', styles.communityHeader)}>
-      <div className="container">
-        <div className="text--center">
-          <h1 className="hero__title">{title}</h1>
+interface CommunityHeaderProps {
+  title: string;
+  description: string;
+}
 
-          <div className={styles.communityContent}>{description}</div>
+export default function CommunityHeader({ title, description }: CommunityHeaderProps) {
+  return (
+    <header className={styles.communityHeader}>
+      <div className={styles.headerWash} aria-hidden="true" />
+      <div className="container">
+        <div className={styles.headerInner}>
+          <span className={styles.eyebrow}>Global AIR Developer Network</span>
+          <h1 className={styles.title}>{title}</h1>
+          <p className={styles.communityContent}>{description}</p>
         </div>
       </div>
     </header>

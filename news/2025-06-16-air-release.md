@@ -6,7 +6,7 @@ tags: [ airsdk, updates ]
 
 New AIR SDK Release **51.1.3.12**
 
-- [Release Notes](https://airsdk.harman.com/api/versions/51.1.3.12/release-notes/Release_Notes_AIR_SDK_51.1.3.pdf) 
+- [Release Notes](https://airsdk.wxlift.com/api/versions/51.1.3.12/release-notes/Release_Notes_AIR_SDK_51.1.3.pdf) 
 
 {/* truncate */}
 
@@ -14,7 +14,7 @@ New AIR SDK Release **51.1.3.12**
 
 Please use AIR SDK Manager. Follow the instructions to install here: https://airsdk.dev/docs/basics/getting-started
 
-- Direct download: https://airsdk.harman.com/download/51.1.3.12
+- Direct download: https://airsdk.wxlift.com/download/51.1.3.12
 
 
 ## Bug fixes

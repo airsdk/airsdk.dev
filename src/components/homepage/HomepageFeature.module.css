@@ -1,51 +1,121 @@
-/* stylelint-disable docusaurus/copyright-header */
+.band {
+  padding: 5.5rem 0;
+  background-color: var(--air-bg-canvas);
+}
+
+.bandTinted {
+  background: var(--air-bg-band);
+  border-top: 1px solid var(--air-border-subtle);
+  border-bottom: 1px solid var(--air-border-subtle);
+}
 
 .feature {
-  padding: 4rem;
-  margin-top: 2rem;
-  margin-bottom: 2rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: 4.5rem;
   align-items: center;
+}
 
+.featureReverse .visualCol {
+  order: 2;
+}
+
+.featureReverse .contentCol {
+  order: 1;
+}
+
+.visualCol {
   display: flex;
-  flex-wrap: nowrap;
   justify-content: center;
-  align-items: center;
 }
 
-.featureForward {
-  flex-direction: row;
+.illustrationWrap {
+  width: 100%;
+  max-width: 480px;
+  border-radius: 24px;
+  overflow: hidden;
+  border: 1px solid var(--air-border-subtle);
+  box-shadow: var(--air-shadow-md);
 }
 
-.featureReverse {
-  flex-direction: row-reverse;
+.illustrationWrap svg {
+  display: block;
+  width: 100%;
+  height: auto;
 }
 
-.content {
-  margin-top: 1rem;
+.contentCol {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.eyebrow {
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  margin-bottom: 0.75rem;
+}
+
+.accent_crimson {
+  color: var(--ifm-color-primary);
+}
+
+.accent_sky {
+  color: var(--air-sky);
+}
+
+.accent_teal {
+  color: var(--air-teal);
 }
 
 .title {
-  font-size: x-large;
+  font-size: clamp(2rem, 3.4vw, 2.85rem);
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+  margin-bottom: 1.15rem;
 }
 
 .subtitle {
-  font-size: large;
+  font-size: 1.08rem;
+  line-height: 1.7;
+  color: var(--air-text-secondary);
+  max-width: 48ch;
+  margin-bottom: 1.75rem;
 }
 
-.featureSvg {
-  height: 200px;
-  width: 200px;
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.textLink {
+  font-weight: 600;
+  font-size: 0.975rem;
+  color: var(--air-text-primary);
+  text-decoration: none;
+}
+
+.textLink:hover {
+  color: var(--ifm-color-primary);
+  text-decoration: none;
 }
 
 @media screen and (max-width: 996px) {
+  .band {
+    padding: 3.75rem 0;
+  }
+
   .feature {
-    padding: 2rem 0;
-    gap: 2rem;
+    grid-template-columns: 1fr;
+    gap: 2.25rem;
   }
-  .featureForward {
-    flex-direction: column;
-  }
-  .featureReverse {
-    flex-direction: column;
+
+  .featureReverse .visualCol,
+  .featureReverse .contentCol {
+    order: initial;
   }
 }

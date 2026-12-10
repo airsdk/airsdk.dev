@@ -7,8 +7,8 @@ tags: [ airsdk, updates ]
 
 **AIR SDK 50.2.1.1** has been released by Harman.  
 
-- [Release Notes](https://airsdk.harman.com/api/versions/50.2.1.1/release-notes/Release_Notes_AIR_SDK_50.2.1.pdf)  
-- [Download](https://airsdk.harman.com/download/50.2.1.1)  
+- [Release Notes](https://airsdk.wxlift.com/api/versions/50.2.1.1/release-notes/Release_Notes_AIR_SDK_50.2.1.pdf)  
+- [Download](https://airsdk.wxlift.com/download/50.2.1.1)  
 
 {/* truncate */}
 

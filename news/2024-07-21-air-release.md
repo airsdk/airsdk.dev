@@ -7,7 +7,7 @@ tags: [ airsdk, updates ]
 
 **AIR SDK 51.0.1.5** has been released by Harman.  
 
-- [Release Notes](https://airsdk.harman.com/api/versions/51.0.1.5/release-notes/Release_Notes_AIR_SDK_51.0.1.pdf)  
+- [Release Notes](https://airsdk.wxlift.com/api/versions/51.0.1.5/release-notes/Release_Notes_AIR_SDK_51.0.1.pdf)  
 - Download via AIR SDK Manager
 
 :::note
@@ -19,7 +19,7 @@ If you need the fixes, please use the AIR SDK Manager: https://airsdk.dev/docs/b
 
 ### Release Notes
 
-https://airsdk.harman.com/api/versions/51.0.1.5/release-notes/Release_Notes_AIR_SDK_51.0.1.pdf
+https://airsdk.wxlift.com/api/versions/51.0.1.5/release-notes/Release_Notes_AIR_SDK_51.0.1.pdf
 
 ### Bug fixes
 

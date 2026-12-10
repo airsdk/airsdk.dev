@@ -1,26 +1,179 @@
 .heroBanner {
-  padding: 10rem 0;
-  /* text-align: center; */
   position: relative;
   overflow: hidden;
+  background: var(--air-bg-hero);
+  padding: 4.5rem 0 5rem;
 }
 
-.heroBannerLeft {
-  text-align: right;
+.heroWash {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(48% 60% at 15% 18%, rgba(2, 125, 253, 0.08), transparent 70%),
+    radial-gradient(50% 60% at 85% 22%, rgba(237, 28, 35, 0.08), transparent 70%);
 }
-.heroBannerLeft img {
-  padding-right: 40px;
+
+[data-theme='dark'] .heroWash {
+  background:
+    radial-gradient(52% 65% at 75% 40%, rgba(237, 28, 35, 0.18), transparent 68%),
+    radial-gradient(48% 58% at 18% 20%, rgba(56, 189, 248, 0.14), transparent 68%);
+}
+
+.heroInner {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.15fr);
+  gap: 2.5rem;
+  align-items: center;
+}
+
+.heroCopy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.heroTitle {
+  font-size: clamp(2.65rem, 5vw, 4.15rem);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.04em;
+  color: var(--air-text-primary);
+  margin-bottom: 1.35rem;
+}
+
+.heroAccent {
+  color: var(--ifm-color-primary);
+}
+
+.heroSubtitle {
+  font-size: clamp(1.08rem, 1.45vw, 1.25rem);
+  line-height: 1.65;
+  color: var(--air-text-secondary);
+  max-width: 48ch;
+  margin-bottom: 2.1rem;
+}
+
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+}
+
+.primaryCta,
+.secondaryCta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.85rem 1.85rem;
+  border-radius: 9999px;
+  font-weight: 600;
+  font-size: 1rem;
+  text-decoration: none;
+  transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease,
+    box-shadow 0.18s ease;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .primaryCta,
+  .secondaryCta {
+    transition: transform 0.18s ease, background-color 0.18s ease, border-color 0.18s ease,
+      color 0.18s ease, box-shadow 0.18s ease;
+  }
+
+  .primaryCta:hover,
+  .secondaryCta:hover {
+    transform: translateY(-2px);
+  }
+}
+
+.primaryCta {
+  background-color: var(--air-crimson);
+  color: #ffffff;
+  border: 1.5px solid var(--air-crimson);
+  box-shadow: 0 12px 26px -8px var(--air-crimson-glow);
+}
+
+.primaryCta:hover {
+  background-color: var(--air-crimson-dark);
+  border-color: var(--air-crimson-dark);
+  color: #ffffff;
+  text-decoration: none;
+  box-shadow: 0 16px 32px -8px var(--air-crimson-glow);
+}
+
+.secondaryCta {
+  background-color: var(--air-bg-surface);
+  color: var(--air-text-primary);
+  border: 1.5px solid var(--air-border-strong);
+}
+
+.secondaryCta:hover {
+  border-color: var(--ifm-color-primary);
+  color: var(--ifm-color-primary);
+  text-decoration: none;
+}
+
+.heroVisual {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.artworkWrap {
+  position: relative;
+  width: 100%;
+  max-width: 640px;
+}
+
+.heroCenterLogo {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 24%;
+  max-width: 148px;
+  height: auto;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.heroArtworkLight {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 28px;
+  mix-blend-mode: multiply;
+}
+
+.heroArtworkDark {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 28px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 28px 60px -20px rgba(0, 0, 0, 0.7);
 }
 
 @media screen and (max-width: 996px) {
   .heroBanner {
-    padding: 6rem 0;
+    padding: 3rem 0 3.75rem;
   }
-  .heroBannerLeft {
+
+  .heroInner {
+    grid-template-columns: 1fr;
+    gap: 2.25rem;
+  }
+
+  .heroCopy {
+    align-items: center;
     text-align: center;
   }
 
-  .heroBannerRight {
-    text-align: center;
+  .buttons {
+    justify-content: center;
   }
 }

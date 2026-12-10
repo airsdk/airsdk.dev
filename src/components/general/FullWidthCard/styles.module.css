@@ -1,28 +1,42 @@
 .fullwidthCard {
-  /* height: 100%; */
-  padding: 30px;
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  gap: 2.5rem;
+  align-items: center;
+  padding: 2.25rem;
+  margin-bottom: 1.75rem;
+  border-radius: 22px;
+  background-color: var(--air-bg-surface);
+  border: 1px solid var(--air-border-subtle);
+  box-shadow: var(--air-shadow-sm);
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
 }
 
-.fullwidthCard p {
-  text-align: left;
-}
-
-.fullwidthCardImage {
-  max-height: 175px;
-  overflow: hidden;
+.fullwidthCard:hover {
+  border-color: var(--air-border-accent);
+  box-shadow: var(--air-shadow-md);
 }
 
 .fullwidthLeft {
-  margin-bottom: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
 }
 
-.fullwidthLeft img {
-  max-height: 80px;
-  max-width: 150px;
-  overflow: hidden;
-  margin-bottom: 20px;
+.fullwidthLeft p {
+  text-align: left;
+  color: var(--air-text-secondary);
+  line-height: 1.65;
 }
 
 .fullwidthRight {
-  padding: 40px;
+  min-width: 0;
+}
+
+@media screen and (max-width: 996px) {
+  .fullwidthCard {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    padding: 1.5rem;
+  }
 }

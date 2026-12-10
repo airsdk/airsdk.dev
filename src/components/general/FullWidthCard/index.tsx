@@ -1,14 +1,16 @@
 import React from 'react';
-import clsx from 'clsx';
 import styles from './styles.module.css';
 
-export default function FullWidthCard(props) {
+interface FullWidthCardProps {
+  left: React.ReactNode;
+  right: React.ReactNode;
+}
+
+export default function FullWidthCard({ left, right }: FullWidthCardProps) {
   return (
-    <div className={clsx('card', 'margin-bottom--lg', styles.fullwidthCard)}>
-      <div className={clsx('row')}>
-        <div className={clsx('col', 'col--4', styles.fullwidthLeft)}>{props.left}</div>
-        <div className={clsx('col', 'col--8', styles.fullwidthRight)}>{props.right}</div>
-      </div>
-    </div>
+    <article className={styles.fullwidthCard}>
+      <div className={styles.fullwidthLeft}>{left}</div>
+      <div className={styles.fullwidthRight}>{right}</div>
+    </article>
   );
 }

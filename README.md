@@ -59,7 +59,7 @@ Read the [contributing guide](CONTRIBUTING.md) to learn about how you can contri
 └── sidebars.js
 ```
 
-- `news` contains news articles. Generally these will only be published by Harman.
+- `news` contains news articles.
 - `docs` contains the documentation markdown. This includes tutorials, guides and the developer articles. 
 - `reference` contains the AIR and ActionScript reference materials. 
 - `src` contains the site source.

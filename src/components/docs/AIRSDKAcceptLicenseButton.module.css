@@ -1,7 +1,16 @@
-/* stylelint-disable docusaurus/copyright-header */
+.licenseCard {
+  padding: 1.25rem 1.4rem;
+  border-radius: 14px;
+  background-color: var(--air-bg-surface);
+  border: 1px solid var(--air-border-subtle);
+  box-shadow: var(--air-shadow-sm);
+}
+
+.licenseText {
+  margin: 0 0 1rem;
+  color: var(--air-text-secondary);
+}
 
 .acceptButton {
-  margin-bottom: 1em;
-  margin-top: 1rem;
-  align-items: bottom;
+  cursor: pointer;
 }

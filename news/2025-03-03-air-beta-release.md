@@ -15,7 +15,7 @@ Finally, our first 51.2 BETA version is available for download. There are a numb
 [Feedback and bug reports](https://github.com/airsdk/Adobe-Runtime-Support/issues/new/choose) are welcome, of course! But please don't use this in any production software.
 :::
 
-- [Release Notes](https://airsdk.harman.com/api/versions/51.2.0.1/release-notes/Release_Notes_AIR_SDK_51.2.0.pdf)  
+- [Release Notes](https://airsdk.wxlift.com/api/versions/51.2.0.1/release-notes/Release_Notes_AIR_SDK_51.2.0.pdf)  
 - Download: Please use the [AIR SDK Manager](https://airsdk.dev/docs/basics/getting-started) 
   - Go to "Settings" 
   - Enable "Show Pre-releases"
@@ -28,7 +28,7 @@ Finally, our first 51.2 BETA version is available for download. There are a numb
 
 ### Features
 
-- AIR-6452: Updating ADT analytics to use airsdk.harman.com and log country/language
+- AIR-6452: Updating ADT analytics to use airsdk.wxlift.com and log country/language
 - AIR-7037: Adding support for coloured emoji using DirectWrite font support
 - AIR-7330: Android SecureSocket to be implemented via Android's SSLSocket class
 - AIR-7397: AIR Windows to support ANGLE for OpenGL ES rendering

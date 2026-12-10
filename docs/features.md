@@ -24,9 +24,9 @@ AIR applications are installed and run just like any other desktop or mobile app
 
 ## Mature and free environment
 
-AIR was released in 2008 by Adobe and is very stable and mature. It has been used in countless projects by big companies over the years. It is now actively maintained and updated by Harman, a Samsung company.
+AIR was released in 2008 by Adobe and is very stable and mature. It has been used in countless projects by big companies over the years. It is now actively maintained and updated by Wipro.
 
-- AIR has a free tier that allows you to develop your applications completely for free! (only an AIR splash screen will be displayed at startup). [Reasonable paid tiers](https://airsdk.harman.com/pricing) will remove the default splash screen and give you access to extra support.
+- AIR has a free tier that allows you to develop your applications completely for free! (only an AIR splash screen will be displayed at startup). [Reasonable paid tiers](https://airsdk.wxlift.com/pricing) will remove the default splash screen and give you access to extra support.
 - You can use ActionScript 3 to develop elegant OOP code (the Haxe language can also be used to compile to AIR for even more advanced language features).
 - AIR offers a [very rich API](/reference) covering many areas: Graphics (vectors and bitmap), Animation, User input, Rich text display, Sound, Networking, Data storage...
 - Many libraries and code examples are already available.

@@ -1,29 +1,183 @@
-.feature {
-  padding: 4rem;
-  margin-top: 2rem;
-  margin-bottom: 2rem;
+.codeLayout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.25fr);
+  gap: 3.5rem;
   align-items: center;
 }
 
-.content {
-  margin-top: 1rem;
+.infoCol {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.eyebrow {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--air-sky);
+  margin-bottom: 0.65rem;
 }
 
 .title {
-  font-size: x-large;
+  font-size: clamp(1.9rem, 3.2vw, 2.6rem);
+  font-weight: 800;
+  line-height: 1.14;
+  letter-spacing: -0.03em;
+  margin-bottom: 1rem;
 }
 
 .subtitle {
-  font-size: large;
+  font-size: 1.04rem;
+  line-height: 1.7;
+  color: var(--air-text-secondary);
+  margin-bottom: 1.5rem;
 }
 
-.featureSvg {
-  height: 200px;
-  width: 200px;
+.tabList {
+  display: inline-flex;
+  gap: 0.4rem;
+  padding: 4px;
+  border-radius: 9999px;
+  background-color: var(--air-bg-subtle);
+  border: 1px solid var(--air-border-subtle);
+  margin-bottom: 1.75rem;
+}
+
+.tabButton {
+  border: none;
+  background: transparent;
+  color: var(--air-text-secondary);
+  padding: 0.45rem 1rem;
+  border-radius: 9999px;
+  font-family: inherit;
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.16s ease, color 0.16s ease;
+}
+
+.tabButtonActive {
+  background-color: var(--air-bg-surface);
+  color: var(--air-text-primary);
+  box-shadow: var(--air-shadow-sm);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.secondaryLink {
+  font-weight: 600;
+  font-size: 0.975rem;
+  color: var(--air-text-primary);
+  text-decoration: none;
+}
+
+.secondaryLink:hover {
+  color: var(--ifm-color-primary);
+  text-decoration: none;
+}
+
+.editorCol {
+  min-width: 0;
+}
+
+.editorWindow {
+  border-radius: 20px;
+  overflow: hidden;
+  background-color: #1e1e1e;
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  box-shadow: var(--air-shadow-lg);
+}
+
+.editorHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.8rem 1.1rem;
+  background-color: #141926;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+}
+
+.windowDots {
+  display: flex;
+  gap: 0.42rem;
+}
+
+.dotRed,
+.dotYellow,
+.dotGreen {
+  width: 11px;
+  height: 11px;
+  border-radius: 999px;
+}
+
+.dotRed {
+  background-color: #ff5f56;
+}
+
+.dotYellow {
+  background-color: #ffbd2e;
+}
+
+.dotGreen {
+  background-color: #27c93f;
+}
+
+.fileName {
+  font-family: var(--ifm-font-family-monospace);
+  font-size: 0.82rem;
+  color: #cbd5e1;
+  font-weight: 500;
+}
+
+.copyButton {
+  background: rgba(255, 255, 255, 0.08);
+  color: #e2e8f0;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 9999px;
+  padding: 0.28rem 0.8rem;
+  font-size: 0.76rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.copyButton:hover {
+  background: rgba(255, 255, 255, 0.18);
+  color: #ffffff;
+}
+
+.codePre {
+  margin: 0;
+  padding: 1.35rem 1.1rem;
+  font-family: var(--ifm-font-family-monospace);
+  font-size: 0.86rem;
+  line-height: 1.65;
+  overflow-x: auto;
+  border: none;
+  border-radius: 0;
+}
+
+.lineNumber {
+  display: inline-block;
+  width: 2rem;
+  user-select: none;
+  opacity: 0.38;
+  text-align: right;
+  margin-right: 1rem;
+}
+
+.lineContent {
+  white-space: pre;
 }
 
 @media screen and (max-width: 996px) {
-  .feature {
-    padding: 0;
+  .codeLayout {
+    grid-template-columns: 1fr;
+    gap: 2.25rem;
   }
 }
