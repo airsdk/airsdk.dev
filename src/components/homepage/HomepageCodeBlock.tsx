@@ -93,15 +93,14 @@ export default function HomepageCodeBlock() {
         <h2 className={styles.title}>Familiar, strongly typed, and expressive</h2>
         <p className={styles.subtitle}>{active.summary}</p>
 
-        <div className={styles.tabList} role="tablist" aria-label="ActionScript code examples">
+        <div className={styles.tabList} role="group" aria-label="ActionScript code examples">
           {EXAMPLES.map((example) => {
             const isSelected = example.id === active.id;
             return (
               <button
                 key={example.id}
                 type="button"
-                role="tab"
-                aria-selected={isSelected}
+                aria-pressed={isSelected}
                 className={clsx(styles.tabButton, isSelected && styles.tabButtonActive)}
                 onClick={() => {
                   setActiveId(example.id);
