@@ -58,13 +58,13 @@ export type Application = {
 // Add your application to this list
 const Applications: Application[] = [
   {
-      title: 'FlashWords AAC',
-      description: 'FlashWords AAC is an application for the Early Reading method which is successfully applied in the education of children with a delayed development that also affects speech development (e.g. Down Syndrom). The main goal is to support speech development. ',
-      preview: require('./showcase/flashwordsaac.png'),
-      publishDate: new Date(2015, 9, 30),
-      tags: ['education', 'mobile', 'desktop', 'game'],
-      website: 'https://www.integratools.at',
-      appStoreUrl: 'https://apps.apple.com/at/app/flashwords-aac/id1019094526',
+    title: 'FlashWords AAC',
+    description: 'FlashWords AAC is an application for the Early Reading method which is successfully applied in the education of children with a delayed development that also affects speech development (e.g. Down Syndrom). The main goal is to support speech development. ',
+    preview: require('./showcase/flashwordsaac.png'),
+    publishDate: new Date(2015, 9, 30),
+    tags: ['education', 'mobile', 'desktop', 'game'],
+    website: 'https://www.integratools.at',
+    appStoreUrl: 'https://apps.apple.com/at/app/flashwords-aac/id1019094526',
   },
   {
     title: 'String art DIY',
@@ -95,7 +95,7 @@ const Applications: Application[] = [
     preview: require('./showcase/airpackagemanager.png'),
     publishDate: new Date(2021, 10, 14),
     tags: ['commandline', 'utility', 'highlight'],
-    website: 'https://github.com/airsdk/apm',
+    website: 'https://apm.airsdk.dev',
   },
   {
     title: 'Bonza Jigsaw',
