@@ -15,7 +15,7 @@ export default function HomepageHeader() {
             </h1>
             <p className={styles.heroSubtitle}>
               AIR transforms your ActionScript codebase into fast, GPU-accelerated native
-              apps and games for mobile, desktop, and TV—all from a single codebase.
+              apps and games for mobile, desktop, and TV - all from a single codebase.
             </p>
             <div className={styles.buttons}>
               <Link className={styles.primaryCta} to="/docs/basics/getting-started">

@@ -35,7 +35,7 @@ const Pillars = [
     title: 'Flexible',
     illustration: <FlexiblePillarIllustration />,
     description:
-      'Target iOS, Android, Windows, macOS, Linux, and TV from one ActionScript codebase—extended directly with Native Extensions (ANEs).',
+      'Target iOS, Android, Windows, macOS, Linux, and TV from one ActionScript codebase - extended directly with Native Extensions (ANEs).',
   },
 ];
 
@@ -74,7 +74,7 @@ const FeatureSpotlights = [
     title: 'Unlock native platform power',
     illustration: <NativeExtensionsIllustration />,
     description:
-      'Bridge ActionScript directly to Swift, Objective-C, Kotlin, Java, or C/C++ with AIR Native Extensions (ANEs). Integrate in-app billing, push notifications, AR, and native OS capabilities—and install packages cleanly with apm.',
+      'Bridge ActionScript directly to Swift, Objective-C, Kotlin, Java, or C/C++ with AIR Native Extensions (ANEs). Integrate in-app billing, push notifications, AR, and native OS capabilities - and install packages cleanly with apm.',
     ctaLabel: 'Learn about ANEs',
     ctaUrl: '/docs/building/using-native-extensions',
     secondaryLabel: 'Install apm',
@@ -88,7 +88,7 @@ const FeatureSpotlights = [
     title: 'Proven creative & game tooling',
     illustration: <MatureEnvironmentIllustration />,
     description:
-      'Built on years of production shipping, AIR pairs seamlessly with Adobe Animate for vector animations and rich timelines alongside modern IDEs like IntelliJ IDEA, VS Code, and Moonshine—backed by libraries like Starling and Feathers.',
+      'Built on years of production shipping, AIR pairs seamlessly with Adobe Animate for vector animations and rich timelines alongside modern IDEs like IntelliJ IDEA, VS Code, and Moonshine - backed by libraries like Starling and Feathers.',
     ctaLabel: 'Explore the docs',
     ctaUrl: '/docs',
     secondaryLabel: 'Join the community',
@@ -134,7 +134,7 @@ export default function Home() {
           </div>
         </section>
 
-        {/* Built with AIR — Production Showcase Strip */}
+        {/* Built with AIR - Production Showcase Strip */}
         <section className={styles.showcaseSection}>
           <div className="container">
             <div className={styles.showcaseHeaderRow}>
