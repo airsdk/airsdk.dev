@@ -239,9 +239,23 @@ h6 {
 
 /* Clean sticky navbar (flutter.dev style) */
 .navbar {
+  background-color: transparent;
+  border-bottom: 1px solid var(--air-border-subtle);
+}
+
+.navbar::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-color: var(--ifm-navbar-background-color);
   backdrop-filter: saturate(180%) blur(14px);
   -webkit-backdrop-filter: saturate(180%) blur(14px);
-  border-bottom: 1px solid var(--air-border-subtle);
+  pointer-events: none;
+}
+
+.navbar-sidebar {
+  background-color: var(--air-bg-canvas);
 }
 
 .navbar__brand {
