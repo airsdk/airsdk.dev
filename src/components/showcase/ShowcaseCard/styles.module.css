@@ -165,8 +165,8 @@
   align-items: center;
   justify-content: center;
   width: 100%;
-  padding: 0.62rem 1rem;
-  border-radius: 10px;
+  padding: 0.62rem 1.1rem;
+  border-radius: 9999px;
   background-color: var(--air-bg-subtle);
   border: 1px solid var(--air-border-subtle);
   color: var(--air-text-primary);

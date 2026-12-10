@@ -13,11 +13,11 @@ class AIRSDKAcceptLicenseButton extends Component<{ handleAccept?: () => void }>
         <p className={styles.licenseText}>
           In order to download the AIR SDK you must accept the{' '}
           <a
-            href="https://airsdk.harman.com/assets/pdfs/HARMAN%20AIR%20SDK%20License%20Agreement.pdf"
+            href="https://airsdk.wxlift.com/assets/pdfs/Wipro%20AIR%20SDK%20License%20Agreement.pdf"
             target="_blank"
             rel="noreferrer noopener"
           >
-            HARMAN AIR SDK License Agreement
+            AIR SDK License Agreement
           </a>
           .
         </p>

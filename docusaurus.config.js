@@ -89,6 +89,12 @@ module.exports = {
         { to: '/community', label: 'Community', position: 'left' },
         { to: '/news', label: 'News', position: 'left' },
         {
+          to: '/docs/basics/getting-started',
+          label: 'Get started',
+          position: 'right',
+          className: 'navbar-cta-pill',
+        },
+        {
           href: 'https://github.com/airsdk/airsdk.dev',
           'aria-label': 'GitHub repository',
           position: 'right',

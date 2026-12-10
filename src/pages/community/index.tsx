@@ -28,7 +28,7 @@ const CHANNELS = [
     eyebrow: 'Bug Reports & Feature Requests',
     title: 'Issue Tracker',
     description:
-      'Run into a runtime bug or want to propose a new platform feature for AIR? Head to the official HARMAN AIR Runtime Support issue tracker on GitHub.',
+      'Run into a runtime bug or want to propose a new platform feature for AIR? Head to the official AIR Runtime Support issue tracker on GitHub.',
     cta: 'Open Issue Tracker',
     url: 'https://github.com/airsdk/Adobe-Runtime-Support/issues',
     logo: '/images/GitHub_Logo.png',

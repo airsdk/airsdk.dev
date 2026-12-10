@@ -1,27 +1,32 @@
 .showcaseHeader {
   position: relative;
   overflow: hidden;
-  background-color: var(--air-bg-hero);
-  color: #ffffff;
-  padding: 4.25rem 0 4.5rem;
-  border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+  background: var(--air-bg-hero);
+  padding: 4rem 0 4.5rem;
+  border-bottom: 1px solid var(--air-border-subtle);
 }
 
-.headerAtmosphere {
+.headerWash {
   position: absolute;
   inset: 0;
   pointer-events: none;
   background:
-    radial-gradient(55% 80% at 76% 50%, rgba(237, 28, 35, 0.2), transparent 68%),
-    radial-gradient(45% 60% at 15% 25%, rgba(99, 102, 241, 0.16), transparent 65%);
+    radial-gradient(50% 70% at 18% 20%, rgba(2, 125, 253, 0.08), transparent 70%),
+    radial-gradient(52% 70% at 84% 25%, rgba(237, 28, 35, 0.08), transparent 70%);
+}
+
+[data-theme='dark'] .headerWash {
+  background:
+    radial-gradient(55% 75% at 76% 45%, rgba(237, 28, 35, 0.18), transparent 68%),
+    radial-gradient(45% 60% at 15% 25%, rgba(56, 189, 248, 0.14), transparent 65%);
 }
 
 .headerInner {
   position: relative;
   z-index: 1;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: 3rem;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.1fr);
+  gap: 2.75rem;
   align-items: center;
 }
 
@@ -31,42 +36,28 @@
   align-items: flex-start;
 }
 
-.badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  padding: 0.36rem 0.85rem;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  color: #e2e8f0;
-  font-size: 0.8125rem;
-  font-weight: 600;
-  margin-bottom: 1.15rem;
-}
-
-.badgeDot {
-  width: 8px;
-  height: 8px;
-  border-radius: 999px;
-  background-color: var(--air-crimson);
-  box-shadow: 0 0 10px var(--air-crimson);
+.eyebrow {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--ifm-color-primary);
+  margin-bottom: 0.65rem;
 }
 
 .title {
-  font-size: clamp(2rem, 3.6vw, 3rem);
+  font-size: clamp(2.15rem, 4vw, 3.35rem);
   font-weight: 800;
-  line-height: 1.12;
-  color: #ffffff;
-  margin-bottom: 0.9rem;
+  line-height: 1.08;
+  letter-spacing: -0.035em;
+  color: var(--air-text-primary);
+  margin-bottom: 1rem;
 }
 
 .description {
   font-size: 1.08rem;
   line-height: 1.65;
-  color: #cbd5e1;
+  color: var(--air-text-secondary);
   max-width: 48ch;
-  margin-bottom: 1.75rem;
+  margin-bottom: 1.85rem;
 }
 
 .buttons {
@@ -78,20 +69,20 @@
 .primaryCta {
   display: inline-flex;
   align-items: center;
-  padding: 0.78rem 1.4rem;
-  border-radius: 12px;
-  background: linear-gradient(135deg, #f1272e 0%, #c81319 100%);
+  padding: 0.82rem 1.7rem;
+  border-radius: 9999px;
+  background-color: var(--air-crimson);
   color: #ffffff;
   font-weight: 600;
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  box-shadow: 0 12px 24px -8px rgba(237, 28, 35, 0.55);
+  border: 1.5px solid var(--air-crimson);
+  box-shadow: 0 12px 24px -8px var(--air-crimson-glow);
   text-decoration: none;
-  transition: box-shadow 0.18s ease;
+  transition: background-color 0.18s ease, box-shadow 0.18s ease;
 }
 
 @media (prefers-reduced-motion: no-preference) {
   .primaryCta {
-    transition: transform 0.18s ease, box-shadow 0.18s ease;
+    transition: transform 0.18s ease, background-color 0.18s ease, box-shadow 0.18s ease;
   }
 
   .primaryCta:hover {
@@ -100,9 +91,10 @@
 }
 
 .primaryCta:hover {
+  background-color: var(--air-crimson-dark);
+  border-color: var(--air-crimson-dark);
   color: #ffffff;
   text-decoration: none;
-  box-shadow: 0 16px 32px -6px rgba(237, 28, 35, 0.68);
 }
 
 .headerVisual {
@@ -110,30 +102,36 @@
   justify-content: center;
 }
 
-.artworkFrame {
+.artworkWrap {
   width: 100%;
-  max-width: 540px;
-  border-radius: 20px;
-  overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  box-shadow: 0 28px 60px -20px rgba(0, 0, 0, 0.7);
-  background-color: #0b0f1a;
+  max-width: 580px;
 }
 
-.artwork {
+.artworkLight {
   display: block;
   width: 100%;
   height: auto;
+  border-radius: 24px;
+  mix-blend-mode: multiply;
+}
+
+.artworkDark {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 24px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 28px 60px -20px rgba(0, 0, 0, 0.7);
 }
 
 @media screen and (max-width: 996px) {
   .showcaseHeader {
-    padding: 3.25rem 0 3.5rem;
+    padding: 3rem 0 3.5rem;
   }
 
   .headerInner {
     grid-template-columns: 1fr;
-    gap: 2.25rem;
+    gap: 2rem;
   }
 
   .headerCopy {

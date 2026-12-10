@@ -11,8 +11,8 @@ tags: [ airsdk, updates ]
 Whilst the 51.2 branch is still in 'beta' state, we have another set of bug fixes in the 51.1 branch.. which might be the last; these changes (and those from 51.1.3.7) will be merged into the next 51.2 release.
 :::
 
-- [Release Notes](https://airsdk.harman.com/api/versions/51.1.3.8/release-notes/Release_Notes_AIR_SDK_51.1.3.pdf)  
-- [Download](https://airsdk.harman.com/download/51.1.3.8)  
+- [Release Notes](https://airsdk.wxlift.com/api/versions/51.1.3.8/release-notes/Release_Notes_AIR_SDK_51.1.3.pdf)  
+- [Download](https://airsdk.wxlift.com/download/51.1.3.8)  
 
 {/* truncate */}
 

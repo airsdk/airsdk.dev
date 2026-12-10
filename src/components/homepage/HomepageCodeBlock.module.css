@@ -1,13 +1,84 @@
-.codeSectionCard {
+.codeLayout {
   display: grid;
-  grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.9fr);
-  gap: 3rem;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.25fr);
+  gap: 3.5rem;
   align-items: center;
-  padding: 2.5rem;
-  border-radius: 24px;
-  background-color: var(--air-bg-surface);
+}
+
+.infoCol {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.eyebrow {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--air-sky);
+  margin-bottom: 0.65rem;
+}
+
+.title {
+  font-size: clamp(1.9rem, 3.2vw, 2.6rem);
+  font-weight: 800;
+  line-height: 1.14;
+  letter-spacing: -0.03em;
+  margin-bottom: 1rem;
+}
+
+.subtitle {
+  font-size: 1.04rem;
+  line-height: 1.7;
+  color: var(--air-text-secondary);
+  margin-bottom: 1.5rem;
+}
+
+.tabList {
+  display: inline-flex;
+  gap: 0.4rem;
+  padding: 4px;
+  border-radius: 9999px;
+  background-color: var(--air-bg-subtle);
   border: 1px solid var(--air-border-subtle);
-  box-shadow: var(--air-shadow-md);
+  margin-bottom: 1.75rem;
+}
+
+.tabButton {
+  border: none;
+  background: transparent;
+  color: var(--air-text-secondary);
+  padding: 0.45rem 1rem;
+  border-radius: 9999px;
+  font-family: inherit;
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.16s ease, color 0.16s ease;
+}
+
+.tabButtonActive {
+  background-color: var(--air-bg-surface);
+  color: var(--air-text-primary);
+  box-shadow: var(--air-shadow-sm);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.secondaryLink {
+  font-weight: 600;
+  font-size: 0.975rem;
+  color: var(--air-text-primary);
+  text-decoration: none;
+}
+
+.secondaryLink:hover {
+  color: var(--ifm-color-primary);
+  text-decoration: none;
 }
 
 .editorCol {
@@ -15,19 +86,19 @@
 }
 
 .editorWindow {
-  border-radius: 16px;
+  border-radius: 20px;
   overflow: hidden;
   background-color: #1e1e1e;
   border: 1px solid rgba(148, 163, 184, 0.22);
-  box-shadow: 0 20px 44px -16px rgba(15, 23, 42, 0.45);
+  box-shadow: var(--air-shadow-lg);
 }
 
 .editorHeader {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0.75rem 1rem;
-  background-color: #141824;
+  padding: 0.8rem 1.1rem;
+  background-color: #141926;
   border-bottom: 1px solid rgba(148, 163, 184, 0.14);
 }
 
@@ -58,7 +129,7 @@
 
 .fileName {
   font-family: var(--ifm-font-family-monospace);
-  font-size: 0.8125rem;
+  font-size: 0.82rem;
   color: #cbd5e1;
   font-weight: 500;
 }
@@ -66,23 +137,23 @@
 .copyButton {
   background: rgba(255, 255, 255, 0.08);
   color: #e2e8f0;
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  border-radius: 8px;
-  padding: 0.28rem 0.7rem;
-  font-size: 0.75rem;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 9999px;
+  padding: 0.28rem 0.8rem;
+  font-size: 0.76rem;
   font-weight: 600;
   cursor: pointer;
   transition: background-color 0.15s ease, color 0.15s ease;
 }
 
 .copyButton:hover {
-  background: rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.18);
   color: #ffffff;
 }
 
 .codePre {
   margin: 0;
-  padding: 1.25rem 1rem;
+  padding: 1.35rem 1.1rem;
   font-family: var(--ifm-font-family-monospace);
   font-size: 0.86rem;
   line-height: 1.65;
@@ -104,60 +175,9 @@
   white-space: pre;
 }
 
-.infoCol {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-}
-
-.eyebrow {
-  display: inline-block;
-  font-size: 0.75rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.09em;
-  color: var(--ifm-color-primary);
-  background-color: var(--air-crimson-soft);
-  padding: 0.3rem 0.7rem;
-  border-radius: 999px;
-  margin-bottom: 0.9rem;
-}
-
-.title {
-  font-size: clamp(1.5rem, 2.4vw, 2rem);
-  font-weight: 800;
-  line-height: 1.2;
-  margin-bottom: 0.85rem;
-}
-
-.subtitle {
-  font-size: 1rem;
-  line-height: 1.7;
-  color: var(--air-text-secondary);
-  margin-bottom: 1.5rem;
-}
-
-.actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 1rem;
-}
-
-.secondaryLink {
-  font-weight: 600;
-  font-size: 0.95rem;
-  color: var(--air-text-primary);
-}
-
-.secondaryLink:hover {
-  color: var(--ifm-color-primary);
-}
-
 @media screen and (max-width: 996px) {
-  .codeSectionCard {
+  .codeLayout {
     grid-template-columns: 1fr;
-    gap: 2rem;
-    padding: 1.5rem;
+    gap: 2.25rem;
   }
 }

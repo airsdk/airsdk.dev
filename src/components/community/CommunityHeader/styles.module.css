@@ -1,20 +1,25 @@
 .communityHeader {
   position: relative;
   overflow: hidden;
-  background-color: var(--air-bg-hero);
-  color: #ffffff;
+  background: var(--air-bg-hero);
   padding: 4.5rem 0 4.75rem;
   text-align: center;
-  border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+  border-bottom: 1px solid var(--air-border-subtle);
 }
 
-.headerAtmosphere {
+.headerWash {
   position: absolute;
   inset: 0;
   pointer-events: none;
   background:
-    radial-gradient(50% 85% at 50% 10%, rgba(237, 28, 35, 0.22), transparent 70%),
-    radial-gradient(45% 70% at 85% 90%, rgba(59, 130, 246, 0.15), transparent 65%);
+    radial-gradient(50% 75% at 25% 15%, rgba(2, 125, 253, 0.08), transparent 70%),
+    radial-gradient(50% 75% at 75% 20%, rgba(237, 28, 35, 0.08), transparent 70%);
+}
+
+[data-theme='dark'] .headerWash {
+  background:
+    radial-gradient(50% 85% at 50% 10%, rgba(237, 28, 35, 0.18), transparent 70%),
+    radial-gradient(45% 70% at 85% 90%, rgba(56, 189, 248, 0.14), transparent 65%);
 }
 
 .headerInner {
@@ -25,40 +30,26 @@
   align-items: center;
 }
 
-.badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  padding: 0.36rem 0.85rem;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  color: #e2e8f0;
-  font-size: 0.8125rem;
-  font-weight: 600;
-  margin-bottom: 1.15rem;
-}
-
-.badgeDot {
-  width: 8px;
-  height: 8px;
-  border-radius: 999px;
-  background-color: var(--air-crimson);
-  box-shadow: 0 0 10px var(--air-crimson);
+.eyebrow {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--ifm-color-primary);
+  margin-bottom: 0.65rem;
 }
 
 .title {
-  font-size: clamp(2.1rem, 3.8vw, 3.1rem);
+  font-size: clamp(2.2rem, 4.2vw, 3.4rem);
   font-weight: 800;
-  line-height: 1.12;
-  color: #ffffff;
+  line-height: 1.08;
+  letter-spacing: -0.035em;
+  color: var(--air-text-primary);
   margin-bottom: 1rem;
 }
 
 .communityContent {
-  font-size: 1.08rem;
+  font-size: 1.1rem;
   line-height: 1.65;
-  color: #cbd5e1;
-  max-width: 62ch;
+  color: var(--air-text-secondary);
+  max-width: 60ch;
   margin: 0 auto;
 }

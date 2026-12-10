@@ -6,7 +6,7 @@ tags: [ airsdk, updates ]
 
 New AIR SDK Release **51.2.1.4**
 
-- [Release Notes](https://airsdk.harman.com/api/versions/51.2.1.4/release-notes/Release_Notes_AIR_SDK_51.2.1.pdf) 
+- [Release Notes](https://airsdk.wxlift.com/api/versions/51.2.1.4/release-notes/Release_Notes_AIR_SDK_51.2.1.pdf) 
 
 {/* truncate */}
 

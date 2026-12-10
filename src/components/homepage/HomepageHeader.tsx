@@ -1,70 +1,65 @@
 import React from 'react';
-import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 import Link from '@docusaurus/Link';
 import styles from './HomepageHeader.module.css';
 
-const PLATFORMS = ['iOS', 'Android', 'Windows', 'macOS', 'Linux'];
-
 export default function HomepageHeader() {
-  const { siteConfig } = useDocusaurusContext();
   return (
     <header className={styles.heroBanner}>
-      <div className={styles.heroAtmosphere} aria-hidden="true" />
-      <div className={styles.heroGrid} aria-hidden="true" />
+      <div className={styles.heroWash} aria-hidden="true" />
       <div className="container">
         <div className={styles.heroInner}>
           <div className={styles.heroCopy}>
-            <div className={styles.heroBadge}>
-              <span className={styles.badgeDot} aria-hidden="true" />
-              Cross-Platform Runtime &amp; ActionScript SDK
-            </div>
             <h1 className={styles.heroTitle}>
-              Build once. Ship everywhere with{' '}
-              <span className={styles.heroTitleAccent}>{siteConfig.title}</span>
+              Build apps for{' '}
+              <span className={styles.heroAccent}>any screen</span>
             </h1>
-            <p className={styles.heroSubtitle}>{siteConfig.tagline}</p>
-
+            <p className={styles.heroSubtitle}>
+              AIR transforms your ActionScript codebase into fast, GPU-accelerated native
+              apps and games for mobile, desktop, and TV—all from a single codebase.
+            </p>
             <div className={styles.buttons}>
               <Link className={styles.primaryCta} to="/docs/basics/getting-started">
-                Get Started
-                <span className={styles.ctaArrow} aria-hidden="true">
-                  &rarr;
-                </span>
+                Get started
               </Link>
-              <Link className={styles.secondaryCta} to="/docs/tutorials">
-                Explore Tutorials
+              <Link className={styles.secondaryCta} to="/docs">
+                Explore docs &rarr;
               </Link>
-              <Link className={styles.ghostCta} to="/showcase">
-                View Showcase
-              </Link>
-            </div>
-
-            <div className={styles.platformRow} aria-label="Supported target platforms">
-              <span className={styles.platformLabel}>Targets</span>
-              <ul className={styles.platformList}>
-                {PLATFORMS.map((platform) => (
-                  <li key={platform} className={styles.platformPill}>
-                    {platform}
-                  </li>
-                ))}
-              </ul>
             </div>
           </div>
 
           <div className={styles.heroVisual}>
-            <div className={styles.heroArtworkFrame}>
-              <picture>
-                <source srcSet="/images/hero-airsdk.webp" type="image/webp" />
+            <div className={styles.artworkWrap}>
+              <picture className="air-light-only">
+                <source srcSet="/images/hero-airsdk-light.webp" type="image/webp" />
                 <img
-                  src="/images/hero-airsdk.jpg"
-                  alt="AIR SDK crimson core connected to desktop, mobile, and 3D game surfaces"
+                  src="/images/hero-airsdk-light.jpg"
+                  alt="Desktop monitor, mobile game, and tablet dashboard surrounding the AIR SDK logo"
                   width={1152}
                   height={864}
                   fetchPriority="high"
                   decoding="async"
-                  className={styles.heroArtwork}
+                  className={styles.heroArtworkLight}
                 />
               </picture>
+              <picture className="air-dark-only">
+                <source srcSet="/images/hero-airsdk.webp" type="image/webp" />
+                <img
+                  src="/images/hero-airsdk.jpg"
+                  alt="Floating glass desktop, 3D game viewport, and smartphone surrounding the AIR SDK logo"
+                  width={1152}
+                  height={864}
+                  decoding="async"
+                  className={styles.heroArtworkDark}
+                />
+              </picture>
+              <img
+                src="/images/logo.svg"
+                alt=""
+                aria-hidden="true"
+                width={148}
+                height={148}
+                className={styles.heroCenterLogo}
+              />
             </div>
           </div>
         </div>

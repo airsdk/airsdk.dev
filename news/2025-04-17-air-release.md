@@ -6,7 +6,7 @@ tags: [ airsdk, updates ]
 
 **AIR SDK 51.2.1.1** has been released by Harman.  
 
-- [Release Notes](https://airsdk.harman.com/api/versions/51.2.1.1/release-notes/Release_Notes_AIR_SDK_51.2.1.pdf) or see https://airsdk.harman.com/release_notes?q=51.2.1.1
+- [Release Notes](https://airsdk.wxlift.com/api/versions/51.2.1.1/release-notes/Release_Notes_AIR_SDK_51.2.1.pdf) or see https://airsdk.wxlift.com/release_notes?q=51.2.1.1
 
 We have used the previous production release, 51.1.3.10, as the baseline for the below features/bug fix list - i.e. this disregards the updates from the pre-release versions (51.2.0.x).
 
@@ -14,7 +14,7 @@ We have used the previous production release, 51.1.3.10, as the baseline for the
 
 ### Features
 
-- AIR-6452: Updating ADT analytics to use airsdk.harman.com and log country/language
+- AIR-6452: Updating ADT analytics to use airsdk.wxlift.com and log country/language
 - AIR-7037: Adding support for coloured emoji using DirectWrite font support
 - AIR-7330: Android SecureSocket to be implemented via Android's SSLSocket class
 - AIR-7397: AIR Windows to support ANGLE for OpenGL ES rendering

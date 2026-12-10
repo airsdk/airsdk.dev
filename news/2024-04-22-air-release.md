@@ -7,8 +7,8 @@ tags: [ airsdk, updates ]
 
 **AIR SDK 50.2.5.1** has been released by Harman.  
 
-- [Release Notes](https://airsdk.harman.com/api/versions/50.2.5.1/release-notes/Release_Notes_AIR_SDK_50.2.5.pdf)  
-- [Download](https://airsdk.harman.com/download/50.2.5.1)  
+- [Release Notes](https://airsdk.wxlift.com/api/versions/50.2.5.1/release-notes/Release_Notes_AIR_SDK_50.2.5.pdf)  
+- [Download](https://airsdk.wxlift.com/download/50.2.5.1)  
 
 Release 50.2.5.1 of the AIR SDK is a feature update in order to provide some of the additional
 capabilities required to support Privacy Manifests for iPhone/iPad applications. There are some other

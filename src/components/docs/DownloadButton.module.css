@@ -2,10 +2,10 @@
   display: inline-flex;
   align-items: center;
   gap: 0.55rem;
-  padding: 0.72rem 1.3rem;
+  padding: 0.72rem 1.45rem;
   margin-right: 0.75rem;
   margin-bottom: 0.75rem;
-  border-radius: 10px;
+  border-radius: 9999px;
   font-weight: 600;
   font-size: 0.95rem;
   text-decoration: none;

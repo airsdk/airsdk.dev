@@ -7,8 +7,8 @@ tags: [ airsdk, updates ]
 
 **AIR SDK 33.1.1.889** has been released by Harman.  
 
-- [Release Notes](https://airsdk.harman.com/api/versions/33.1.1.889/release-notes/Release_Notes_AIR_SDK_33.1.1.889.pdf)  
-- [Download](https://airsdk.harman.com/download/33.1.1.889)  
+- [Release Notes](https://airsdk.wxlift.com/api/versions/33.1.1.889/release-notes/Release_Notes_AIR_SDK_33.1.1.889.pdf)  
+- [Download](https://airsdk.wxlift.com/download/33.1.1.889)  
 
 {/* truncate */}
 

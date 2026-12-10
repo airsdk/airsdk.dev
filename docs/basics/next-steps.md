@@ -31,7 +31,7 @@ Some of the important concepts are:
 
 - [Actionscript Reference](/reference)
 - [AIR Package Repository](https://repository.airsdk.dev)
-- [Harman AIR SDK](https://airsdk.harman.com/)
+- [AIR SDK](https://airsdk.wxlift.com/)
 
 
 Make sure you get involved in the AIR [community](/community), we would love to hear from you!

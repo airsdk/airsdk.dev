@@ -1,142 +1,104 @@
 import React from 'react';
 import Layout from '@theme/Layout';
 import Link from '@docusaurus/Link';
+import Image from '@theme/IdealImage';
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 import HomepageCodeBlock from '@site/src/components/homepage/HomepageCodeBlock';
 import HomepageFeature from '@site/src/components/homepage/HomepageFeature';
 import HomepageHeader from '@site/src/components/homepage/HomepageHeader';
-import HomepageLink from '@site/src/components/homepage/HomepageLink';
 import {
   CrossPlatformIllustration,
   MatureEnvironmentIllustration,
   LocalSimulatorIllustration,
   NativeExtensionsIllustration,
-  GuideIcon,
-  TutorialsIcon,
-  ReferenceIcon,
+  FastPillarIllustration,
+  ProductivePillarIllustration,
+  FlexiblePillarIllustration,
 } from '@site/src/components/homepage/FeatureIllustrations';
+import { SortedApplications } from '@site/src/data/applications';
 import styles from './index.module.css';
 
-const FeatureList = [
+const Pillars = [
   {
-    eyebrow: 'Single Codebase',
-    title: 'True Cross-Platform Delivery',
+    title: 'Fast',
+    illustration: <FastPillarIllustration />,
+    description:
+      'AIR compiles cleanly to native ARM and desktop binaries with GPU-accelerated Stage3D rendering for silky 60fps games and apps.',
+  },
+  {
+    title: 'Productive',
+    illustration: <ProductivePillarIllustration />,
+    description:
+      'Iterate quickly with the local AIR Debug Launcher (ADL), tight Adobe Animate asset workflows, and full profiling in Adobe Scout.',
+  },
+  {
+    title: 'Flexible',
+    illustration: <FlexiblePillarIllustration />,
+    description:
+      'Target iOS, Android, Windows, macOS, Linux, and TV from one ActionScript codebase—extended directly with Native Extensions (ANEs).',
+  },
+];
+
+const FeatureSpotlights = [
+  {
+    eyebrow: 'Multi-Platform',
+    accent: 'crimson' as const,
+    title: 'Reach users on every screen',
     illustration: <CrossPlatformIllustration />,
-    description: (
-      <>
-        AIR lets you build, package, and ship hardware-accelerated games and applications
-        for iOS, Android, Windows, macOS, and Linux from one shared ActionScript 3.0
-        codebase—cutting maintenance overhead without compromising native distribution.
-      </>
-    ),
-    highlights: [
-      'Package native installers, IPAs, and Android App Bundles (AAB)',
-      'GPU-accelerated Stage3D, Starling, and crisp vector rendering',
-    ],
+    description:
+      'Deploy to mobile, desktop, and television from a single ActionScript 3.0 codebase. Package signed IPAs, Android App Bundles (AAB), macOS PKG installers, and Windows executables without rewriting your app for each store.',
+    ctaLabel: 'See platform guides',
+    ctaUrl: '/docs/tutorials',
+    secondaryLabel: 'Supported features',
+    secondaryUrl: '/docs/features',
+    reverse: false,
+    tinted: true,
   },
   {
-    eyebrow: 'Battle-Tested Ecosystem',
-    title: 'Mature Environment & Creative Workflow',
-    illustration: <MatureEnvironmentIllustration />,
-    description: (
-      <>
-        With years of production apps and games behind it, AIR pairs a rich library
-        ecosystem with seamless animation and visual tooling such as Adobe Animate,
-        IntelliJ IDEA, Visual Studio Code, and Moonshine IDE.
-      </>
-    ),
-    highlights: [
-      'Tight integration with timeline animation and vector asset pipelines',
-      'Extensive community libraries, frameworks, and guides',
-    ],
-  },
-  {
-    eyebrow: 'Fast Iteration',
-    title: 'Develop & Debug Locally',
+    eyebrow: 'Developer Experience',
+    accent: 'sky' as const,
+    title: 'Transform your workflow',
     illustration: <LocalSimulatorIllustration />,
-    description: (
-      <>
-        Launch and inspect your application instantly using the local AIR Debug Launcher
-        (ADL) simulator—giving you rapid edit-compile-test loops without waiting on heavy
-        device emulators or repeated mobile deploys.
-      </>
-    ),
-    highlights: [
-      'Instant desktop and simulated mobile screen testing via ADL',
-      'Deep frame and memory profiling with Adobe Scout',
-    ],
+    description:
+      'Run and debug locally in seconds with the AIR Debug Launcher (ADL) instead of waiting on heavyweight emulators. Manage SDK releases effortlessly with AIR SDK Manager and inspect frame timings with Adobe Scout.',
+    ctaLabel: 'Install AIR SDK Manager',
+    ctaUrl: '/docs/basics/getting-started',
+    secondaryLabel: 'Set up your editor',
+    secondaryUrl: '/docs/basics/setup-an-editor',
+    reverse: true,
+    tinted: false,
   },
   {
-    eyebrow: 'Extensible Architecture',
-    title: 'Native Extensions (ANEs)',
+    eyebrow: 'Native Extensions',
+    accent: 'teal' as const,
+    title: 'Unlock native platform power',
     illustration: <NativeExtensionsIllustration />,
-    description: (
-      <>
-        Need platform-specific SDKs or low-level performance? AIR Native Extensions bridge
-        ActionScript directly to native Swift/Objective-C, Kotlin/Java, and C/C++ APIs—from
-        in-app purchases and notifications to hardware sensors.
-      </>
-    ),
-    highlights: [
-      'Direct access to native iOS, Android, Windows, and macOS APIs',
-      'Manage dependencies cleanly with AIR Package Manager (apm)',
-    ],
+    description:
+      'Bridge ActionScript directly to Swift, Objective-C, Kotlin, Java, or C/C++ with AIR Native Extensions (ANEs). Integrate in-app billing, push notifications, AR, and native OS capabilities—and install packages cleanly with apm.',
+    ctaLabel: 'Learn about ANEs',
+    ctaUrl: '/docs/building/using-native-extensions',
+    secondaryLabel: 'Install apm',
+    secondaryUrl: '/docs/basics/install-apm',
+    reverse: false,
+    tinted: true,
+  },
+  {
+    eyebrow: 'Mature Ecosystem',
+    accent: 'crimson' as const,
+    title: 'Proven creative & game tooling',
+    illustration: <MatureEnvironmentIllustration />,
+    description:
+      'Built on years of production shipping, AIR pairs seamlessly with Adobe Animate for vector animations and rich timelines alongside modern IDEs like IntelliJ IDEA, VS Code, and Moonshine—backed by libraries like Starling and Feathers.',
+    ctaLabel: 'Explore the docs',
+    ctaUrl: '/docs',
+    secondaryLabel: 'Join the community',
+    secondaryUrl: '/community',
+    reverse: true,
+    tinted: false,
   },
 ];
 
-const LinksList = [
-  {
-    title: "Beginner's Guide",
-    icon: <GuideIcon />,
-    description: 'Install AIR SDK Manager, configure your IDE, and run your first app.',
-    link: '/docs/basics/getting-started',
-    ctaLabel: 'Start building',
-  },
-  {
-    title: 'Tutorials',
-    icon: <TutorialsIcon />,
-    description: 'Step-by-step platform guides for iOS, Android, macOS, and Windows packaging.',
-    link: '/docs/tutorials',
-    ctaLabel: 'Browse tutorials',
-  },
-  {
-    title: 'API Reference',
-    icon: <ReferenceIcon />,
-    description: 'Complete ActionScript 3.0 & AIR Runtime class documentation.',
-    link: '/reference',
-    ctaLabel: 'Read ASDocs',
-  },
-];
-
-const HelloWorldExample = {
-  title: 'Clean, Expressive ActionScript 3.0',
-  description: (
-    <>
-      Create a display-list application in seconds. This example extends{' '}
-      <code>Sprite</code> and attaches a <code>TextField</code> to render{' '}
-      &ldquo;Hello World!&rdquo; across desktop and mobile targets with identical code.
-    </>
-  ),
-  language: 'actionscript',
-  codesrc: 'MyApp.as',
-  code: `package
-{
-    import flash.display.Sprite;
-    import flash.text.TextField;
-
-    public class MyApp extends Sprite
-    {
-        private var textField:TextField;
-
-        public function MyApp():void
-        {
-            textField = new TextField();
-            textField.text = "Hello World!";
-            addChild(textField);
-        }
-    }
-}`,
-};
+const FeaturedApps = SortedApplications.slice(0, 3);
 
 export default function Home() {
   const { siteConfig } = useDocusaurusContext();
@@ -144,64 +106,86 @@ export default function Home() {
     <Layout description={siteConfig.tagline}>
       <HomepageHeader />
 
-      <main className={styles.mainContent}>
-        {/* Quick Start Resource Cards */}
-        <section className={styles.quickLinksSection} aria-label="Quick start resources">
+      <main>
+        {/* Flutter.dev-style 3-column Fast / Productive / Flexible pillar row */}
+        <section className={styles.pillarsSection} aria-label="Core pillars">
           <div className="container">
-            <div className={styles.quickLinksGrid}>
-              {LinksList.map((item) => (
-                <HomepageLink key={item.title} {...item} />
+            <div className={styles.pillarsGrid}>
+              {Pillars.map((pillar) => (
+                <div key={pillar.title} className={styles.pillarItem}>
+                  <div className={styles.pillarIllustration}>{pillar.illustration}</div>
+                  <h2 className={styles.pillarTitle}>{pillar.title}</h2>
+                  <p className={styles.pillarDescription}>{pillar.description}</p>
+                </div>
               ))}
             </div>
           </div>
         </section>
 
-        {/* Core Capabilities */}
-        <section className={styles.featuresSection}>
+        {/* Full-bleed alternating editorial feature spotlights */}
+        {FeatureSpotlights.map((spotlight) => (
+          <HomepageFeature key={spotlight.title} {...spotlight} />
+        ))}
+
+        {/* ActionScript 3.0 Interactive Code Preview Band */}
+        <section className={styles.codeBand}>
           <div className="container">
-            <div className={styles.sectionHeader}>
-              <span className={styles.sectionEyebrow}>Why AIR SDK</span>
-              <h2 className={styles.sectionTitle}>
-                Everything you need to build &amp; ship cross-platform apps
-              </h2>
-              <p className={styles.sectionSubtitle}>
-                From indie games to enterprise desktop utilities, AIR combines native
-                packaging, GPU graphics, and fast developer workflows.
-              </p>
-            </div>
-            <div>
-              {FeatureList.map((props, idx) => (
-                <HomepageFeature key={props.title} reverse={idx % 2 === 1} {...props} />
-              ))}
-            </div>
+            <HomepageCodeBlock />
           </div>
         </section>
 
-        {/* ActionScript Spotlight */}
-        <section className={styles.codeSection}>
+        {/* Built with AIR — Production Showcase Strip */}
+        <section className={styles.showcaseSection}>
           <div className="container">
-            <HomepageCodeBlock {...HelloWorldExample} />
-          </div>
-        </section>
-
-        {/* Closing CTA Band */}
-        <section className={styles.ctaBandSection}>
-          <div className="container">
-            <div className={styles.ctaBand}>
-              <div className={styles.ctaBandCopy}>
-                <h2 className={styles.ctaBandTitle}>Ready to start building with AIR?</h2>
-                <p className={styles.ctaBandText}>
-                  Download the AIR SDK Manager to stay up to date with the latest HARMAN
-                  AIR releases, or connect with developers in the AIR community.
+            <div className={styles.showcaseHeaderRow}>
+              <div>
+                <span className={styles.showcaseEyebrow}>Showcase</span>
+                <h2 className={styles.showcaseTitle}>Built with AIR</h2>
+                <p className={styles.showcaseSubtitle}>
+                  See production games, creative apps, and developer tools shipped across
+                  app stores and desktops with the AIR SDK.
                 </p>
               </div>
-              <div className={styles.ctaBandActions}>
-                <Link className={styles.ctaBandPrimary} to="/docs/basics/getting-started">
-                  Install AIR SDK &rarr;
+              <Link className="button button--outline button--primary" to="/showcase">
+                See all apps &rarr;
+              </Link>
+            </div>
+
+            <div className={styles.showcaseGrid}>
+              {FeaturedApps.map((app) => (
+                <Link key={app.title} to="/showcase" className={styles.showcaseMiniCard}>
+                  <div className={styles.showcaseMiniImage}>
+                    <Image img={app.preview} alt={app.title} />
+                  </div>
+                  <div className={styles.showcaseMiniBody}>
+                    <h3 className={styles.showcaseMiniTitle}>{app.title}</h3>
+                    <p className={styles.showcaseMiniDesc}>{app.description}</p>
+                  </div>
                 </Link>
-                <Link className={styles.ctaBandSecondary} to="/community">
-                  Join Community
-                </Link>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* Iconic flutter.dev-style Color-Block Get Started CTA */}
+        <section className={styles.ctaBandSection}>
+          <div className="container">
+            <div className={styles.ctaCard}>
+              <div className={styles.ctaGeometric} aria-hidden="true" />
+              <div className={styles.ctaContent}>
+                <h2 className={styles.ctaTitle}>Get started</h2>
+                <p className={styles.ctaSubtitle}>
+                  Instant access to the AIR SDK Manager, step-by-step documentation, API
+                  reference, and the global AIR developer community.
+                </p>
+                <div className={styles.ctaActions}>
+                  <Link className={styles.ctaWhitePill} to="/docs/basics/getting-started">
+                    Install
+                  </Link>
+                  <Link className={styles.ctaWhiteLink} to="/docs">
+                    Read the docs &rarr;
+                  </Link>
+                </div>
               </div>
             </div>
           </div>

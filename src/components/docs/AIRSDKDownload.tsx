@@ -74,7 +74,7 @@ class AIRSDKDownload extends Component<{ platform?: string }> {
         ) : this.state.error ? (
           <div role="alert">
             Download links are currently unavailable.{' '}
-            <a href={this.airDownloadURL}>Download AIR SDK from HARMAN</a>.
+            <a href={this.airDownloadURL}>Download AIR SDK</a>.
           </div>
         ) : (
           <div>
@@ -85,7 +85,7 @@ class AIRSDKDownload extends Component<{ platform?: string }> {
                 <DownloadButton downloadUrl={this.downloadURLForPlatform(false)}
                   label="Download"
                 />
-                
+
                 <DownloadButton downloadUrl={this.downloadURLForPlatform(true)}
                   label="Download for Flex"
                   highlight={false}

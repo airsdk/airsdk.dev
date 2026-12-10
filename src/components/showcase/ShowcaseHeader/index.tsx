@@ -7,7 +7,7 @@ interface ShowcaseHeaderProps {
   description: string;
   linkText: string;
   linkUrl: string;
-  totalCount: number;
+  totalCount?: number;
 }
 
 export default function ShowcaseHeader({
@@ -19,16 +19,17 @@ export default function ShowcaseHeader({
 }: ShowcaseHeaderProps) {
   return (
     <header className={styles.showcaseHeader}>
-      <div className={styles.headerAtmosphere} aria-hidden="true" />
+      <div className={styles.headerWash} aria-hidden="true" />
       <div className="container">
         <div className={styles.headerInner}>
           <div className={styles.headerCopy}>
-            <div className={styles.badge}>
-              <span className={styles.badgeDot} aria-hidden="true" />
-              {totalCount} Production Apps &amp; Games
-            </div>
+            {typeof totalCount === 'number' && (
+              <span className={styles.eyebrow}>
+                {totalCount} Production Apps &amp; Games
+              </span>
+            )}
             <h1 className={styles.title}>{title}</h1>
-            <p className={styles.description}>{description}</p>
+            {description && <p className={styles.description}>{description}</p>}
             <div className={styles.buttons}>
               <Link className={styles.primaryCta} to={linkUrl}>
                 {linkText} &rarr;
@@ -37,17 +38,28 @@ export default function ShowcaseHeader({
           </div>
 
           <div className={styles.headerVisual}>
-            <div className={styles.artworkFrame}>
-              <picture>
-                <source srcSet="/images/hero-showcase.webp" type="image/webp" />
+            <div className={styles.artworkWrap}>
+              <picture className="air-light-only">
+                <source srcSet="/images/hero-showcase-light.webp" type="image/webp" />
                 <img
-                  src="/images/hero-showcase.jpg"
-                  alt="Floating gallery of cross-platform games and applications built with AIR SDK"
+                  src="/images/hero-showcase-light.jpg"
+                  alt="Floating collage of colorful mobile and desktop apps built with AIR SDK"
                   width={1200}
                   height={675}
                   fetchPriority="high"
                   decoding="async"
-                  className={styles.artwork}
+                  className={styles.artworkLight}
+                />
+              </picture>
+              <picture className="air-dark-only">
+                <source srcSet="/images/hero-showcase.webp" type="image/webp" />
+                <img
+                  src="/images/hero-showcase.jpg"
+                  alt="Floating dark-glass gallery of apps and games built with AIR SDK"
+                  width={1200}
+                  height={675}
+                  decoding="async"
+                  className={styles.artworkDark}
                 />
               </picture>
             </div>

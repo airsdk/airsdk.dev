@@ -7,8 +7,8 @@ tags: [ airsdk, updates ]
 
 **AIR SDK 50.2.4.5** has been released by Harman.  
 
-- [Release Notes](https://airsdk.harman.com/api/versions/50.2.4.5/release-notes/Release_Notes_AIR_SDK_50.2.4.pdf)  
-- [Download](https://airsdk.harman.com/download/50.2.4.5)  
+- [Release Notes](https://airsdk.wxlift.com/api/versions/50.2.4.5/release-notes/Release_Notes_AIR_SDK_50.2.4.pdf)  
+- [Download](https://airsdk.wxlift.com/download/50.2.4.5)  
 
 Release 50.2.4.5 includes a number of bug fixes that had been provided also within the 51.0 pre- release branch but were also considered useful to release into production at an earlier date, across various different platforms.
 

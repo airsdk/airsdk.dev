@@ -486,3 +486,125 @@ export function ReferenceIcon() {
     </svg>
   );
 }
+
+export function FastPillarIllustration() {
+  return (
+    <svg
+      viewBox="0 0 180 120"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      aria-hidden="true"
+    >
+      <circle cx="90" cy="60" r="46" fill="var(--air-illus-accent-soft)" />
+      <path
+        d="M52 78 A42 42 0 1 1 128 78"
+        stroke="var(--air-illus-stroke-strong)"
+        strokeWidth="5"
+        strokeLinecap="round"
+        opacity="0.45"
+      />
+      <path
+        d="M52 78 A42 42 0 0 1 124 38"
+        stroke="var(--air-illus-accent)"
+        strokeWidth="6"
+        strokeLinecap="round"
+      />
+      <path
+        d="M90 66 L116 42"
+        stroke="var(--air-illus-ink)"
+        strokeWidth="5"
+        strokeLinecap="round"
+      />
+      <circle cx="90" cy="66" r="8" fill="var(--air-illus-accent)" />
+      <rect x="64" y="88" width="52" height="8" rx="4" fill="var(--air-illus-blue)" opacity="0.85" />
+    </svg>
+  );
+}
+
+export function ProductivePillarIllustration() {
+  return (
+    <svg
+      viewBox="0 0 180 120"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      aria-hidden="true"
+    >
+      <circle cx="90" cy="60" r="46" fill="var(--air-illus-blue-soft)" />
+      <rect
+        x="34"
+        y="24"
+        width="82"
+        height="68"
+        rx="12"
+        fill="var(--air-illus-card)"
+        stroke="var(--air-illus-stroke-strong)"
+        strokeWidth="2"
+      />
+      <circle cx="48" cy="36" r="3" fill="var(--air-illus-accent)" />
+      <circle cx="58" cy="36" r="3" fill="var(--air-illus-blue)" />
+      <rect x="46" y="48" width="44" height="6" rx="3" fill="var(--air-illus-blue)" />
+      <rect x="46" y="60" width="56" height="6" rx="3" fill="var(--air-illus-muted)" opacity="0.45" />
+      <rect x="46" y="72" width="36" height="6" rx="3" fill="var(--air-illus-teal)" />
+      <rect
+        x="104"
+        y="36"
+        width="44"
+        height="66"
+        rx="11"
+        fill="var(--air-illus-card)"
+        stroke="var(--air-illus-accent)"
+        strokeWidth="2"
+      />
+      <polygon points="122,58 122,74 134,66" fill="var(--air-illus-accent)" />
+      <rect x="114" y="84" width="24" height="5" rx="2.5" fill="var(--air-illus-stroke-strong)" />
+    </svg>
+  );
+}
+
+export function FlexiblePillarIllustration() {
+  return (
+    <svg
+      viewBox="0 0 180 120"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      aria-hidden="true"
+    >
+      <circle cx="90" cy="60" r="46" fill="var(--air-illus-teal-soft)" />
+      <rect
+        x="34"
+        y="30"
+        width="46"
+        height="46"
+        rx="12"
+        fill="var(--air-illus-card)"
+        stroke="var(--air-illus-teal)"
+        strokeWidth="2"
+      />
+      <circle cx="57" cy="53" r="10" fill="var(--air-illus-teal)" opacity="0.85" />
+      <rect
+        x="100"
+        y="24"
+        width="46"
+        height="34"
+        rx="10"
+        fill="var(--air-illus-card)"
+        stroke="var(--air-illus-blue)"
+        strokeWidth="2"
+      />
+      <rect x="110" y="38" width="26" height="6" rx="3" fill="var(--air-illus-blue)" />
+      <rect
+        x="100"
+        y="66"
+        width="46"
+        height="34"
+        rx="10"
+        fill="var(--air-illus-card)"
+        stroke="var(--air-illus-accent)"
+        strokeWidth="2"
+      />
+      <rect x="110" y="80" width="26" height="6" rx="3" fill="var(--air-illus-accent)" />
+      <path d="M80 50 L100 41" stroke="var(--air-illus-blue)" strokeWidth="2.5" strokeLinecap="round" />
+      <path d="M80 58 L100 81" stroke="var(--air-illus-accent)" strokeWidth="2.5" strokeLinecap="round" />
+    </svg>
+  );
+}

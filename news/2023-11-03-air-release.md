@@ -9,8 +9,8 @@ tags: [ airsdk, updates ]
 
 This release is primarily intended to revert the problems we'd caused when trying to fix [#2772](https://github.com/airsdk/Adobe-Runtime-Support/issues/2772) - there are a few other Android-related changes brought into it too. But we're almost finished preparing a "50.2.4" version that will include the new iPhoneOS/macOS SDKs and Xcode version, and will be something people can then use in production whilst we push out the 51.0 branch initially as a beta.
 
-- [Release Notes](https://airsdk.harman.com/api/versions/50.2.3.7/release-notes/Release_Notes_AIR_SDK_50.2.3.pdf)  
-- [Download](https://airsdk.harman.com/download/50.2.3.7)  
+- [Release Notes](https://airsdk.wxlift.com/api/versions/50.2.3.7/release-notes/Release_Notes_AIR_SDK_50.2.3.pdf)  
+- [Download](https://airsdk.wxlift.com/download/50.2.3.7)  
 
 
 {/* truncate */}
