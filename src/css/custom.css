@@ -420,13 +420,14 @@ h6 {
 }
 
 .markdown table {
-  display: table;
-  width: 100%;
+  display: block;
+  width: max-content;
+  max-width: 100%;
+  overflow-x: auto;
   border-collapse: separate;
   border-spacing: 0;
   border: 1px solid var(--air-border-subtle);
   border-radius: 14px;
-  overflow: hidden;
   background-color: var(--air-bg-surface);
 }
 
