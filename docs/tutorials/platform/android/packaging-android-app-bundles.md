@@ -220,14 +220,14 @@ java -jar pepk.jar  --keystore=YOUR_CERTIFICATE.p12
 This will create a `encrypted_certificate.zip` file which you can upload to the Play console.
 
 
-:::caution 1024bit certificates
+:::caution[1024bit certificates]
 If you are attempting to convert a legacy 1024bit certificate, this process may fail. Have a look at the documentation on [handling 1024bit certificates](handling-1024bit-certificates.md).
 :::
 
 
 ### Upload Certificate
 
-:::note Optional
+:::note[Optional]
 
 Using the upload certificate is optional but recommended by Google. You can continue to use your application certificate to sign your AAB for uploading to the Play console, and generally that will be the easiest approach. 
 

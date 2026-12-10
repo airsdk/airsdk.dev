@@ -4,7 +4,7 @@ sidebar_label: installRuntime (deprecated)
 # sidebar_position: 11
 ---
 
-:::info Deprecated
+:::info[Deprecated]
 The shared runtime on Android has been removed so this command has no real usage now
 :::
 

@@ -93,7 +93,7 @@ This will create a `encrypted_certificate.zip` file which you can upload to the 
 
 ### Create an upload certificate
 
-:::danger Important
+:::danger[Important]
 Do not skip this step when converting an old certificate. It is listed as optional in the documentation for Play App Signing but in this case it is required.
 :::
 
@@ -126,7 +126,7 @@ keytool -export -rfc \
 More details on the upload certificate can be found [here](packaging-android-app-bundles.md#upload-certificate) including how to change an upload certificate if you didn't create one when setting up Play App Signing.
 
 
-:::note Debugging Services
+:::note[Debugging Services]
 Many Android services are tied to the signature of your application (you may have entered a fingerprint of your certificate when setting up a service). Services such as Firebase and Facebook use this signature to verify the request is coming from the correct application. 
 
 When you are testing with the new upload certificate you may find some of the services are failing due to the signature mismatch. This won't affect your live application as Google is signing it with your original certificate, however to aid your testing it is recommended that you add an additional fingerprint for your new upload certificate to your service configuration.

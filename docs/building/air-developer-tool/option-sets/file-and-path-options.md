@@ -14,7 +14,7 @@ files_and_dirs -C dir files_and_dirs -e file_or_dir dir -extdir dir
 
 The files and directories to package in the AIR file. Any number of files and directories can be specified, delimited by whitespace. If you list a directory, all files and subdirectories within, except hidden files, are added to the package. (In addition, if the application descriptor file is specified, either directly, or through wildcard or directory expansion, it is ignored and not added to the package a second time.) Files and directories specified must be in the current directory or one of its subdirectories. Use the -C option to change the current directory.
 
-:::info Important
+:::info[Important]
 Wild cards cannot be used in the `file_or_dir` arguments following the `–C` option. (Command shells expand the wildcards before passing the arguments to ADT, which causes ADT to look for files in the wrong location.) You can, however, still use the dot character, ".", to stand for the current directory. For example: `-C assets .` copies everything in the `assets` directory, including any subdirectories, to the root level of the application package.
 :::
 

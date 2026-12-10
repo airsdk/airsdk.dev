@@ -7,12 +7,12 @@ tags: [ airsdk, updates ]
 
 **AIR SDK 51.2.0.2** has been released to beta by Harman.  
 
-:::info From Andrew:
+:::info[From Andrew:]
 This one hopefully will be a little more reliable than the ".1" version!
 We have been having some issues on Linux which may be related to the distribution/version; we're working on improving the stability (related to GTK3 updates, we believe) but thought it worth pushing this release out anyway.
 :::
 
-:::warning Beta
+:::warning[Beta]
 [Feedback and bug reports](https://github.com/airsdk/Adobe-Runtime-Support/issues/new/choose) are welcome, of course! But please don't use this in any production software.
 :::
 
@@ -25,7 +25,7 @@ We have been having some issues on Linux which may be related to the distributio
 
   ![](images/airsdkmanager-prereleases.png)
 
-:::note Linux
+:::note[Linux]
 The AIR SDK Manager for Linux should be available soon
 :::
 

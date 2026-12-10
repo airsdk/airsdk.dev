@@ -158,7 +158,7 @@ The system chrome setting of the window cannot be changed at run time. This can 
 Specifies whether the initial application window is alpha-blended with the desktop. A window with transparency enabled may draw more slowly and require more memory.
 The transparent setting cannot be changed at run time. 
 
-:::note Important
+:::note[Important]
 You can only set `transparent` to `true` when [`systemChrome`](#systemchrome) is `none`.
 :::
 

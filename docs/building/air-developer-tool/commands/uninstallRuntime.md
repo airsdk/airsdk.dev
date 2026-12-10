@@ -4,7 +4,7 @@ sidebar_label: uninstallRuntime (deprecated)
 # sidebar_position: 1
 ---
 
-:::info Deprecated
+:::info[Deprecated]
 The shared runtime on Android has been removed so this command has no real usage now
 :::
 
