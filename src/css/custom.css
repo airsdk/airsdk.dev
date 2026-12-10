@@ -15,6 +15,7 @@
   --air-navy: #042449;
   --air-sky: #0265d2;
   --air-sky-soft: rgba(2, 125, 253, 0.08);
+  --air-teal: #0f766e;
 
   /* Surface & ink tokens (Light mode — clean, airy pure white & soft bands) */
   --air-bg-canvas: #ffffff;
@@ -124,6 +125,7 @@
   --air-crimson-glow: rgba(255, 82, 88, 0.32);
   --air-sky: #38bdf8;
   --air-sky-soft: rgba(56, 189, 248, 0.14);
+  --air-teal: #2dd4bf;
 
   --air-bg-canvas: #090d16;
   --air-bg-surface: #111827;
