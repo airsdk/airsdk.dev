@@ -164,7 +164,7 @@ Specifies an alternate URL for downloading and installing the AIR runtime on And
 
 If your application is distributed through an alternate marketplace (other than the Android Market administered by Google), then you might need to specify the URL for downloading the AIR runtime from that market. Some alternate markets do not allow applications to require a download from outside the market. This option is only supported for Android packages.
 
-:::note Deprecated
+:::note[Deprecated]
 The shared runtime is no longer supported on Android.
 :::
 

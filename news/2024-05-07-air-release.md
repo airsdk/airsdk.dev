@@ -44,6 +44,6 @@ minor functional changes plus recent bug fixes that have been implemented.
 - [github-3195](https://github.com/airsdk/Adobe-Runtime-Support/issues/3195): Fixing crash in Worker start-up caused by lack of Stage
 
 
-:::note Note
+:::note[Note]
 For the "remote linker" capability on macOS, please read the details in the release notes PDF! Section 7.2, pp 20-22. Feedback welcomed!
 :::

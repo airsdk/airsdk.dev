@@ -20,14 +20,14 @@ To install and run AIR your development environment must meet these minimum requ
    - Minimum: JDK 11
    - Recommended: [JDK 17](https://www.oracle.com/java/technologies/javase/jdk17-archive-downloads.html) or [JDK 21](https://www.oracle.com/java/technologies/javase/jdk21-archive-downloads.html)
    
-:::note License Requirements
+:::note[License Requirements]
 **Linux AIR SDK support requires a commercial license.**
 
 AIR support for Linux x86_64 and ARM64 is provided only to developers with a commercial AIR SDK license.
 The Linux runtime is not available in the free tier, so Linux development tools such as adl require a valid commercial license.
 :::
 
-:::note AIR Shared Runtime
+:::note[AIR Shared Runtime]
 The AIR shared runtime is not supported on Linux. As a result, .air packages cannot be created directly with the AIR SDK. Applications should instead be distributed as bundles containing the captive runtime and packaged using native Linux deployment tools.
 :::
 
@@ -58,7 +58,7 @@ Alternatively you can manually download the AIR SDK.
 
 3. Once installed, set the **AIR SDKs Location** on your machine. 
 
-:::note AIR SDK Location
+:::note[AIR SDK Location]
 This location will be where the AIR SDK Manager installs versions of the AIR SDK. This can be an existing directory of AIR SDKs however it is recommended to select a new location, eg `/Users/<your-user-name>/sdks/air`
 
 The manager will construct a directory for each major version of the AIR SDK (eg `AIRSDK_50.2.1`), with point releases just be considered as updates. 
