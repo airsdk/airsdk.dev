@@ -1,59 +1,57 @@
 ---
 title: Frequently Asked Questions
-sidebar_position: 4
+sidebar_position: 3
+description: Troubleshooting Adobe Scout connections on desktop and mobile, understanding "Waiting for GPU", and recovering crash logs and FLM sessions.
 ---
 
+Below are frequently asked questions and troubleshooting tips for profiling AIR applications with Adobe Scout.
 
-Below are a set of frequently asked questions that may be helpful as you get started with Scout.
+## Why can't I get my AIR application to connect to Scout?
 
-### Why can't I get Flash Player to connect to Scout?
+If no sessions appear in Scout when you launch your application, work through this checklist:
 
-If you don't see any sessions appearing, try the following:
-- Ensure your version of Adobe Scout is up to date.
-- Ensure your version of Flash Player is new enough.
-- For mobile projects, ensure you built with an up-to-date version of the SDK or Flash Builder.
-- For mobile projects, ensure the companion app is connected.
-- Also ensure the `.telemetry.cfg` file is in the correct location with the right contents.
-- Verify that the Scout server listening. Open Scout, and then type localhost:7934 into your web browser. It should respond quickly with "server dropped connection", "no data received", or something similar (since Scout is not an HTTP server). Scout should show the error message "can't start a session because the telemetry data isn't valid". If the browser stalls for a long time, and then comes back with "server not found" or something similar, then the socket isn't working. Check your firewall and security settings. You can try changing the Scout port under Preferences > Listen For New Session On Port. If you do this, remember to update your `.telemetry.cfg` file.
+- Ensure you are running the latest version of Adobe Scout and an up-to-date AIR SDK.
+- Launch Scout **before** starting your AIR application. The AIR runtime only checks for Scout when the application starts.
+- Confirm your SWF has advanced telemetry enabled if you expect ActionScript Sampler, DisplayList, or Stage3D data (see [Enabling Advanced Telemetry on SWFs](/docs/tools/development/scout/getting-started#enabling-advanced-telemetry-on-swfs)).
+- For remote desktop, Linux, or embedded-config mobile builds, confirm your `.telemetry.cfg` file is in the right location with the correct `TelemetryAddress` (see [Connecting your app to Scout](/docs/tools/development/scout/getting-started#connecting-your-app-to-scout)).
+- **Verify that the Scout server is listening**: With Scout open, navigate to `http://localhost:7934` in a web browser on the same machine. The browser should fail immediately with `"empty response"`, `"server dropped connection"`, or similar (since Scout is not an HTTP server), and Scout should log `"can't start a session because the telemetry data isn't valid"`. If the browser stalls or reports `"connection refused"`, check your local firewall or security software, or try changing the listening port in Scout (**Preferences > Listen For New Session On Port**) and updating `.telemetry.cfg` to match.
 
-If the iOS or Android Scout companion app can't connect, try the following:
+### Mobile (Android and iOS) connection checks
 
-- Ensure your Scout companion app is up to date.
-- If the companion app cannot find your machine, see if it connects when you choose Other and type the IP address.
-- See if you can connect to your machine from the device using another app. You may want to try setting up a web server on your machine and connecting to it:
-  - On Mac OS, go to System Preferences > Sharing, and enable Web Sharing.
-  - On Windows, enable Internet Information Services (IIS).
-  - Test that you can access your machine's website from itself.
-  - Now try to do the same from your device.
+If a mobile AIR application cannot connect to Scout:
 
-### How do I remotely profile from Chrome?
+- Ensure the phone or tablet and the computer running Scout are on the **same Wi-Fi network** (and that your router does not have client/AP isolation enabled).
+- On **Android**, verify that `android.permission.INTERNET` is declared in your Android manifest (`config/android/AndroidManifest.xml` with `apm`, or `<manifestAdditions>`).
+- On **Android**, make sure you are using HARMAN's updated [Adobe Scout Companion](https://play.google.com/store/apps/details?id=com.harman.air.scout.companion). If auto-discovery does not list your computer, select **Other** and enter your computer's local IP address manually.
+- Test network reachability from your mobile device by opening `http://<your-computer-ip>:7934` in the device's web browser. You should see Scout log the invalid-telemetry connection attempt; if the browser times out, your desktop firewall is blocking TCP port `7934`.
+- On AIR SDK 51.3.1.1+, if a complex Android app intermittently misses the Scout Companion helper service at startup, try setting [`<asyncStartup>false</asyncStartup>`](/docs/building/application-descriptor-files/elements/android#asyncstartup) while profiling, or switch to the [Embedded `.telemetry.cfg`](/docs/tools/development/scout/getting-started#mobile-android-and-ios) method.
 
-If you're using the Flash Pepper plugin on Chrome (the one that is enabled by default), the `.telemetry.cfg` file is in a less convenient location. 
-This is because Chrome's sandboxing limits the locations that Flash Player is allowed to read files from. 
+## How do I profile AIR applications on Linux or a remote machine?
 
-The locations are as follows (the format of the file is exactly the same):
-- Mac OS:   `~/Library/Application Support/Google/Chrome/Default/Pepper Data/Shockwave Flash/UserHome/.telemetry.cfg`
-- Windows: `%HOMEDRIVE%%HOMEPATH%\AppData\Local\Google\Chrome\User Data\Default\Pepper Data\Shockwave Flash\UserHome\.telemetry.cfg` 
+Adobe Scout runs natively on macOS and Windows, and can profile remote desktop or Linux AIR applications over your local network.
 
-### What does "Waiting for GPU" mean?
+1. Place a `.telemetry.cfg` file in the remote machine's home directory (`~/.telemetry.cfg` on macOS/Linux, `%USERPROFILE%\.telemetry.cfg` on Windows) with `TelemetryAddress = <scout-host-ip>:7934`.
+2. Alternatively, on Linux you can record `.flm` files headlessly with [`flmserv.py`](https://github.com/gpeacock/telemetry-tools) and open them in Scout later, or run Scout under a recent version of Wine.
 
-In a Stage3D app, your CPU and GPU have to be synchronized with one another to get the framerate you want. If either one is overloaded the framerate will drop. If a significant amount of time is spent "Waiting for GPU", this means that your GPU is overloaded. There are a few possibilities:
-- GPUs will not go faster than 60 fps. If you try to update the screen any faster than this, they simply block. If you're achieving 60 fps, don't worry about any waiting-for-GPU time.
-- If you're getting a consistently low framerate, you're asking the GPU to do too much. You'll have to optimize your 3D code (or run on a more powerful device). For example, try to render fewer triangles, use simpler AGAL programs, or use smaller textures. At the moment, Scout can't directly show you what was slow on the GPU, because it can't measure time on the GPU. However, if you turn on Stage3D Recording and look in the Stage3D Rendering panel, you can see exactly which Stage3D commands you're executing, step through them, and see how they affect the scene. You may be able to find ways to make this more efficient.
-- If your framerate is jittering, oscillating, or following a sawtooth pattern, you could be experiencing a Flash Player problem relating to synchronization between the CPU and GPU. Adobe is working on this.
+See the [Install Scout (Linux)](/docs/tools/development/scout/getting-started#install-scout) instructions.
 
-### Scout crashed, or displayed an error. What do I do?
+## What does "Waiting for GPU" mean?
 
-If Scout crashed before you had time to save your session, you can recover the data from the following locations, where you'll find one or more FLM files:
-- Mac OS:  `/var/folders/… …/Adobe Performance Data`
-- Windows:  `%HOMEDRIVE%%HOMEPATH%\AppData\Local\Temp\Adobe Performance Data`
+In a Stage3D application, the CPU and GPU stay synchronised to maintain your target frame rate. If a large portion of each frame is spent in **Waiting for GPU**, either the display is waiting for vsync or the GPU is overloaded:
 
-Note that on Mac OS, the actual location can vary, so the best way to find it is to go to `/var/folders` in Finder, and search for "Adobe Performance Data".
+- **Running at your display's refresh limit**: If your application is already hitting its target frame rate (for example, 60 fps), **Waiting for GPU** simply reflects normal vsync blocking and is not a problem.
+- **Consistently low frame rate**: You are asking the GPU to do too much work per frame. Reduce draw calls, simplify AGAL shaders, use smaller or compressed textures, or reduce overdraw. Enable **Stage3D Recording** in Scout and step through the **Stage3D Rendering** panel to see every draw call and identify expensive passes.
 
-If you try to open the FLM and Scout crashes again, then you've found a bug. Adobe would be grateful if you submit your FLM so the problem can be fix the problem!
+## Scout crashed or displayed an error. Where are the logs and recovery files?
 
-If an error occurs, there may be more information in the Scout log:
-- Mac OS: `~/Library/Preferences/Adobe/Scout/1.0/logs`
-- Windows: `%HOMEDRIVE%%HOMEPATH%\AppData\Roaming\Adobe\Scout\1.0\logs`
+If Scout crashed before you could save a session, you can recover recorded `.flm` files from:
 
+- **macOS**: `/var/folders/<...>/Adobe Performance Data` (search `/var/folders` in Finder for `Adobe Performance Data`)
+- **Windows**: `%LOCALAPPDATA%\Temp\Adobe Performance Data` (or `%HOMEDRIVE%%HOMEPATH%\AppData\Local\Temp\Adobe Performance Data`)
 
+Scout diagnostic logs are stored at:
+
+- **macOS**: `~/Library/Preferences/Adobe/Scout/1.0/logs`
+- **Windows**: `%APPDATA%\Adobe\Scout\1.0\logs`
+
+If opening a recovered `.flm` file causes Scout to crash again, please report the issue (along with the `.flm` file and logs if possible) on the [airsdk/Adobe-Scout issue tracker](https://github.com/airsdk/Adobe-Scout/issues).
