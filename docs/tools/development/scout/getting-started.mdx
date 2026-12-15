@@ -8,25 +8,19 @@ import ScoutDownload from '../../../../src/components/docs/ScoutDownload.tsx';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
+Adobe Scout is the profiler for AIR applications running on desktop (Windows and macOS) and mobile devices (Android and iOS); Linux AIR applications can be profiled remotely or by running the Windows build under Wine.
 
-Adobe Scout is the next-generation profiler for AIR content running on both the desktop (Flash Player) and on mobile devices (Adobe AIR). 
-
-It gives you insight into the behavior of your content, best of all, it's really easy to get started using Scout - there are no complicated setup steps!
-
-Scout gathers data about what's going on inside AIR. This helps you to understand how your ActionScript code interacts with the runtime, so you can really get to the root of your performance problems.
-
+Scout gathers detailed telemetry from the AIR runtime so you can see how your ActionScript code, DisplayList rendering, Stage3D draw calls, and memory allocations behave at runtime, helping you pinpoint the root cause of performance problems.
 
 ## How does Adobe Scout work?
 
-Scout relies on the telemetry feature that was introduced in Flash Player 11.4 and Adobe AIR 3.4. This feature gathers detailed information about the internals of the Flash runtime, as well as the ActionScript code that it executes, and sends it all to Scout. Scout presents this data clearly, concisely, and graphically, so that you can quickly diagnose performance problems with your content (see Figure 1).
+Scout relies on the telemetry feature built into the AIR runtime. This feature gathers detailed information about runtime internals and ActionScript execution, and streams it over TCP (default port `7934`) to Scout, which visualises the data across frame timelines, call stacks, and memory breakdowns (see Figure 1).
 
 ![](/images/tools/scout/adobe-scout-getting-started-figure01.png)
 
-*<sup>Figure 1. Scout uses the telemetry feature of Flash Player and AIR.</sup>*
+*<sup>Figure 1. Scout uses the telemetry feature of the AIR runtime.</sup>*
 
-Scout doesn't require a debugger version of Flash Player. This means that you can profile your content in a release environment using precisely the same SWF and webpage that your users will be running. 
-Most importantly, Scout lets you profile your content at full speed, so that you can concentrate on actual performance problems that your users experience.
-
+Scout does not require a debugger build of the runtime, which means you can profile your application at full speed using release-style builds that closely match what your users run.
 
 ## Install Scout
 
@@ -38,39 +32,41 @@ Download and install the latest version of Scout appropriate for your operating 
   values={[
     {label: 'macOS', value: 'macos'},
     {label: 'Windows', value: 'windows'},
+    {label: 'Linux', value: 'linux'},
   ]}>
 
 <TabItem value="macos" >
 
-Open the downloaded file and click on the installer package and follow the instructions to install the application.
+Open the downloaded file, run the installer package, and follow the instructions to install Adobe Scout.
 
 <ScoutDownload platform="macos" />
 
 </TabItem>
 <TabItem value="windows" >
 
-Start the downloaded installer and follow the instructions to install the application.
+Run the downloaded installer and follow the instructions to install Adobe Scout.
 
 <ScoutDownload platform="windows" />
 
 </TabItem>
-  
+<TabItem value="linux" >
+
+Adobe Scout does not ship a native Linux desktop binary, but you have three practical options for profiling Linux AIR applications:
+
+1. **Remote profiling to Scout on Windows or macOS (recommended)**: Run Adobe Scout on a Windows or macOS machine on the same local network, configure `~/.telemetry.cfg` on your Linux machine with that host's IP address (see [Connecting to Scout](#connecting-your-app-to-scout) below), and compile your SWF with advanced telemetry enabled.
+2. **Record `.flm` sessions natively on Linux (`flmserv.py`)**: Use [`flmserv.py` from `gpeacock/telemetry-tools`](https://github.com/gpeacock/telemetry-tools) (maintained by the author of Adobe Scout) to act as a lightweight telemetry server on Linux and capture `.flm` files that you can inspect later in Scout.
+3. **Run Adobe Scout under Wine**: Recent versions of Wine resolve earlier rendering issues (such as the red UI glitch) and allow running the Windows build of Adobe Scout directly on Linux.
+
+
+</TabItem>
+
 </Tabs>
 
+## Enabling Advanced Telemetry on SWFs
 
+When your application runs while Scout is listening, Scout captures basic telemetry (high-level frame timing and CPU/GPU memory summaries) by default. To capture full profiling data (such as the ActionScript Sampler, DisplayList rendering details, and Stage3D recording), you must enable **advanced telemetry** on your SWF.
 
-## Enabling Advanced telemetry on SWFs
-
-You don't have to do anything special to start using Scout. Simply run your SWF while Scout is running, and you'll see a new session appear, with data coming in. 
-However, SWFs will only provide a basic level of information to Scout by default. 
-To access all the data that is available, such as information on your ActionScript code and detailed information about DisplayList rendering and Stage3D, 
-you need to enable advanced telemetry on your SWF. 
-
-The reason this information isn't exposed by default is to prevent other people from using Scout to easily acquire these details about your content. 
-Don't worry though; it's very easy to enable this, and unleash the full power that Scout has to offer.
-
-There are a few different ways to enable advanced telemetry depending on your development environment.
-
+Advanced telemetry is disabled by default so others cannot inspect internal details of your shipped SWF. How you enable it depends on your development environment:
 
 <Tabs
   groupId="ide"
@@ -80,65 +76,200 @@ There are a few different ways to enable advanced telemetry depending on your de
     {label: 'Visual Studio Code', value: 'vscode'},
     {label: 'Moonshine IDE', value: 'moonshine'},
     {label: 'Animate', value: 'animate'},
+    {label: 'Manual / CLI', value: 'manual'},
   ]}>
 
 <TabItem value="intellij" >
 
-#### Enabling Detailed Telemetry data
+#### Enabling detailed telemetry
 
-To view and analyze your performance of applications with detailed telemetry data, do the following:
-
-1. In Intellij Idea, select **File** > **Project Structure** to bring up the **Project Structure** dialog.
-2. On the **Project Structure** dialog, go to **Modules** and select the module you want to enable detailed telemetry on.
-3. Go to **Compiler Options**, and on the **Additional compiler options** add the line `-advanced-telemetry`.
-4. Click **OK**.
-
-Unfortunately, there doesn't seem to be an option for password protection for the detailed telemetry data.
+1. Select **File > Project Structure** to open the **Project Structure** dialog.
+2. Go to **Modules** and select the build configuration you want to profile.
+3. Open the **Compiler Options** tab and add `-advanced-telemetry=true` to **Additional compiler options**.
+4. *(Optional)* To require a password in Scout before accessing detailed telemetry, also add `-advanced-telemetry-password=<your-password>`.
+5. Click **OK**.
 
 </TabItem>
 <TabItem value="vscode" >
 
-> TODO
+#### Enabling detailed telemetry (`asconfig.json`)
+
+If you use the **ActionScript & MXML** extension (`vscode-as3mxml`), add `"advanced-telemetry": true` under `compilerOptions` in your `asconfig.json`:
+
+```json
+{
+  "config": "air",
+  "compilerOptions": {
+    "source-path": ["src"],
+    "output": "bin/MyApp.swf",
+    "advanced-telemetry": true
+  },
+  "mainClass": "Main",
+  "application": "src/MyApp-app.xml"
+}
+```
+
+*(Optional)* To protect telemetry with a password, add `"-advanced-telemetry-password=<your-password>"` inside `"additionalOptions"`.
 
 </TabItem>
 <TabItem value="moonshine" >
 
-> TODO
+#### Enabling detailed telemetry
+
+1. Right-click your project in the Project Explorer and choose **Settings**.
+2. Open the **Build Options** section.
+3. Add `-advanced-telemetry=true` (and optionally `-advanced-telemetry-password=<your-password>`) to **Additional compiler options**.
+4. Save your settings and rebuild your SWF.
 
 </TabItem>
 <TabItem value="animate" >
 
-#### Enabling Detailed Telemetry data
+:::warning[Deprecated in recent versions of Adobe Animate]
+Recent versions of Adobe Animate have deprecated or removed the **Enable Detailed Telemetry** checkbox from Publish Settings. If the option is no longer available in your version of Animate, use the **Manual / CLI** tab to inject the telemetry opt-in tag into your compiled SWF with `add-opt-in.py` (or compile your ActionScript with VS Code / IntelliJ IDEA / `mxmlc` while exporting Animate assets as a `.swc`).
+:::
 
-To view and analyze your performance of applications with detailed telemetry data, do the following:
+#### Enabling detailed telemetry (older Animate versions)
 
-1. In Animate, select **File** > **Publish Settings** to bring up the **Publish Settings** dialog.
-2. On the **Publish Settings** dialog, drill-down the **Advanced** options to select the **Enable Detailed Telemetry** option.
-3. You can choose to provide a password to secure access to the detailed telemetry data for your application. If you choose to enable password protection, you can access detailed telemetry data for your application, only after providing the password in Scout.
+1. Select **File > Publish Settings** to open the **Publish Settings** dialog.
+2. Expand the **Advanced** options and select **Enable Detailed Telemetry**.
+3. Optionally enter a password to restrict access to detailed telemetry in Scout.
 4. Click **OK**.
 
-#### Enabling Detailed Telemetry Data for Adobe AIR publishing for iOS devices
+#### Enabling telemetry for AIR on iOS
 
-To enable Detailed Telemetry Data for Adobe AIR applications written for iOS devices, do the following.
-
-1. Ensure that you have the **Enable Detailed Telemetry** option selected on the **Publish Settings** dialog. For more information, see Enabling detailed telemetry data.
-2. On the Properties panel, click the  button, beside the Target drop-down to bring up the **AIR for iOS Settings** dialog.
-3. On the **AIR for iOS Settings** dialog, switch to the **Deployment** tab and select the **Enable Sampler** option in the **Telemetry Options** section.
+1. Ensure **Enable Detailed Telemetry** is enabled (or applied via post-processing).
+2. In the **Properties** panel, click the settings (wrench) icon beside the **Target** drop-down to open **AIR for iOS Settings**.
+3. Switch to the **Deployment** tab and select **Enable Sampler** under **Telemetry Options**.
 4. Click **OK**.
 
+#### Enabling telemetry for AIR on Android
 
-#### Enabling Detailed Telemetry Data for Adobe AIR publishing for Android devices
-
-To enable Detailed Telemetry Data for Adobe AIR applications written for Android devices, do the following.
-
-1. Ensure that you have the **Enable Detailed Telemetry** option selected on the **Publish Settings** dialog. 
-2. On the Properties panel, click the  button, beside the Target drop-down to bring up the **AIR for Android Settings** dialog.
-3. On the **AIR for Android Settings** dialog, switch to the **Deployment** tab and select the **Enable Sampler** option in the **Telemetry Options** section.
-4. On the **Permissions** tab, select the **Internet** option.
+1. Ensure **Enable Detailed Telemetry** is enabled (or applied via post-processing).
+2. In the **Properties** panel, click the settings (wrench) icon beside the **Target** drop-down to open **AIR for Android Settings**.
+3. Switch to the **Deployment** tab and select **Enable Sampler** under **Telemetry Options**.
+4. On the **Permissions** tab, enable **Internet** (`android.permission.INTERNET`).
 5. Click **OK**.
 
 </TabItem>
-  
+<TabItem value="manual" >
+
+#### Option 1: Compile-time flag (`mxmlc`)
+
+When compiling with the AIR SDK's `mxmlc` compiler (ASC 2.0), pass `-advanced-telemetry=true`:
+
+```bash
+mxmlc -advanced-telemetry=true Main.as
+```
+
+To require a password in Scout:
+
+```bash
+mxmlc -advanced-telemetry=true -advanced-telemetry-password=mysecret Main.as
+```
+
+For **iOS** builds packaged via `adt`, also pass `-sampler` to `adt -package` (with `ipa-debug` or `ipa-test`) so the ActionScript sampler is included in the compiled iOS binary.
+
+:::note[Legacy Flex compilers]
+Legacy Flex `mxmlc` compilers do not recognise `-advanced-telemetry`. If you compile with a legacy Flex SDK or a recent version of Adobe Animate without the telemetry option, use Option 2 below to post-process your SWF.
+:::
+
+#### Option 2: Post-processing an existing SWF (`add-opt-in.py`)
+
+You can inject the `EnableTelemetry` tag into any compiled `.swf` file after compilation using the Python `add-opt-in.py` script from [`adamcath/telemetry-utils`](https://github.com/adamcath/telemetry-utils) (also available in [`gpeacock/telemetry-tools`](https://github.com/gpeacock/telemetry-tools)):
+
+```bash
+python3 add-opt-in.py path/to/MyApp.swf
+# Optional password:
+python3 add-opt-in.py path/to/MyApp.swf mysecret
+```
+
+Alternatively, if you prefer a drag-and-drop desktop utility, you can use **SWF Scout Enabler** to add the telemetry tag to your SWF before packaging.
+
+</TabItem>
+
 </Tabs>
 
+:::warning[Disable advanced telemetry for release builds]
+Advanced telemetry adds runtime overhead and exposes internal execution details. Always disable `-advanced-telemetry` (and omit any `.telemetry.cfg` file) before shipping production releases.
+:::
 
+## Connecting your app to Scout
+
+Enabling advanced telemetry on the SWF controls *what* data the runtime can emit. You also need to tell the runtime *where* to send telemetry data, especially when profiling remotely or on mobile devices.
+
+### Desktop (local and remote)
+
+- **Local macOS / Windows**: Launch Adobe Scout before starting your AIR application (`adl` or a packaged bundle). Local apps automatically discover Scout on `localhost:7934`.
+- **Remote desktop or Linux**: Create a plain-text `.telemetry.cfg` file in your user home directory (`~/.telemetry.cfg` on macOS/Linux, or `%USERPROFILE%\.telemetry.cfg` on Windows) pointing `TelemetryAddress` to the machine running Adobe Scout:
+
+  ```ini
+  TelemetryAddress = 192.168.1.50:7934
+  SamplerEnabled = true
+  CPUCapture = true
+  DisplayObjectCapture = false
+  Stage3DCapture = false
+  ```
+
+### Mobile (Android and iOS)
+
+Make sure your mobile device and the computer running Adobe Scout are on the **same Wi-Fi network** and that your desktop firewall permits incoming connections on TCP port `7934`.
+
+On **Android**, your application must also declare the `android.permission.INTERNET` permission:
+
+- **Using `apm`**: Run `apm generate config android`, ensure `<uses-permission android:name="android.permission.INTERNET" />` is in `config/android/AndroidManifest.xml`, and run `apm generate app-descriptor`.
+- **Manual descriptor**: Add `<uses-permission android:name="android.permission.INTERNET" />` inside the `<manifest>` element within [`<manifestAdditions>`](/docs/building/application-descriptor-files/elements/android#manifestadditions).
+
+You can then configure the mobile runtime to connect to Scout using either the **Scout Companion app** or an **embedded `.telemetry.cfg` file**:
+
+<Tabs
+  groupId="scout-mobile-connection"
+  defaultValue="companion"
+  values={[
+    {label: 'Scout Companion App (Recommended)', value: 'companion'},
+    {label: 'Embedded .telemetry.cfg', value: 'telemetry-cfg'},
+  ]}>
+
+<TabItem value="companion" >
+
+The **Adobe Scout Companion** (mobile helper) app tells AIR apps on your device which computer is running Scout without needing to package IP addresses inside your build.
+
+1. Install the companion app on your device:
+   - **Android**: Install HARMAN's updated [Adobe Scout Companion on Google Play](https://play.google.com/store/apps/details?id=com.harman.air.scout.companion).
+   - **iOS**: Install the Adobe Scout Companion app on your iOS device.
+2. Start Adobe Scout on your desktop computer.
+3. Open the Scout Companion app on your mobile device, choose your computer from the discovered list (or tap **Other** and enter your computer's local IP address manually), and enable telemetry.
+4. Launch your AIR application on the mobile device; a new session should appear in Scout automatically.
+
+:::tip[Troubleshooting Android helper connection timing]
+On AIR SDK 51.3.1.1+, if a complex Android app intermittently fails to connect to the Scout Companion app at startup, try setting [`<asyncStartup>false</asyncStartup>`](/docs/building/application-descriptor-files/elements/android#asyncstartup) inside `<android>` in your application descriptor while profiling, or switch to the **Embedded `.telemetry.cfg`** method.
+:::
+
+</TabItem>
+<TabItem value="telemetry-cfg" >
+
+If you cannot install the Scout Companion app (or if Android background/storage restrictions prevent the helper service from connecting), you can bundle a `.telemetry.cfg` file directly inside your development `.apk` or `.ipa`.
+
+1. Create a file named `.telemetry.cfg` (or `telemetry.cfg` if your build tool strips leading dots; you can also copy the template Adobe Scout generates in your desktop home directory) with your desktop machine's local IP address:
+
+   ```ini
+   TelemetryAddress = 192.168.1.50:7934
+   SamplerEnabled = true
+   CPUCapture = true
+   DisplayObjectCapture = false
+   Stage3DCapture = false
+   ```
+
+2. Include `.telemetry.cfg` in the **root** of your packaged application alongside your main SWF:
+   - **Command line (`adt`)**: Add the file to your `adt -package` file arguments (for example, `-C bin MyApp.swf .telemetry.cfg`).
+   - **IDE (VS Code / IntelliJ / Animate)**: Add `.telemetry.cfg` to your packaged files list so it is copied to the application package root.
+3. Start Adobe Scout on your desktop computer, then install and launch your app on the mobile device.
+
+:::warning[Remove `.telemetry.cfg` before release]
+Never leave `.telemetry.cfg` bundled in a production `.apk`, `.aab`, or `.ipa` build.
+:::
+
+</TabItem>
+
+</Tabs>
+
+If your session still does not appear in Scout, see the [Scout FAQs](/docs/tools/development/scout/faqs) for firewall and port `7934` connection checks.
