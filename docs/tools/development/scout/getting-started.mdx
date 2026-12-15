@@ -8,7 +8,7 @@ import ScoutDownload from '../../../../src/components/docs/ScoutDownload.tsx';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
-Adobe Scout is the profiler for AIR applications running on desktop (Windows, macOS, and Linux) and mobile devices (Android and iOS).
+Adobe Scout is the profiler for AIR applications running on desktop (Windows and macOS) and mobile devices (Android and iOS); Linux AIR applications can be profiled remotely or by running the Windows build under Wine.
 
 Scout gathers detailed telemetry from the AIR runtime so you can see how your ActionScript code, DisplayList rendering, Stage3D draw calls, and memory allocations behave at runtime, helping you pinpoint the root cause of performance problems.
 
@@ -217,7 +217,7 @@ Make sure your mobile device and the computer running Adobe Scout are on the **s
 On **Android**, your application must also declare the `android.permission.INTERNET` permission:
 
 - **Using `apm`**: Run `apm generate config android`, ensure `<uses-permission android:name="android.permission.INTERNET" />` is in `config/android/AndroidManifest.xml`, and run `apm generate app-descriptor`.
-- **Manual descriptor**: Add `<uses-permission android:name="android.permission.INTERNET" />` inside [`<manifestAdditions>`](/docs/building/application-descriptor-files/elements/android#manifestadditions).
+- **Manual descriptor**: Add `<uses-permission android:name="android.permission.INTERNET" />` inside the `<manifest>` element within [`<manifestAdditions>`](/docs/building/application-descriptor-files/elements/android#manifestadditions).
 
 You can then configure the mobile runtime to connect to Scout using either the **Scout Companion app** or an **embedded `.telemetry.cfg` file**:
 
