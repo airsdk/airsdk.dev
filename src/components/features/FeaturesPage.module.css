@@ -1,0 +1,548 @@
+/* Features page sections, harmonized with airsdk.dev homepage */
+.featuresRoot {
+  display: flex;
+  flex-direction: column;
+  gap: 3.75rem;
+}
+
+/* Platform Coverage Strip */
+.sectionHeader {
+  margin-bottom: 1.5rem;
+}
+
+.sectionEyebrow {
+  display: block;
+  font-size: 0.88rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  margin-bottom: 0.4rem;
+}
+
+.accent_crimson {
+  color: var(--ifm-color-primary);
+}
+
+.accent_sky {
+  color: var(--air-sky);
+}
+
+.accent_teal {
+  color: var(--air-teal);
+}
+
+.sectionTitle {
+  font-size: clamp(1.55rem, 2.4vw, 2.05rem);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+  margin: 0 0 0.5rem;
+  color: var(--air-text-primary);
+}
+
+.sectionLead {
+  font-size: 1rem;
+  line-height: 1.65;
+  color: var(--air-text-secondary);
+  margin: 0;
+  max-width: 66ch;
+}
+
+.platformGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.95rem;
+}
+
+.platformCard {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.85rem;
+  padding: 1.05rem 1.15rem;
+  border-radius: 16px;
+  background-color: var(--air-bg-surface);
+  border: 1px solid var(--air-border-subtle);
+  box-shadow: var(--air-shadow-sm);
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.platformCard:hover {
+  border-color: var(--air-border-accent);
+  box-shadow: var(--air-shadow-md);
+}
+
+.platformIconWrap {
+  flex-shrink: 0;
+  width: 38px;
+  height: 38px;
+  border-radius: 11px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--air-bg-subtle);
+  color: var(--air-text-primary);
+}
+
+.platformName {
+  font-size: 0.96rem;
+  font-weight: 700;
+  color: var(--air-text-primary);
+  margin: 0 0 0.2rem;
+}
+
+.platformDetail {
+  font-size: 0.84rem;
+  line-height: 1.48;
+  color: var(--air-text-secondary);
+  margin: 0;
+}
+
+/* Frameworks & Architecture Spotlight */
+.archCard {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
+  gap: 2.25rem;
+  align-items: center;
+  padding: 2.15rem 2.25rem;
+  border-radius: 24px;
+  background-color: var(--air-bg-band);
+  border: 1px solid var(--air-border-subtle);
+  box-shadow: var(--air-shadow-sm);
+}
+
+.stackList {
+  list-style: none;
+  padding: 0;
+  margin: 1.15rem 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.stackItem {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 0.85rem 1rem;
+  border-radius: 14px;
+  background-color: var(--air-bg-surface);
+  border: 1px solid var(--air-border-subtle);
+}
+
+.stackBadge {
+  flex-shrink: 0;
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 0.1rem;
+}
+
+.badge_crimson {
+  background-color: var(--air-crimson-soft);
+  color: var(--ifm-color-primary);
+}
+
+.badge_sky {
+  background-color: var(--air-sky-soft);
+  color: var(--air-sky);
+}
+
+.badge_teal {
+  background-color: var(--air-illus-teal-soft);
+  color: var(--air-teal);
+}
+
+.stackItemTitle {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--air-text-primary);
+  margin: 0 0 0.18rem;
+}
+
+.stackItemDesc {
+  font-size: 0.87rem;
+  line-height: 1.52;
+  color: var(--air-text-secondary);
+  margin: 0;
+}
+
+/* Alternating Feature Spotlights */
+.spotlightsStack {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.spotlightCard {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  gap: 2.25rem;
+  align-items: center;
+  padding: 2.1rem 2.25rem;
+  border-radius: 24px;
+  background-color: var(--air-bg-surface);
+  border: 1px solid var(--air-border-subtle);
+  box-shadow: var(--air-shadow-sm);
+}
+
+.spotlightTinted {
+  background-color: var(--air-bg-band);
+}
+
+.spotlightReverse .spotlightVisual {
+  order: 2;
+}
+
+.spotlightReverse .spotlightBody {
+  order: 1;
+}
+
+.spotlightVisual {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.illustrationFrame {
+  width: 100%;
+  border-radius: 18px;
+  overflow: hidden;
+  border: 1px solid var(--air-border-subtle);
+  background-color: var(--air-bg-surface);
+  box-shadow: var(--air-shadow-sm);
+}
+
+.illustrationFrame svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.spotlightBody {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.spotlightTitle {
+  font-size: clamp(1.45rem, 2.2vw, 1.85rem);
+  font-weight: 800;
+  line-height: 1.16;
+  letter-spacing: -0.025em;
+  color: var(--air-text-primary);
+  margin: 0 0 0.75rem;
+}
+
+.spotlightDesc {
+  font-size: 0.98rem;
+  line-height: 1.66;
+  color: var(--air-text-secondary);
+  margin: 0 0 1.1rem;
+}
+
+.bulletList {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 1.35rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.bulletItem {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.55rem;
+  font-size: 0.92rem;
+  line-height: 1.52;
+  color: var(--air-text-secondary);
+}
+
+.bulletDot {
+  flex-shrink: 0;
+  width: 18px;
+  height: 18px;
+  margin-top: 0.16rem;
+  border-radius: 9999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--air-crimson-soft);
+  color: var(--ifm-color-primary);
+}
+
+.bulletDot_sky {
+  background-color: var(--air-sky-soft);
+  color: var(--air-sky);
+}
+
+.bulletDot_teal {
+  background-color: var(--air-illus-teal-soft);
+  color: var(--air-teal);
+}
+
+.spotlightLinks {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+}
+
+.inlineLink {
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--air-text-primary);
+  text-decoration: none;
+}
+
+.inlineLink:hover {
+  color: var(--ifm-color-primary);
+  text-decoration: none;
+}
+
+/* Capabilities Bento Grid */
+.bentoGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.1rem;
+}
+
+.bentoCard {
+  padding: 1.35rem 1.4rem;
+  border-radius: 18px;
+  background-color: var(--air-bg-surface);
+  border: 1px solid var(--air-border-subtle);
+  box-shadow: var(--air-shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .bentoCard {
+    transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+  }
+
+  .bentoCard:hover {
+    transform: translateY(-2px);
+  }
+}
+
+.bentoCard:hover {
+  border-color: var(--air-border-accent);
+  box-shadow: var(--air-shadow-md);
+}
+
+.bentoIcon {
+  width: 38px;
+  height: 38px;
+  border-radius: 11px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 0.15rem;
+}
+
+.bentoIcon_crimson {
+  background-color: var(--air-crimson-soft);
+  color: var(--ifm-color-primary);
+}
+
+.bentoIcon_sky {
+  background-color: var(--air-sky-soft);
+  color: var(--air-sky);
+}
+
+.bentoIcon_teal {
+  background-color: var(--air-illus-teal-soft);
+  color: var(--air-teal);
+}
+
+.bentoTitle {
+  font-size: 1.02rem;
+  font-weight: 700;
+  color: var(--air-text-primary);
+  margin: 0;
+}
+
+.bentoDesc {
+  font-size: 0.89rem;
+  line-height: 1.56;
+  color: var(--air-text-secondary);
+  margin: 0;
+}
+
+/* Ecosystem & Licensing 2-Column Highlight Cards */
+.licensingGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.licensingCard {
+  padding: 1.75rem 1.85rem;
+  border-radius: 20px;
+  background-color: var(--air-bg-band);
+  border: 1px solid var(--air-border-subtle);
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.licensingTitle {
+  font-size: 1.2rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--air-text-primary);
+  margin: 0;
+}
+
+.licensingDesc {
+  font-size: 0.94rem;
+  line-height: 1.62;
+  color: var(--air-text-secondary);
+  margin: 0;
+}
+
+.licensingMeta {
+  margin-top: auto;
+  padding-top: 0.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.9rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+/* Bottom Color-Block CTA Banner */
+.ctaBanner {
+  position: relative;
+  overflow: hidden;
+  padding: 2.75rem 3rem;
+  border-radius: 24px;
+  background-color: var(--air-navy);
+  color: #ffffff;
+  box-shadow: var(--air-shadow-lg);
+}
+
+.ctaGeometric {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(50% 125% at 92% 50%, rgba(237, 28, 35, 0.82) 0%, rgba(237, 28, 35, 0.24) 48%, transparent 72%),
+    radial-gradient(40% 95% at 72% 112%, rgba(2, 125, 253, 0.52) 0%, transparent 70%);
+}
+
+.ctaContent {
+  position: relative;
+  z-index: 1;
+  max-width: 58ch;
+}
+
+.ctaTitle {
+  font-size: clamp(1.7rem, 2.8vw, 2.35rem);
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+  color: #ffffff !important;
+  margin: 0 0 0.7rem;
+}
+
+.ctaSubtitle {
+  font-size: 1rem;
+  line-height: 1.62;
+  color: rgba(255, 255, 255, 0.88);
+  margin: 0 0 1.5rem;
+}
+
+.ctaActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.15rem;
+}
+
+.ctaWhitePill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.72rem 1.65rem;
+  border-radius: 9999px;
+  background-color: #ffffff;
+  color: var(--air-navy) !important;
+  font-weight: 700;
+  font-size: 0.95rem;
+  text-decoration: none;
+  box-shadow: 0 10px 24px -8px rgba(0, 0, 0, 0.35);
+  transition: background-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ctaWhitePill {
+    transition: transform 0.16s ease, background-color 0.16s ease, box-shadow 0.16s ease;
+  }
+
+  .ctaWhitePill:hover {
+    transform: translateY(-2px);
+  }
+}
+
+.ctaWhitePill:hover {
+  background-color: #f1f5f9;
+  color: var(--air-navy) !important;
+  text-decoration: none;
+}
+
+.ctaWhiteLink {
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: #ffffff !important;
+  text-decoration: none;
+}
+
+.ctaWhiteLink:hover {
+  color: rgba(255, 255, 255, 0.86) !important;
+  text-decoration: underline;
+}
+
+/* Responsive Breakpoints */
+@media screen and (max-width: 996px) {
+  .archCard,
+  .spotlightCard,
+  .licensingGrid {
+    grid-template-columns: 1fr;
+    gap: 1.75rem;
+  }
+
+  .archCard {
+    padding: 1.6rem 1.45rem;
+  }
+
+  .spotlightReverse .spotlightVisual,
+  .spotlightReverse .spotlightBody {
+    order: initial;
+  }
+
+  .platformGrid,
+  .bentoGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .spotlightCard {
+    padding: 1.6rem 1.45rem;
+  }
+
+  .ctaBanner {
+    padding: 2.15rem 1.75rem;
+  }
+}
+
+@media screen and (max-width: 600px) {
+  .platformGrid,
+  .bentoGrid {
+    grid-template-columns: 1fr;
+  }
+}
