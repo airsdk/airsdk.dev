@@ -280,7 +280,7 @@ export function AirArchitectureIllustration() {
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
       role="img"
-      aria-label="Adobe AIR architecture layering ActionScript, HTML/JS, and Native Extensions on top of the cross-platform AIR Runtime"
+      aria-label="Adobe AIR architecture layering ActionScript, Flex, and Native Extensions on top of the cross-platform AIR Runtime"
     >
       <defs>
         <pattern id="arch-dots" width="22" height="22" patternUnits="userSpaceOnUse">
