@@ -50,7 +50,7 @@ const FeatureSpotlights = [
     ctaLabel: 'See platform guides',
     ctaUrl: '/docs/tutorials',
     secondaryLabel: 'Supported features',
-    secondaryUrl: '/docs/features',
+    secondaryUrl: '/features',
     reverse: false,
     tinted: true,
   },

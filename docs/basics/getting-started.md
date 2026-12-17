@@ -5,6 +5,10 @@ sidebar_position: 1
 
 The AIR SDK is an application development framework. You will mainly use actionscript to develop applications that are packaged for the various supported platforms.  
 
+:::info[Looking to open or install a `.air` file?]
+You only need the **AIR Runtime**, not the developer SDK. See [Runtime vs SDK](/docs/runtime-vs-sdk) for end-user runtime downloads and instructions.
+:::
+
 To get started you will need to download and install the SDK.
 
 <div className="box">

@@ -1,0 +1,488 @@
+/* Documentation portal landing page, harmonized with airsdk.dev homepage & features */
+.aboutRoot {
+  display: flex;
+  flex-direction: column;
+  gap: 3rem;
+  padding-top: 0.25rem;
+}
+
+.aboutRoot h1,
+.aboutRoot h2,
+.aboutRoot h3 {
+  border-bottom: none;
+  padding-top: 0;
+  padding-bottom: 0;
+}
+
+/* Hero Banner */
+.heroCard {
+  position: relative;
+  overflow: hidden;
+  border-radius: 26px;
+  background: var(--air-bg-hero);
+  border: 1px solid var(--air-border-subtle);
+  padding: 2.75rem 2.75rem 2.5rem;
+  box-shadow: var(--air-shadow-md);
+}
+
+.heroWash {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(48% 64% at 14% 16%, rgba(2, 125, 253, 0.09), transparent 70%),
+    radial-gradient(50% 64% at 86% 22%, rgba(237, 28, 35, 0.09), transparent 70%);
+}
+
+[data-theme='dark'] .heroWash {
+  background:
+    radial-gradient(52% 68% at 78% 36%, rgba(237, 28, 35, 0.2), transparent 68%),
+    radial-gradient(48% 60% at 16% 18%, rgba(56, 189, 248, 0.16), transparent 68%);
+}
+
+.heroGrid {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  gap: 2.25rem;
+  align-items: center;
+}
+
+.heroCopy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.heroPill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.32rem 0.85rem;
+  border-radius: 9999px;
+  background-color: var(--air-crimson-soft);
+  color: var(--ifm-color-primary);
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  margin-bottom: 1rem;
+}
+
+.heroTitle {
+  font-size: clamp(2rem, 3.6vw, 2.95rem);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -0.035em;
+  color: var(--air-text-primary);
+  margin: 0 0 1rem;
+}
+
+.heroAccent {
+  color: var(--ifm-color-primary);
+}
+
+.heroSubtitle {
+  font-size: 1.05rem;
+  line-height: 1.66;
+  color: var(--air-text-secondary);
+  margin: 0 0 1.6rem;
+  max-width: 50ch;
+}
+
+.heroActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.heroVisual {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.heroArtworkLight {
+  display: block;
+  width: 100%;
+  max-width: 460px;
+  height: auto;
+  border-radius: 20px;
+  mix-blend-mode: multiply;
+}
+
+.heroArtworkDark {
+  display: block;
+  width: 100%;
+  max-width: 460px;
+  height: auto;
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 24px 48px -18px rgba(0, 0, 0, 0.72);
+}
+
+/* Quick Audience Split Strip */
+.pathGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.15rem;
+}
+
+.pathCard {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 1.45rem 1.6rem;
+  border-radius: 18px;
+  background-color: var(--air-bg-surface);
+  border: 1px solid var(--air-border-subtle);
+  box-shadow: var(--air-shadow-sm);
+  text-decoration: none;
+  color: inherit;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .pathCard,
+  .portalCard,
+  .guideItem {
+    transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+  }
+
+  .pathCard:hover,
+  .portalCard:hover,
+  .guideItem:hover {
+    transform: translateY(-2px);
+  }
+}
+
+.pathCard:hover {
+  border-color: var(--air-border-accent);
+  box-shadow: var(--air-shadow-md);
+  text-decoration: none;
+  color: inherit;
+}
+
+.pathEyebrow {
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+.pathTitle {
+  font-size: 1.15rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--air-text-primary);
+  margin: 0;
+}
+
+.pathDesc {
+  font-size: 0.92rem;
+  line-height: 1.58;
+  color: var(--air-text-secondary);
+  margin: 0;
+}
+
+.pathAction {
+  margin-top: auto;
+  padding-top: 0.35rem;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--ifm-color-primary);
+}
+
+/* Section Headers */
+.sectionHeader {
+  margin-bottom: 1.4rem;
+}
+
+.sectionEyebrow {
+  display: block;
+  font-size: 0.88rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  margin-bottom: 0.35rem;
+}
+
+.accent_crimson {
+  color: var(--ifm-color-primary);
+}
+
+.accent_sky {
+  color: var(--air-sky);
+}
+
+.accent_teal {
+  color: var(--air-teal);
+}
+
+.sectionTitle {
+  font-size: clamp(1.55rem, 2.4vw, 2.05rem);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+  margin: 0 0 0.5rem;
+  color: var(--air-text-primary);
+}
+
+.sectionLead {
+  font-size: 1rem;
+  line-height: 1.65;
+  color: var(--air-text-secondary);
+  margin: 0;
+  max-width: 66ch;
+}
+
+.badge_crimson {
+  background-color: var(--air-crimson-soft);
+  color: var(--ifm-color-primary);
+}
+
+.badge_sky {
+  background-color: var(--air-sky-soft);
+  color: var(--air-sky);
+}
+
+.badge_teal {
+  background-color: var(--air-illus-teal-soft);
+  color: var(--air-teal);
+}
+
+/* Portal Navigation Grid */
+.portalGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.1rem;
+}
+
+.portalCard {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 1.35rem 1.4rem;
+  border-radius: 18px;
+  background-color: var(--air-bg-surface);
+  border: 1px solid var(--air-border-subtle);
+  box-shadow: var(--air-shadow-sm);
+  text-decoration: none;
+  color: inherit;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.portalCard:hover {
+  border-color: var(--air-border-accent);
+  box-shadow: var(--air-shadow-md);
+  text-decoration: none;
+  color: inherit;
+}
+
+.portalIcon {
+  width: 38px;
+  height: 38px;
+  border-radius: 11px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 0.15rem;
+}
+
+.portalTitle {
+  font-size: 1.02rem;
+  font-weight: 700;
+  color: var(--air-text-primary);
+  margin: 0;
+}
+
+.portalDesc {
+  font-size: 0.88rem;
+  line-height: 1.54;
+  color: var(--air-text-secondary);
+  margin: 0;
+}
+
+.portalArrow {
+  margin-top: auto;
+  padding-top: 0.35rem;
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--ifm-color-primary);
+}
+
+/* Popular Guides Band */
+.guidesSection {
+  padding: 2rem 2.15rem;
+  border-radius: 24px;
+  background-color: var(--air-bg-band);
+  border: 1px solid var(--air-border-subtle);
+}
+
+.guidesGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.95rem;
+}
+
+.guideItem {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  padding: 1.15rem 1.25rem;
+  border-radius: 14px;
+  background-color: var(--air-bg-surface);
+  border: 1px solid var(--air-border-subtle);
+  text-decoration: none;
+  color: inherit;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.guideItem:hover {
+  border-color: var(--air-border-accent);
+  box-shadow: var(--air-shadow-sm);
+  text-decoration: none;
+  color: inherit;
+}
+
+.guideCategory {
+  font-size: 0.76rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--air-sky);
+}
+
+.guideTitle {
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: var(--air-text-primary);
+  margin: 0;
+}
+
+.guideDesc {
+  font-size: 0.86rem;
+  line-height: 1.5;
+  color: var(--air-text-secondary);
+  margin: 0;
+}
+
+/* Bottom Color-Block CTA Banner */
+.ctaBanner {
+  position: relative;
+  overflow: hidden;
+  padding: 2.65rem 3rem;
+  border-radius: 24px;
+  background-color: var(--air-navy);
+  color: #ffffff;
+  box-shadow: var(--air-shadow-lg);
+}
+
+.ctaGeometric {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(50% 125% at 92% 50%, rgba(237, 28, 35, 0.82) 0%, rgba(237, 28, 35, 0.24) 48%, transparent 72%),
+    radial-gradient(40% 95% at 72% 112%, rgba(2, 125, 253, 0.52) 0%, transparent 70%);
+}
+
+.ctaContent {
+  position: relative;
+  z-index: 1;
+  max-width: 58ch;
+}
+
+.ctaTitle {
+  font-size: clamp(1.65rem, 2.7vw, 2.25rem);
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+  color: #ffffff !important;
+  margin: 0 0 0.7rem;
+}
+
+.ctaSubtitle {
+  font-size: 1rem;
+  line-height: 1.62;
+  color: rgba(255, 255, 255, 0.88);
+  margin: 0 0 1.45rem;
+}
+
+.ctaActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.15rem;
+}
+
+.ctaWhitePill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.72rem 1.65rem;
+  border-radius: 9999px;
+  background-color: #ffffff;
+  color: var(--air-navy) !important;
+  font-weight: 700;
+  font-size: 0.95rem;
+  text-decoration: none;
+  box-shadow: 0 10px 24px -8px rgba(0, 0, 0, 0.35);
+  transition: background-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ctaWhitePill {
+    transition: transform 0.16s ease, background-color 0.16s ease, box-shadow 0.16s ease;
+  }
+
+  .ctaWhitePill:hover {
+    transform: translateY(-2px);
+  }
+}
+
+.ctaWhitePill:hover {
+  background-color: #f1f5f9;
+  color: var(--air-navy) !important;
+  text-decoration: none;
+}
+
+.ctaWhiteLink {
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: #ffffff !important;
+  text-decoration: none;
+}
+
+.ctaWhiteLink:hover {
+  color: rgba(255, 255, 255, 0.86) !important;
+  text-decoration: underline;
+}
+
+@media screen and (max-width: 996px) {
+  .heroCard {
+    padding: 2rem 1.5rem;
+  }
+
+  .heroGrid,
+  .pathGrid,
+  .guidesGrid {
+    grid-template-columns: 1fr;
+    gap: 1.35rem;
+  }
+
+  .guidesSection {
+    padding: 1.5rem 1.35rem;
+  }
+
+  .portalGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .ctaBanner {
+    padding: 2.15rem 1.75rem;
+  }
+}
+
+@media screen and (max-width: 600px) {
+  .portalGrid {
+    grid-template-columns: 1fr;
+  }
+}
