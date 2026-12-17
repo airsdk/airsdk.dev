@@ -34,16 +34,16 @@ The shared AIR Runtime is not supported on Linux, so `.air` files cannot be inst
 
 The official end-user runtime downloads are hosted on the [Wipro AIR Runtime page](https://airsdk.wxlift.com/runtime). Check that page for the latest version if a newer release is available.
 
-### Latest AIR Runtime (version 51.5.1.2)
+### AIR Runtime (version 51.5.1.3)
 
-- **Windows:** [Adobe AIR for Windows (`AdobeAIR.exe`)](https://airsdk.wxlift.com/assets/downloads/51.5.1.2/AdobeAIR.exe)
-- **macOS:** [Adobe AIR for macOS (`AdobeAIR.dmg`)](https://airsdk.wxlift.com/assets/downloads/51.5.1.2/AdobeAIR.dmg)
+- **Windows:** [Adobe AIR for Windows (`AdobeAIR.exe`)](https://airsdk.wxlift.com/assets/downloads/51.5.1.3/AdobeAIR.exe)
+- **macOS:** [Adobe AIR for macOS (`AdobeAIR.dmg`)](https://airsdk.wxlift.com/assets/downloads/51.5.1.3/AdobeAIR.dmg)
 
 SHA-256 checksums:
 
 ```text
-447b30c6ef3328c32be231832fd3ba170fe44648aa2bab4c671922dd9debf07c *AdobeAIR.exe
-3cbf7a315db6aba3258a9cad20816b2b82a3c05519d57a01d5a5ca9f3f70ae36 *AdobeAIR.dmg
+97486d2bfc61d6b366fa89656c79eed8efebe31ade14d77d86c0dab0cc0b85a6 *AdobeAIR.exe
+2951c2ebeac200e029b9228dfb9ca4ef9d4b65838e30fc19e890aa4743adbe93 *AdobeAIR.dmg
 ```
 
 ### How to install a `.air` file
