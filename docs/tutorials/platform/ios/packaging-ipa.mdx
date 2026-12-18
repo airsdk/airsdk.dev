@@ -500,7 +500,7 @@ Builds packaged with `ipa-app-store` cannot be installed directly over USB or Xc
 
 1. In [App Store Connect](https://appstoreconnect.apple.com), create an app record matching your Apple Bundle ID (if you have not already).
 2. Install Apple's **Transporter** app from the Mac App Store, sign in with your Apple Developer account, drag your `ipa-app-store` `.ipa` file into Transporter, and click **Deliver**.
-   - For CI or command line uploads on macOS, you can also use `xcrun altool --upload-app` with an App Store Connect API key or app-specific password.
+   - For CI or command line uploads on macOS, use Transporter's `iTMSTransporter` command-line tool with an App Store Connect API key.
 3. Wait for Apple to finish processing the build in App Store Connect, then assign it to internal/external testers in **TestFlight** or attach it to a release for **App Store Review**.
 
 ---
