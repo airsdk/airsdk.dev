@@ -18,7 +18,7 @@ Before packaging an `.ipa`, make sure you have:
 - **macOS with Xcode** installed (see [macOS installation](/docs/basics/install/macos) for Xcode and command line tool setup)
 
 :::info[Packaging on Windows]
-Packaging iOS applications on macOS with Xcode is the most reliable workflow. If you are packaging on Windows, you will need to copy an `iPhoneOSXX.X.sdk` folder from a Mac and may also need the Windows LLVM toolchain for modern frameworks and Swift-based ANEs. See [Packaging on Windows](/docs/tutorials/platform/ios/windows-packaging) for full Windows setup notes.
+Packaging iOS applications on macOS with Xcode is the most reliable workflow. If you are packaging on Windows, you will need to copy an `iPhoneOSXX.X.sdk` folder from a Mac and may also need the Windows LLVM toolchain for modern frameworks and Swift-based ANEs. Even when building `.ipa` files on Windows, you will still need access to macOS (or a macOS CI runner) to upload releases and updates to App Store Connect with Transporter, copy updated `iPhoneOSXX.X.sdk` versions when Apple raises SDK requirements, and compile `Assets.car` / launch storyboards (unless using an automated tool such as [AIR-ImageScripts](https://github.com/distriqt/AIR-ImageScripts)). See [Packaging on Windows](/docs/tutorials/platform/ios/windows-packaging) for full Windows setup notes.
 :::
 
 ---
@@ -165,8 +165,9 @@ A provisioning profile binds your App ID, signing certificate(s), and (for Devel
 5. For Development and Ad-Hoc profiles, select the registered **Devices** that may run the build and click **Continue**.
 6. Give the profile a clear name (for example, `MyApp AdHoc` or `MyApp AppStore`), click **Generate**, and **Download** the `.mobileprovision` file.
 
-:::tip[Create certificates before provisioning profiles]
-Every `.mobileprovision` file embeds an explicit list of authorized certificates. If you generate a new certificate after downloading a provisioning profile, edit the profile in the Apple Developer Portal to include the new certificate and download it again.
+:::tip[Certificate order and annual renewal]
+- Every `.mobileprovision` file embeds an explicit list of authorized certificates. If you generate a new certificate after downloading a provisioning profile, edit the profile in the Apple Developer Portal to include the new certificate and download it again.
+- Apple signing certificates and provisioning profiles expire annually. Each year you will need to create a new certificate, export a new `.p12` file, and edit and re-download your `.mobileprovision` profiles to continue packaging updates.
 :::
 
 ---
@@ -492,7 +493,7 @@ If you need to install an already-packaged Development (`ipa-debug`, `ipa-test`)
 - **Xcode (macOS, USB or Wi-Fi)**: Open **Xcode > Window > Devices and Simulators**, select your iPhone or iPad, and click **`+`** under **Installed Apps** (or drag the `.ipa` into the list).
 
 :::note[App Store builds cannot be sideloaded]
-Builds packaged with `ipa-app-store` cannot be installed directly over USB or Xcode. Upload them to App Store Connect and install via **TestFlight** instead.
+Builds packaged with `ipa-app-store` cannot be installed directly over USB or Xcode. Upload them to App Store Connect and install via **TestFlight** instead. If you want to sanity-check your **Apple Distribution** `.p12` and release build on your own device before uploading, package and install an `ipa-ad-hoc` build using an Ad-Hoc provisioning profile first, as it uses the same Distribution certificate.
 :::
 
 ### Uploading to App Store Connect and TestFlight
