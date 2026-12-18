@@ -349,7 +349,6 @@ Add an `airOptions.ios` block to your project's `asconfig.json`. You can define 
   "airOptions": {
     "ios": {
       "output": "bin/MyApp.ipa",
-      "target": "ipa-app-store",
       "files": [
         {
           "file": "assets/ios/Assets.car",
@@ -381,22 +380,22 @@ Add an `airOptions.ios` block to your project's `asconfig.json`. You can define 
 ```
 
 - **iOS SDK path**: Leave `platformsdk` omitted to use the global `iOSPlatformSDK` configured in AIR SDK Manager (`~/.airsdk/adt.cfg`), or add `"platformsdk": "/Applications/Xcode.app/.../iPhoneOSXX.X.sdk"` inside `airOptions.ios` to override it per project.
-- **Release target**: Set `"target"` to `"ipa-ad-hoc"` for Ad-Hoc builds or `"ipa-app-store"` for TestFlight and App Store builds.
+- **Target selection**: Omit `target` when sharing a single `asconfig.json` for debug and release builds so `asconfigc` automatically uses `ipa-debug` for debug builds (`--debug=true`) and `ipa-app-store` for release builds (`--debug=false`). If you need another target such as `ipa-ad-hoc` or `ipa-debug-interpreter`, create a separate `asconfig` file with that `target` and matching provisioning profile so it does not override the other build mode.
 - **Passwords**: Omit `storepass` from `asconfig.json` so your password is not committed to source control; the build task will prompt for it interactively.
 
 ### Run the Packaging Task
 
 1. Open the Command Palette (`Cmd+Shift+P` on macOS, `Ctrl+Shift+P` on Windows) and run **Tasks: Run Task**.
-2. Choose **ActionScript: package iOS debug - asconfig.json** (for development) or **ActionScript: package iOS release - asconfig.json** (for Ad-Hoc / App Store).
+2. Choose **ActionScript: package iOS debug - asconfig.json** (for development) or **ActionScript: package iOS release - asconfig.json** (for App Store release).
 3. Enter your `.p12` password when prompted.
 
 Alternatively, invoke `asconfigc` from the integrated terminal:
 
 ```bash
-# Debug build
+# Debug build (ipa-debug)
 asconfigc --air=ios --debug=true
 
-# Release build
+# Release build (ipa-app-store)
 asconfigc --air=ios --debug=false
 ```
 
