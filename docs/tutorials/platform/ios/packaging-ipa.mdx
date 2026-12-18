@@ -1,0 +1,515 @@
+---
+title: Packaging an IPA
+sidebar_position: 1
+description: Step-by-step guide to creating Apple certificates, App IDs, and provisioning profiles, configuring the iOS SDK in AIR SDK Manager, and packaging an IPA using IntelliJ IDEA, Adobe Animate, VS Code, or ADT.
+---
+
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
+This tutorial walks through packaging an AIR application as an iOS `.ipa` file, from setting up your Apple Developer credentials to configuring the iOS SDK and building with your preferred IDE or the command line.
+
+## Prerequisites
+
+Before packaging an `.ipa`, make sure you have:
+
+- An active [Apple Developer Program](https://developer.apple.com/programs/) membership
+- The latest [AIR SDK](/docs/basics/getting-started) installed (recommended via the AIR SDK Manager)
+- **macOS with Xcode** installed (see [macOS installation](/docs/basics/install/macos) for Xcode and command line tool setup)
+
+:::info[Packaging on Windows]
+Packaging iOS applications on macOS with Xcode is the most reliable workflow. If you are packaging on Windows, you will need to copy an `iPhoneOSXX.X.sdk` folder from a Mac and may also need the Windows LLVM toolchain for modern frameworks and Swift-based ANEs. See [Packaging on Windows](/docs/tutorials/platform/ios/windows-packaging) for full Windows setup notes.
+:::
+
+---
+
+## Apple Developer Portal Setup
+
+Apple requires every iOS application to be signed with a valid signing certificate and bundled with a matching provisioning profile tied to an Application Identifier (App ID). All of these are managed in the [Apple Developer Portal](https://developer.apple.com/account/resources/certificates/list) under **Certificates, Identifiers & Profiles**.
+
+### 1. Register an Application Identifier (App ID)
+
+Your App ID uniquely identifies your application across Apple services and must match the `<id>` in your AIR application descriptor.
+
+1. Sign in to the Apple Developer Portal and navigate to **Certificates, Identifiers & Profiles > Identifiers**.
+2. Click the **`+`** button to register a new identifier.
+3. Select **App IDs** and click **Continue**, then choose type **App** and click **Continue**.
+4. Enter a **Description** (for example, `My AIR App`).
+5. Under **Bundle ID**, select **Explicit** and enter a reverse-domain identifier (for example, `com.example.myapp`).
+6. Under **Capabilities**, enable any Apple services your application uses (such as Push Notifications, In-App Purchase, Game Center, or Associated Domains).
+7. Click **Continue** and then **Register**.
+
+:::note[Explicit vs. Wildcard App IDs]
+Always prefer an **Explicit** App ID for production apps. Wildcard App IDs (`com.example.*`) cannot use capabilities like Push Notifications, In-App Purchases, or Sign in with Apple. If you enable or change capabilities on an App ID later, you must edit and re-download any provisioning profiles linked to it.
+:::
+
+### 2. Create a Signing Certificate and Export a `.p12` File
+
+AIR's packaging tool (`adt`) signs `.ipa` packages using a PKCS#12 (`.p12`) file that contains **both** your Apple signing certificate and its matching private key.
+
+Choose the certificate type that matches your packaging target:
+
+- **Apple Development**: Used for `ipa-debug` and `ipa-test` builds installed directly onto registered test devices.
+- **Apple Distribution**: Used for `ipa-ad-hoc` builds, TestFlight uploads, and `ipa-app-store` submissions.
+
+:::warning[Do not use an Apple Push Services (APNS) certificate]
+Never use an Apple Push Services certificate to sign an `.ipa`. APNS certificates are only for push notification servers and will cause ADT to fail with `The signing certificate is not from the expected issuer`.
+:::
+
+Follow the steps below for your operating system to generate a Certificate Signing Request (CSR), create the certificate in Apple Developer Portal, and export a `.p12` keystore.
+
+<Tabs
+  groupId="ios-cert-os"
+  defaultValue="macos"
+  values={[
+    {label: 'macOS (Keychain Access)', value: 'macos'},
+    {label: 'OpenSSL (macOS / Windows / Linux)', value: 'openssl'},
+  ]}>
+
+<TabItem value="macos">
+
+1. **Generate a Certificate Signing Request (CSR)**:
+   - Open **Keychain Access** (`/Applications/Utilities/Keychain Access.app`).
+   - From the menu bar, choose **Keychain Access > Certificate Assistant > Request a Certificate From a Certificate Authority...**.
+   - Enter your **User Email Address** and **Common Name**, leave **CA Email Address** blank, select **Saved to disk**, and click **Continue**.
+   - Save the `CertificateSigningRequest.certSigningRequest` file.
+
+2. **Create and download the certificate**:
+   - In the Apple Developer Portal, go to **Certificates, Identifiers & Profiles > Certificates** and click **`+`**.
+   - Choose **Apple Development** (for testing) or **Apple Distribution** (for Ad-Hoc / App Store) and click **Continue**.
+   - Upload your `CertificateSigningRequest.certSigningRequest` file and click **Continue**.
+   - Download the resulting `.cer` file (for example, `distribution.cer`).
+
+3. **Install and export as `.p12`**:
+   - Double-click the downloaded `.cer` file to install it into your **login** keychain in Keychain Access.
+   - Open **Keychain Access**, select the **login** keychain on the left, and choose the **My Certificates** tab.
+   - Locate your new `Apple Development: ...` or `Apple Distribution: ...` certificate and click the disclosure arrow beside it to confirm that the matching private key is attached underneath.
+   - Select **both the certificate and its private key** (or right-click the certificate directly), choose **Export Items...**, select the **Personal Information Exchange (`.p12`)** format, and save it.
+   - Enter a strong export password when prompted. You will use this password when packaging with AIR.
+
+</TabItem>
+
+<TabItem value="openssl">
+
+You can generate a private key, CSR, and `.p12` file from the command line using OpenSSL on Windows, Linux, or macOS.
+
+1. **Generate a 2048-bit RSA private key**:
+
+   ```bash
+   openssl genrsa -out ios_private.key 2048
+   ```
+
+2. **Generate a Certificate Signing Request (CSR)**:
+
+   ```bash
+   openssl req -new -key ios_private.key -out CertificateSigningRequest.certSigningRequest -subj "/emailAddress=you@example.com/CN=Your Name/C=US"
+   ```
+
+3. **Create and download the certificate**:
+   - In the Apple Developer Portal, go to **Certificates, Identifiers & Profiles > Certificates** and click **`+`**.
+   - Choose **Apple Development** or **Apple Distribution**, upload `CertificateSigningRequest.certSigningRequest`, and download the `.cer` file (for example, `ios_distribution.cer`).
+
+4. **Convert the `.cer` file from DER to PEM format**:
+
+   ```bash
+   openssl x509 -in ios_distribution.cer -inform DER -out ios_distribution.pem -outform PEM
+   ```
+
+5. **Bundle the certificate and private key into a `.p12` file**:
+
+   ```bash
+   openssl pkcs12 -export -inkey ios_private.key -in ios_distribution.pem -out ios_distribution.p12 -name "1"
+   ```
+
+   Enter and confirm an export password when prompted.
+
+:::warning[OpenSSL 3 and the `-legacy` flag]
+OpenSSL 3.x encrypts `.p12` keystores using modern PBES2 / AES-256 algorithms by default. Some older JDK versions, Adobe Animate releases, and macOS Keychain Access versions cannot read `.p12` files created with OpenSSL 3 defaults and will fail with a keystore loading error.
+
+If your IDE or ADT rejects the exported `.p12`, re-export it using the `-legacy` flag:
+
+```bash
+openssl pkcs12 -export -legacy -inkey ios_private.key -in ios_distribution.pem -out ios_distribution.p12 -name "1"
+```
+
+Likewise, if you use OpenSSL 3 to inspect a `.p12` exported from macOS Keychain Access, pass `-legacy` so OpenSSL can read its older cipher format (`openssl pkcs12 -legacy -info -in cert.p12`).
+:::
+
+</TabItem>
+
+</Tabs>
+
+### 3. Register Test Devices (Development and Ad-Hoc)
+
+If you are building a Development (`ipa-debug`, `ipa-test`) or Ad-Hoc (`ipa-ad-hoc`) IPA, Apple requires every physical test device's UDID to be registered on your account:
+
+1. Connect your iPhone or iPad to your computer and find its UDID:
+   - **macOS**: Open **Xcode > Window > Devices and Simulators**, select your device, and copy the **Identifier** value (or click the device info line under the device name in Finder).
+   - **Windows**: Connect the device in iTunes or the Apple Devices app and click the serial number field until the UDID is shown.
+2. In the Apple Developer Portal, open **Certificates, Identifiers & Profiles > Devices** and click **`+`**.
+3. Enter a device name and paste the UDID, then click **Continue** and **Register**.
+
+### 4. Create a Provisioning Profile (`.mobileprovision`)
+
+A provisioning profile binds your App ID, signing certificate(s), and (for Development/Ad-Hoc) authorized test devices into a single `.mobileprovision` file.
+
+1. In the Apple Developer Portal, go to **Certificates, Identifiers & Profiles > Profiles** and click **`+`**.
+2. Choose the profile type that matches your target:
+   - **iOS App Development**: For `ipa-debug` and `ipa-test` builds.
+   - **Ad Hoc**: For `ipa-ad-hoc` builds installed directly on registered test devices.
+   - **App Store Connect**: For `ipa-app-store` builds uploaded to TestFlight and the App Store.
+3. Select the **App ID** you registered earlier and click **Continue**.
+4. Select the **Certificate(s)** you want to authorize for this profile and click **Continue**.
+   - Pair **iOS App Development** profiles with **Apple Development** certificates.
+   - Pair **Ad Hoc** and **App Store Connect** profiles with **Apple Distribution** certificates.
+5. For Development and Ad-Hoc profiles, select the registered **Devices** that may run the build and click **Continue**.
+6. Give the profile a clear name (for example, `MyApp AdHoc` or `MyApp AppStore`), click **Generate**, and **Download** the `.mobileprovision` file.
+
+:::tip[Create certificates before provisioning profiles]
+Every `.mobileprovision` file embeds an explicit list of authorized certificates. If you generate a new certificate after downloading a provisioning profile, edit the profile in the Apple Developer Portal to include the new certificate and download it again.
+:::
+
+---
+
+## Configure the iOS SDK Path with AIR SDK Manager
+
+Although the AIR SDK ships with built-in iOS SDK stubs, modern iOS applications, native extensions (ANEs), and App Store submissions require pointing AIR to an official Xcode `iPhoneOS` SDK. The easiest way to set this once for all tools and IDEs is through the **AIR SDK Manager**.
+
+### 1. Locate the iOS SDK Path
+
+On macOS with Xcode installed, run the following command in Terminal to print the exact versioned iOS SDK path:
+
+```bash
+xcrun --show-sdk-path --sdk iphoneos
+```
+
+This prints a path similar to:
+
+```text
+/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.4.sdk
+```
+
+:::warning[Use the versioned `iPhoneOS` SDK path]
+- Avoid pointing to the generic `iPhoneOS.sdk` symlink; use the versioned `iPhoneOSXX.X.sdk` directory instead.
+- Always pass `--sdk iphoneos` (never `--sdk iphonesimulator`) for physical device and App Store builds. Pointing to `iPhoneSimulatorXX.X.sdk` causes linker errors or builds that cannot run on iOS devices.
+:::
+
+If you are packaging on Windows, copy the `iPhoneOSXX.X.sdk` folder from a Mac first as described in [Packaging on Windows](/docs/tutorials/platform/ios/windows-packaging#obtaining-the-ios-sdk).
+
+### 2. Set the Path in AIR SDK Manager
+
+1. Open the **AIR SDK Manager** application.
+2. Select the **Configuration** tab.
+
+![](images/airsdkmanager-configuration.png)
+
+3. Under the **iOS** section, locate **iOS Platform SDK** and enter or browse to your versioned `iPhoneOSXX.X.sdk` folder.
+
+![](images/airsdkmanager-iossdk-path.png)
+
+4. Click **Apply** to save the configuration.
+
+AIR SDK Manager writes `iOSPlatformSDK=/path/to/iPhoneOSXX.X.sdk` to `~/.airsdk/adt.cfg`. ADT automatically uses this path across IntelliJ IDEA, VS Code, Adobe Animate, and command line builds unless overridden by a per-project `-platformsdk` argument or IDE setting.
+
+:::note[Updating after Xcode upgrades]
+When you upgrade Xcode, the versioned folder name inside Xcode changes (for example, from `iPhoneOS18.4.sdk` to `iPhoneOS26.2.sdk`). Re-run `xcrun --show-sdk-path --sdk iphoneos` and update **iOS Platform SDK** in AIR SDK Manager after each Xcode update.
+:::
+
+---
+
+## Application Descriptor and iOS Assets
+
+Before packaging, verify that your project's application descriptor (`-app.xml`) and iOS assets are configured for iOS:
+
+- Your descriptor `<id>` matches the Bundle ID of your Apple App ID and provisioning profile.
+- Any required [`<iPhone>`](/docs/building/application-descriptor-files/elements/iPhone) settings, such as `<InfoAdditions>` (for `MinimumOSVersion`, device capabilities, and App Store privacy usage strings) and `<Entitlements>` (matching capabilities enabled on your App ID), are in place.
+- Your compiled iOS asset catalog (`Assets.car`) and launch storyboard (`LaunchScreen.storyboardc`) are included in the root of the packaged `.ipa`.
+
+For detailed guidance on these requirements, see the [`<iPhone>` descriptor reference](/docs/building/application-descriptor-files/elements/iPhone), and [iOS Icons, Assets.car & Launch Screens](https://docs.airnativeextensions.com/docs/tutorials/ios-icons-assets-car/).
+
+---
+
+## Choosing a Packaging Target
+
+ADT supports several `-target` values for iOS depending on whether you are debugging, testing internally, or submitting to the App Store.
+
+:::tip[Most common targets]
+For most workflows, you will only need two targets:
+
+- **`ipa-debug`**: For local device debugging during development.
+- **`ipa-app-store`**: For TestFlight and App Store release builds.
+:::
+
+| Target | Certificate Type | Provisioning Profile | Use Case |
+| --- | --- | --- | --- |
+| **`ipa-debug`** *(most common)* | Apple Development | iOS App Development | Local device debugging: full AOT-compiled build with debugger support on registered devices |
+| `ipa-debug-interpreter` | Apple Development | iOS App Development | Fast packaging for rapid iteration on device (ActionScript bytecode is interpreted, so runtime performance is slower) |
+| `ipa-test` | Apple Development | iOS App Development | Unoptimized test build without debugging overhead on registered devices |
+| `ipa-test-interpreter` | Apple Development | iOS App Development | Fast-packaging test build using the interpreter |
+| `ipa-ad-hoc` | Apple Distribution | Ad Hoc | Release-mode build for internal QA / OTA testing on registered devices |
+| **`ipa-app-store`** *(most common)* | Apple Distribution | App Store Connect | App Store release: release-mode build for uploading to TestFlight and the Apple App Store |
+
+For iOS Simulator testing on macOS, ADT also provides `ipa-debug-interpreter-simulator` and `ipa-test-interpreter-simulator`, which require `-platformsdk` to point to the `iPhoneSimulatorXX.X.sdk` folder. See [ADT `-package`](/docs/building/air-developer-tool/commands/package#-target) for the full list of targets.
+
+---
+
+## Packaging the IPA
+
+Select your IDE or workflow below for step-by-step packaging instructions.
+
+<Tabs
+  groupId="ios-ide"
+  defaultValue="intellij"
+  values={[
+    {label: 'IntelliJ IDEA', value: 'intellij'},
+    {label: 'Adobe Animate', value: 'animate'},
+    {label: 'VS Code (as3mxml)', value: 'vscode'},
+    {label: 'Command Line (ADT)', value: 'cli'},
+  ]}>
+
+<TabItem value="intellij">
+
+IntelliJ IDEA Ultimate with the **Flash/Flex** plugin (see [Set up an Editor](/docs/basics/setup-an-editor)) provides built-in iOS packaging support.
+
+### Configure the iOS Build Configuration
+
+1. Open **File > Project Structure > Modules**, select your module, and choose your mobile build configuration (Target platform: **Mobile**).
+2. Open the **iOS** tab:
+   - Check **Build iOS package**.
+   - Set **Output file name** (for example, `MyApp.ipa`).
+   - Select your **Provisioning profile** (`.mobileprovision`).
+   - Select your **Keystore file** (`.p12`) for signing.
+   - Under **Files and folders to package**, make sure your iOS assets (`Assets.car`, `LaunchScreen.storyboardc`, and any ANE frameworks/resources) are included at the package root.
+3. Under the **Dependencies** tab, verify that your project's Flex/AIR SDK points to the AIR SDK installed via AIR SDK Manager and that any `.ane` files are added as dependencies with **Package** enabled.
+4. Click **OK** to save.
+
+Because `iOSPlatformSDK` is configured globally in AIR SDK Manager (`~/.airsdk/adt.cfg`), you do not need to set `-platformsdk` manually in IntelliJ unless you want a per-project override.
+
+### Build the IPA
+
+1. Choose **Build > Package AIR Application...** from the top menu.
+2. Select your module and iOS build configuration.
+3. Choose the target packaging mode:
+   - **Standard** or **Fast** (debug/test) for development builds
+   - **Ad hoc** for Ad-Hoc distribution (`ipa-ad-hoc`)
+   - **Apple App Store** for TestFlight / App Store release (`ipa-app-store`)
+4. Enter your `.p12` keystore password when prompted and click **Package**.
+
+:::tip[Silent exit without an `.ipa` file]
+If IntelliJ finishes packaging without showing an error and no `.ipa` is created, enable **Enable debug log output** under **AIR SDK Manager > Configuration** (or add `DebugOut=true` to `~/.airsdk/adt.cfg`) and inspect `~/adt.log` to see the underlying ADT error.
+:::
+
+</TabItem>
+
+<TabItem value="animate">
+
+Adobe Animate can package `.ipa` files directly using the AIR SDK configured under **Help > Manage AIR SDK...**.
+
+### Configure AIR for iOS Settings
+
+1. Open your `.fla` document and ensure the document target is set to **AIR for iOS** (under **File > Publish Settings**).
+2. Click the wrench icon next to **AIR for iOS** to open **AIR for iOS Settings**.
+3. On the **General** tab:
+   - Set the **Output file** name (for example, `MyApp.ipa`), **App name**, **App ID** (matching your Apple Bundle ID), and **Version**.
+   - Under **Included files**, add `Assets.car`, `LaunchScreen.storyboardc`, and any other runtime assets needed at the bundle root.
+4. On the **Deployment** tab:
+   - Browse to your **Certificate** (`.p12`) file and enter its **Password**.
+   - Browse to your **Provisioning profile** (`.mobileprovision`).
+   - Select the **iOS deployment type**:
+     - **Quick publishing for device debugging** (`ipa-debug-interpreter`) or **Device debugging** (`ipa-debug`)
+     - **Quick publishing for device testing** (`ipa-test-interpreter`) or **Device testing** (`ipa-test`)
+     - **Deployment - Ad Hoc** (`ipa-ad-hoc`)
+     - **Deployment - Apple App Store** (`ipa-app-store`)
+   - Leave **iOS SDK** blank to automatically use the `iOSPlatformSDK` set in AIR SDK Manager (or specify your versioned `iPhoneOSXX.X.sdk` path here to override it).
+5. On the **Icons** and **Languages** tabs (or via your custom `Assets.car`), confirm your asset configuration.
+
+### Publish the IPA
+
+Click **Publish** in the **AIR for iOS Settings** dialog (or press **Publish** in **Publish Settings**). Animate compiles the SWF and invokes ADT to produce the `.ipa` at the configured output path.
+
+</TabItem>
+
+<TabItem value="vscode">
+
+Visual Studio Code with the **ActionScript & MXML** extension (`as3mxml`) packages iOS applications using `asconfig.json` and `asconfigc` (see [Set up an Editor](/docs/basics/setup-an-editor)).
+
+### Configure `asconfig.json`
+
+Add an `airOptions.ios` block to your project's `asconfig.json`. You can define separate `debug` and `release` signing options so development builds use your Apple Development certificate while release builds use your Apple Distribution certificate:
+
+```json
+{
+  "config": "airmobile",
+  "compilerOptions": {
+    "source-path": ["src"],
+    "output": "bin/MyApp.swf"
+  },
+  "mainClass": "MyApp",
+  "application": "src/MyApp-app.xml",
+  "airOptions": {
+    "ios": {
+      "output": "bin/MyApp.ipa",
+      "target": "ipa-app-store",
+      "files": [
+        {
+          "file": "assets/ios/Assets.car",
+          "path": "Assets.car"
+        },
+        {
+          "file": "assets/ios/LaunchScreen.storyboardc",
+          "path": "LaunchScreen.storyboardc"
+        }
+      ],
+      "extdir": [
+        "ane"
+      ],
+      "signingOptions": {
+        "debug": {
+          "storetype": "pkcs12",
+          "keystore": "certs/ios_development.p12",
+          "provisioning-profile": "certs/MyApp_Dev.mobileprovision"
+        },
+        "release": {
+          "storetype": "pkcs12",
+          "keystore": "certs/ios_distribution.p12",
+          "provisioning-profile": "certs/MyApp_AppStore.mobileprovision"
+        }
+      }
+    }
+  }
+}
+```
+
+- **iOS SDK path**: Leave `platformsdk` omitted to use the global `iOSPlatformSDK` configured in AIR SDK Manager (`~/.airsdk/adt.cfg`), or add `"platformsdk": "/Applications/Xcode.app/.../iPhoneOSXX.X.sdk"` inside `airOptions.ios` to override it per project.
+- **Release target**: Set `"target"` to `"ipa-ad-hoc"` for Ad-Hoc builds or `"ipa-app-store"` for TestFlight and App Store builds.
+- **Passwords**: Omit `storepass` from `asconfig.json` so your password is not committed to source control; the build task will prompt for it interactively.
+
+### Run the Packaging Task
+
+1. Open the Command Palette (`Cmd+Shift+P` on macOS, `Ctrl+Shift+P` on Windows) and run **Tasks: Run Task**.
+2. Choose **ActionScript: package iOS debug - asconfig.json** (for development) or **ActionScript: package iOS release - asconfig.json** (for Ad-Hoc / App Store).
+3. Enter your `.p12` password when prompted.
+
+Alternatively, invoke `asconfigc` from the integrated terminal:
+
+```bash
+# Debug build
+asconfigc --air=ios --debug=true
+
+# Release build
+asconfigc --air=ios --debug=false
+```
+
+</TabItem>
+
+<TabItem value="cli">
+
+You can package an `.ipa` directly from the terminal using the `adt -package` command. Because `iOSPlatformSDK` is configured in AIR SDK Manager (`~/.airsdk/adt.cfg`), the `-platformsdk` flag is optional unless you want to override it for a specific build.
+
+### Debug Build (`ipa-debug`)
+
+```bash
+adt -package \
+  -target ipa-debug \
+  -connect \
+  -storetype pkcs12 \
+  -keystore ../certs/ios_development.p12 \
+  -provisioning-profile ../certs/MyApp_Dev.mobileprovision \
+  MyApp-debug.ipa \
+  MyApp-app.xml \
+  MyApp.swf \
+  Assets.car \
+  LaunchScreen.storyboardc \
+  -extdir ane/
+```
+
+Use `ipa-debug-interpreter` in place of `ipa-debug` for faster packaging during active development.
+
+### Ad-Hoc Build (`ipa-ad-hoc`)
+
+```bash
+adt -package \
+  -target ipa-ad-hoc \
+  -storetype pkcs12 \
+  -keystore ../certs/ios_distribution.p12 \
+  -provisioning-profile ../certs/MyApp_AdHoc.mobileprovision \
+  MyApp-adhoc.ipa \
+  MyApp-app.xml \
+  MyApp.swf \
+  Assets.car \
+  LaunchScreen.storyboardc \
+  -extdir ane/
+```
+
+### App Store Build (`ipa-app-store`)
+
+```bash
+adt -package \
+  -target ipa-app-store \
+  -storetype pkcs12 \
+  -keystore ../certs/ios_distribution.p12 \
+  -provisioning-profile ../certs/MyApp_AppStore.mobileprovision \
+  MyApp-release.ipa \
+  MyApp-app.xml \
+  MyApp.swf \
+  Assets.car \
+  LaunchScreen.storyboardc \
+  -extdir ane/
+```
+
+:::note[CLI packaging tips]
+- Omit `-storepass` so ADT prompts interactively instead of saving your password in shell history (in CI, inject the password securely via environment variables or secrets).
+- Keep your `.p12` and `.mobileprovision` files outside any folder you pass to ADT so they are never bundled inside the `.ipa`.
+- To override the iOS SDK for a single command, add `-platformsdk "/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.4.sdk"`.
+- See [ADT `-package`](/docs/building/air-developer-tool/commands/package) and [ADT code signing options](/docs/building/air-developer-tool/option-sets/code-signing-options) for all available flags.
+:::
+
+</TabItem>
+
+</Tabs>
+
+---
+
+## Installing and Distributing Your IPA
+
+### Installing on a Test Device (Development and Ad-Hoc)
+
+For day-to-day development, most IDEs (**IntelliJ IDEA**, **Adobe Animate**, and **VS Code** with `as3mxml`) automatically package, install, and launch debug builds (`ipa-debug`) directly onto a connected iOS device when you start a Run or Debug session, so you do not need to install the `.ipa` manually.
+
+:::warning[Use your Development certificate and provisioning profile]
+Make sure your IDE or build configuration is using your **Apple Development** certificate (`.p12`) and an **iOS App Development** provisioning profile (`.mobileprovision`) that includes the test device's UDID. Using a Distribution certificate or App Store provisioning profile for local debugging will fail to install or attach the debugger.
+:::
+
+If you need to install an already-packaged Development (`ipa-debug`, `ipa-test`) or Ad-Hoc (`ipa-ad-hoc`) `.ipa` manually (for example, from a CI build or over Wi-Fi), you can use:
+
+- **ADT command line**: List connected iOS devices to find the device handle, then install:
+
+  ```bash
+  adt -devices -platform ios
+  adt -installApp -platform ios -device <handle> -package MyApp.ipa
+  ```
+
+  See [ADT `-installApp`](/docs/building/air-developer-tool/commands/installApp) for details.
+- **Xcode (macOS, USB or Wi-Fi)**: Open **Xcode > Window > Devices and Simulators**, select your iPhone or iPad, and click **`+`** under **Installed Apps** (or drag the `.ipa` into the list).
+
+:::note[App Store builds cannot be sideloaded]
+Builds packaged with `ipa-app-store` cannot be installed directly over USB or Xcode. Upload them to App Store Connect and install via **TestFlight** instead.
+:::
+
+### Uploading to App Store Connect and TestFlight
+
+1. In [App Store Connect](https://appstoreconnect.apple.com), create an app record matching your Apple Bundle ID (if you have not already).
+2. Install Apple's **Transporter** app from the Mac App Store, sign in with your Apple Developer account, drag your `ipa-app-store` `.ipa` file into Transporter, and click **Deliver**.
+   - For CI or command line uploads on macOS, you can also use `xcrun altool --upload-app` with an App Store Connect API key or app-specific password.
+3. Wait for Apple to finish processing the build in App Store Connect, then assign it to internal/external testers in **TestFlight** or attach it to a release for **App Store Review**.
+
+---
+
+## Common Issues and Troubleshooting
+
+When an IPA fails to package, install, or pass App Store validation, start by enabling ADT debug logs so you can see the exact underlying tool output:
+
+1. In **AIR SDK Manager**, open the **Configuration** tab, enable **Enable debug log output**, and click **Apply** (or add `DebugOut=true` to `~/.airsdk/adt.cfg`).
+2. Re-run the packaging step.
+3. Open `~/adt.log` (check the `ld64 command line:` and signing messages).
+
