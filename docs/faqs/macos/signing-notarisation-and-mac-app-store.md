@@ -40,7 +40,7 @@ macOS blocks downloaded applications that are unsigned or not notarised by Apple
        --password "your-app-specific-password"
    ```
 
-   Submit the `.dmg` or `.pkg` and wait for Apple's result:
+   Submit the `.dmg` or `.pkg` and wait for Apple's result (replace `MyApp.dmg` with `MyApp.pkg` if submitting a package installer):
 
    ```bash
    xcrun notarytool submit MyApp.dmg \
@@ -54,10 +54,12 @@ macOS blocks downloaded applications that are unsigned or not notarised by Apple
    xcrun notarytool log <SUBMISSION_ID> --keychain-profile "AC_PASSWORD"
    ```
 
-5. **Staple the notarisation ticket** so Gatekeeper can verify the app offline:
+5. **Staple the notarisation ticket** to the same `.dmg` or `.pkg` artifact you submitted so Gatekeeper can verify the app offline:
 
    ```bash
    xcrun stapler staple MyApp.dmg
+   # or, if you submitted a package installer:
+   xcrun stapler staple MyApp.pkg
    ```
 
 ## Can a desktop macOS AIR app be distributed through the Mac App Store?
@@ -66,7 +68,7 @@ Yes. Desktop AIR applications can be signed, sandboxed, and published on the Mac
 
 ### Key requirements
 
-1. **Sign with your Mac App Store certificate**: Signing the `.app` bundle via `adt -sign` with your `3rd Party Mac Developer Application` certificate automatically includes the runtime JIT/hardened-runtime entitlements required by the AIR runtime.
+1. **Sign with your Mac App Store certificate**: Signing the `.app` bundle via `adt -sign` with your `3rd Party Mac Developer Application` certificate automatically includes the four AIR runtime entitlements (`com.apple.security.cs.allow-jit`, `com.apple.security.cs.allow-dyld-environment-variables`, `com.apple.security.cs.allow-unsigned-executable-memory`, and `com.apple.security.cs.disable-library-validation`) and merges any additional entries from `<macOS><Entitlements>`. If you sign manually with `codesign` instead of `adt -sign`, you must explicitly include those runtime entitlements in your entitlements `.plist` alongside your sandbox entitlements.
 2. **Configure App Category and Sandbox Entitlements** in your application descriptor under [`<macOS>`](/docs/building/application-descriptor-files/elements/macOS) (`<InfoAdditions>` and `<Entitlements>`):
 
    ```xml

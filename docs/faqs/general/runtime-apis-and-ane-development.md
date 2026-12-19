@@ -18,7 +18,7 @@ For reliable cross-platform HLS or DASH playback, use a Native Extension (ANE) t
 
 ## In a C/C++ ANE, does `FRENewByteArray()` copy the bytes or take ownership of my buffer?
 
-`FRENewByteArray()` **makes a copy** of your buffer. Internally it creates a new ActionScript `ByteArray`, allocates memory matching the `length` of your `FREByteArray` struct, and copies your bytes into the new ActionScript object.
+`FRENewByteArray()` **makes a copy** of your buffer. Internally it creates a new ActionScript `ByteArray` sized to `FREByteArray.length` and, when `FREByteArray.bytes` is non-null, copies those bytes into the new ActionScript object.
 
 Your native C/C++ code keeps ownership of the original source buffer and remains responsible for freeing it when finished.
 
