@@ -1,0 +1,223 @@
+---
+title: Localising InfoAdditions
+description: This page explains how to localise the InfoAdditions section of the application descriptor file for iOS, tvOS, and macOS.
+---
+
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
+Apple requires user-facing usage description strings (also called purpose strings) in `Info.plist` whenever your app accesses protected resources such as the camera, photo library, Bluetooth, microphone, or location services.
+
+## Default Strings in the Application Descriptor
+
+Normally, you add these keys in your default language inside [`<InfoAdditions>`](/docs/building/application-descriptor-files/elements/iPhone#infoadditions) in your AIR application descriptor (`-app.xml`):
+
+```xml
+<iPhone>
+    <InfoAdditions><![CDATA[
+        <key>NSCameraUsageDescription</key>
+        <string>This app uses the camera to scan QR codes.</string>
+        <key>NSPhotoLibraryUsageDescription</key>
+        <string>This app accesses your photo library so you can select a profile image.</string>
+        <key>NSBluetoothAlwaysUsageDescription</key>
+        <string>Bluetooth is required to connect to nearby accessories.</string>
+    ]]></InfoAdditions>
+</iPhone>
+```
+
+(On macOS, the same keys go inside [`<macOS><InfoAdditions>`](/docs/building/application-descriptor-files/elements/macOS#infoadditions).)
+
+ADT writes these entries directly into `Info.plist`, which only supports a single default language.
+
+:::note[Keep these default strings in `<InfoAdditions>`]
+Even after adding translations below, keep your default (fallback) strings in `<InfoAdditions>`. Apple's App Store validation (such as `ITMS-90683`) checks `Info.plist` directly for required keys, and iOS/tvOS/macOS fall back to `Info.plist` whenever the user's language does not have a matching translation.
+:::
+
+---
+
+## Localising for iOS and tvOS with `purposeStrings.xml`
+
+On Apple platforms, `Info.plist` strings are localised using per-language `<lang>.lproj/InfoPlist.strings` files inside the app bundle. Starting with AIR 28, ADT generates and populates these `InfoPlist.strings` files automatically for iOS and tvOS when you include a **`purposeStrings.xml`** file at the root of your application package.
+
+### 1. Create `purposeStrings.xml`
+
+Create a UTF-8 encoded XML file named `purposeStrings.xml` following the format below. (A reference template is also included in the AIR SDK at `<AIR_SDK>/samples/purposeStrings-sample.xml`.)
+
+```xml
+<?xml version="1.0" encoding="utf-8"?>
+<purposeString>
+    <iPhone>
+        <text xml:lang="en">
+            <string key="NSCameraUsageDescription">This app uses the camera to scan QR codes.</string>
+            <string key="NSPhotoLibraryUsageDescription">This app accesses your photo library so you can select a profile image.</string>
+            <string key="NSBluetoothAlwaysUsageDescription">Bluetooth is required to connect to nearby accessories.</string>
+        </text>
+        <text xml:lang="fr">
+            <string key="NSCameraUsageDescription">Cette application utilise l'appareil photo pour scanner des codes QR.</string>
+            <string key="NSPhotoLibraryUsageDescription">Cette application accède à votre photothèque pour choisir une image de profil.</string>
+            <string key="NSBluetoothAlwaysUsageDescription">Le Bluetooth est requis pour se connecter aux accessoires à proximité.</string>
+        </text>
+        <text xml:lang="de">
+            <string key="NSCameraUsageDescription">Diese App verwendet die Kamera zum Scannen von QR-Codes.</string>
+            <string key="NSPhotoLibraryUsageDescription">Diese App greift auf Ihre Fotomediathek zu, damit Sie ein Profilbild auswählen können.</string>
+            <string key="NSBluetoothAlwaysUsageDescription">Bluetooth ist erforderlich, um eine Verbindung zu Zubehör in der Nähe herzustellen.</string>
+        </text>
+        <text xml:lang="da">
+            <string key="NSCameraUsageDescription">Denne app bruger kameraet til at scanne QR-koder.</string>
+            <string key="NSPhotoLibraryUsageDescription">Denne app bruger dit fotobibliotek, så du kan vælge et profilbillede.</string>
+            <string key="NSBluetoothAlwaysUsageDescription">Bluetooth er påkrævet for at oprette forbindelse til tilbehør i nærheden.</string>
+        </text>
+    </iPhone>
+</purposeString>
+```
+
+Keep the following rules in mind when editing `purposeStrings.xml`:
+
+- **tvOS uses the same `<iPhone>` element**: Because tvOS shares the `<iPhone>` descriptor configuration and ADT packaging flow, place tvOS usage descriptions (such as `NSLocalNetworkUsageDescription`, `NSBluetoothAlwaysUsageDescription`, or `NSUserTrackingUsageDescription`) inside `<iPhone>` in `purposeStrings.xml` as well.
+- **Supported keys**: You can localise any Apple privacy usage description (`NS*UsageDescription`) and other localisable `Info.plist` string keys. ADT ignores restricted system keys (such as `DTPlatformName`).
+- **Avoid `<![CDATA[...]]>` wrappers**: Write plain UTF-8 text inside `<string key="...">...</string>` and use standard XML entities (such as `&amp;` or `&quot;`) if needed. Wrapping values in `CDATA` or introducing unescaped quotes can produce malformed `InfoPlist.strings` files that App Store Connect rejects with `ITMS-90038`.
+- **Match `<supportedLanguages>` in your application descriptor**: If your application descriptor includes [`<supportedLanguages>`](/docs/building/application-descriptor-files/elements/application#supportedlanguages), make sure every `xml:lang` code in `purposeStrings.xml` is listed there:
+
+  ```xml
+  <supportedLanguages>en fr de da</supportedLanguages>
+  ```
+
+  If `<supportedLanguages>` is present and does not include a language from `purposeStrings.xml`, ADT omits that language from the packaged bundle.
+
+### 2. Package `purposeStrings.xml` at the Bundle Root
+
+ADT only processes `purposeStrings.xml` when the file is named **`purposeStrings.xml`** and packaged at the **root** of the application.
+
+<Tabs
+  groupId="ios-ide"
+  defaultValue="intellij"
+  values={[
+    {label: 'IntelliJ IDEA', value: 'intellij'},
+    {label: 'Adobe Animate', value: 'animate'},
+    {label: 'VS Code (as3mxml)', value: 'vscode'},
+    {label: 'Command Line (ADT)', value: 'cli'},
+  ]}>
+
+<TabItem value="intellij">
+
+1. Open **File > Project Structure > Modules**, select your module, and choose your iOS build configuration.
+2. Open the **iOS** tab and locate **Files and folders to package**.
+3. Click **`+`** and select your `purposeStrings.xml` file.
+4. Set its **Relative path in package** to `purposeStrings.xml` (so it is packaged at the root, even if the source file lives inside a subdirectory such as `assets/ios/`).
+
+</TabItem>
+
+<TabItem value="animate">
+
+1. Place `purposeStrings.xml` in the root folder of your project (next to your `.fla` / compiled `.swf`).
+2. Open **File > Publish Settings** and click the wrench icon next to **AIR for iOS**.
+3. On the **General** tab, under **Included files**, click **`+`** and add `purposeStrings.xml`.
+
+</TabItem>
+
+<TabItem value="vscode">
+
+In `asconfig.json`, add `purposeStrings.xml` to `airOptions.ios.files` and map its destination `path` to the package root:
+
+```json
+{
+  "airOptions": {
+    "ios": {
+      "output": "bin/MyApp.ipa",
+      "files": [
+        {
+          "file": "assets/ios/purposeStrings.xml",
+          "path": "purposeStrings.xml"
+        }
+      ]
+    }
+  }
+}
+```
+
+</TabItem>
+
+<TabItem value="cli">
+
+Pass `purposeStrings.xml` as a root file in your `adt -package` command. If `purposeStrings.xml` is located in a subfolder (for example, `assets/ios/purposeStrings.xml`), use `-C` so ADT places it at the package root:
+
+```bash
+adt -package \
+  -target ipa-app-store \
+  -storetype pkcs12 \
+  -keystore ../certs/ios_distribution.p12 \
+  -provisioning-profile ../certs/MyApp_AppStore.mobileprovision \
+  MyApp.ipa \
+  MyApp-app.xml \
+  MyApp.swf \
+  Assets.car \
+  LaunchScreen.storyboardc \
+  -C assets/ios purposeStrings.xml
+```
+
+</TabItem>
+
+</Tabs>
+
+### 3. Verify the Packaged `InfoPlist.strings` Files
+
+Before uploading to App Store Connect, you can inspect the generated `.ipa` to confirm your localised strings were compiled cleanly:
+
+1. Extract the `.ipa` (it is a standard ZIP archive):
+
+   ```bash
+   unzip -q MyApp.ipa -d /tmp/inspect-ipa
+   ```
+
+2. Check for the generated `<lang>.lproj/InfoPlist.strings` files inside `Payload/<YourApp>.app/`:
+
+   ```bash
+   ls /tmp/inspect-ipa/Payload/MyApp.app/*.lproj/InfoPlist.strings
+   ```
+
+3. On macOS, validate syntax and print the parsed strings with `plutil`:
+
+   ```bash
+   plutil -lint /tmp/inspect-ipa/Payload/MyApp.app/fr.lproj/InfoPlist.strings
+   plutil -p /tmp/inspect-ipa/Payload/MyApp.app/fr.lproj/InfoPlist.strings
+   ```
+
+To test on a physical iOS device, install a Development or Ad-Hoc build, switch the device (or per-app) language under **Settings**, and trigger the permission request.
+
+---
+
+## Localising for macOS
+
+:::warning[`purposeStrings.xml` is not yet supported on macOS]
+Currently, ADT does not process `purposeStrings.xml` for macOS captive runtime bundles (`-target bundle`), and attempting to pass `<lang>.lproj/InfoPlist.strings` files directly to `adt -package` fails with:
+
+```text
+The path en.lproj/InfoPlist.strings is restricted. Choose another name for this file.
+```
+:::
+
+Until ADT adds built-in macOS support, you can localise `Info.plist` permission strings on macOS as a post-packaging step before signing your `.app` bundle:
+
+1. Declare your supported languages with [`<supportedLanguages>`](/docs/building/application-descriptor-files/elements/application#supportedlanguages) in your application descriptor, and include your default usage descriptions inside [`<macOS><InfoAdditions>`](/docs/building/application-descriptor-files/elements/macOS#infoadditions).
+2. Package your macOS application bundle as usual with `adt -package -target bundle ...`.
+3. For each supported language, create `YourApp.app/Contents/Resources/<lang>.lproj/InfoPlist.strings` (UTF-8 encoded) using Apple's `.strings` key-value syntax:
+
+   ```text
+   "NSCameraUsageDescription" = "Cette application utilise l'appareil photo pour scanner des codes QR.";
+   "NSMicrophoneUsageDescription" = "Cette application utilise le microphone pour enregistrer l'audio.";
+   ```
+
+4. Validate each file with `plutil -lint`:
+
+   ```bash
+   plutil -lint YourApp.app/Contents/Resources/fr.lproj/InfoPlist.strings
+   ```
+
+5. Re-sign the `.app` bundle with `codesign` (and notarize or package into a `.pkg` installer) after adding the `.lproj` files, since modifying `Contents/Resources/` invalidates any prior signature. See [Creating macOS PKG files](/docs/tutorials/platform/macos/creating-macos-pkg-files) for macOS signing and packaging details.
+
+---
+
+## Common Issues
+
+- **`ITMS-90038: Malformed InfoPlist.strings file`**: App Store Connect can reject uploads with this error when a generated `InfoPlist.strings` file contains broken syntax or encoding issues, particularly with non-ASCII scripts (such as Japanese) or `<![CDATA[...]]>` blocks. Save `purposeStrings.xml` as UTF-8 without BOM, use plain text inside `<string>` elements without `CDATA` wrappers, escape special XML characters and quotes, and validate the generated `.strings` files with `plutil -lint` before uploading.
+- **Localised prompts are not shown on device**: Verify `purposeStrings.xml` is packaged at the root of the `.ipa` (not inside a subdirectory), confirm the `xml:lang` code is listed in `<supportedLanguages>` if that element is used, and confirm the key is also defined in `<InfoAdditions>`.
