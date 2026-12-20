@@ -64,35 +64,16 @@ macOS blocks downloaded applications that are unsigned or not notarised by Apple
 
 ## Can a desktop macOS AIR app be distributed through the Mac App Store?
 
-Yes. Desktop AIR applications can be signed, sandboxed, and published on the Mac App Store (including macOS TestFlight).
+Yes. Desktop AIR applications can be sandboxed, signed, and published on the Mac App Store and macOS TestFlight.
 
-### Key requirements
+In summary, you will need:
 
-1. **Sign with your Mac App Store certificate**: Signing the `.app` bundle via `adt -sign` with your `3rd Party Mac Developer Application` certificate automatically includes the four AIR runtime entitlements (`com.apple.security.cs.allow-jit`, `com.apple.security.cs.allow-dyld-environment-variables`, `com.apple.security.cs.allow-unsigned-executable-memory`, and `com.apple.security.cs.disable-library-validation`) and merges any additional entries from `<macOS><Entitlements>`. If you sign manually with `codesign` instead of `adt -sign`, you must explicitly include those runtime entitlements in your entitlements `.plist` alongside your sandbox entitlements.
-2. **Configure App Category and Sandbox Entitlements** in your application descriptor under [`<macOS>`](/docs/building/application-descriptor-files/elements/macOS) (`<InfoAdditions>` and `<Entitlements>`):
+1. **Mac App Store certificates**: `Apple Distribution` (or legacy `3rd Party Mac Developer Application`) for signing the `.app` bundle, and `Mac Installer Distribution` (or legacy `3rd Party Mac Developer Installer`) for signing the `.pkg` with `productbuild`.
+2. **App Sandbox & Category configuration**: Configure `LSApplicationCategoryType` and App Sandbox entitlements (including `com.apple.application-identifier`, `com.apple.developer.team-identifier`, and `com.apple.security.app-sandbox`) under [`<macOS>`](/docs/building/application-descriptor-files/elements/macOS) (or in your `entitlements.plist` when signing manually with `codesign`).
+3. **Embedded macOS provisioning profile**: Required for macOS TestFlight (`ITMS-90889`) and restricted capabilities (Push Notifications, Sign in with Apple, iCloud, keychain access groups). Copy your `.provisionprofile` to `Contents/embedded.provisionprofile` **after** `adt -package -target bundle` and **before** single-pass inside-out signing with `codesign` (never use `codesign --deep` for signing). Work is underway to support embedding macOS provisioning profiles directly through ADT.
+4. **Package and upload**: Build the `.pkg` with `productbuild` and upload via **Transporter** or `iTMSTransporter` (no `notarytool` notarisation required). Note that double-clicking a bundle with an embedded App Store distribution profile will not launch locally; test release builds via TestFlight.
 
-   ```xml
-   <macOS>
-       <InfoAdditions><![CDATA[
-           <key>LSApplicationCategoryType</key>
-           <string>public.app-category.utilities</string>
-       ]]></InfoAdditions>
-       <Entitlements><![CDATA[
-           <key>com.apple.application-identifier</key>
-           <string>TEAMID.com.example.myapp</string>
-           <key>com.apple.developer.team-identifier</key>
-           <string>TEAMID</string>
-           <key>com.apple.security.app-sandbox</key>
-           <true/>
-           <key>com.apple.security.files.user-selected.read-write</key>
-           <true/>
-       ]]></Entitlements>
-   </macOS>
-   ```
-
-   Add additional sandbox entitlements (such as `com.apple.security.network.client` or `com.apple.security.files.bookmarks.app-scope`) according to the capabilities your app requires.
-
-3. **Include a macOS provisioning profile** (just as on iOS), package the signed `.app` into a `.pkg` using `productbuild` with your `3rd Party Mac Developer Installer` certificate, and upload the `.pkg` to App Store Connect via Apple's **Transporter** app.
+See [Releasing to the Mac App Store](/docs/tutorials/platform/macos/mac-app-store-release) for the full step-by-step walkthrough.
 
 ## Related discussions
 
