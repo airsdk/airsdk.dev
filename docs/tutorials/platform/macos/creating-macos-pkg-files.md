@@ -52,19 +52,33 @@ If Keychain Access reports an incomplete chain or missing issuer, download and i
 
 ## 2. Package the macOS Application Bundle (`.app`)
 
-Build a macOS captive runtime bundle using `adt -package -target bundle`:
+First, build an unsigned macOS captive runtime bundle using `adt -package -target bundle` with a standard PKCS12 (`.p12`) AIR signing certificate (for this initial packaging step, use PKCS12 rather than `KeychainStore`, as `KeychainStore` may not work reliably on the `-package` step):
 
 ```bash
 adt -package \
-    -storetype pkcs12 \
+    -storetype PKCS12 \
     -keystore ../certs/air_cert.p12 \
+    -tsa http://zeitstempel.dfn.de \
     -target bundle \
-    AppName.app \
+    AppName.unsigned.app \
     AppName-app.xml \
-    -extdir ane/ \
     -C bin AppName.swf \
-    -C assets .
+    -C bin assets \
+    -C bin icons \
+    -extdir ane
 ```
+
+*(Omit `-storepass` to enter the keystore password interactively, or pass it securely in CI.)*
+
+:::tip[Encrypting the SWF (optional)]
+If you use AIR's `swfencrypt` tool, run it **after** `adt -package` and **before** signing the `.app` bundle (modifying the SWF after signing invalidates the code signature):
+
+```bash
+"$AIR_HOME/bin/swfencrypt" \
+    -in bin/AppName.swf \
+    -out AppName.unsigned.app/Contents/Resources/AppName.swf
+```
+:::
 
 :::tip[Finding your existing IDE `adt` command]
 If you already package for another platform in an IDE (such as IntelliJ IDEA), you can inspect the exact `adt` arguments it uses by enabling **Enable debug log output** under **AIR SDK Manager > Configuration** (which sets `DebugOut=true` in `~/.airsdk/adt.cfg`), running a build, and checking `~/adt.log`.
@@ -78,42 +92,28 @@ If your app requires specific macOS capabilities or privacy prompts (such as cam
 
 Apple requires all Developer ID macOS apps submitted for notarisation to be signed with **Hardened Runtime** (`--options runtime`) and a secure **timestamp** (`--timestamp`).
 
-You can either let **ADT sign the bundle natively** (simplest on AIR SDK 51.1.2.2+) or **sign manually from the inside out with `codesign`** (useful when you want full control in custom build scripts).
+You can either let **ADT sign the bundle natively** (recommended on AIR SDK 51.1.2.2+) or **sign manually from the inside out with `codesign`** (useful when you want full control in custom build scripts).
 
 ### Option A: Native Signing with ADT (Recommended for AIR 51.1.2.2+)
 
-Modern AIR SDKs (51.1.2.2+ include fixes that avoid attaching app entitlements to nested libraries and handle Keychain certificate lookup cleanly) can sign the `.app` bundle directly against your macOS Keychain via [`adt -sign`](/docs/building/air-developer-tool/commands/sign):
+Modern AIR SDKs (51.1.2.2+ include fixes that avoid attaching app entitlements to nested libraries and handle Keychain certificate lookup cleanly) can sign `AppName.unsigned.app` directly against your macOS Keychain via [`adt -sign`](/docs/building/air-developer-tool/commands/sign):
 
 ```bash
 adt -sign \
     -storetype KeychainStore \
     -alias "Developer ID Application: Your Company (TEAMID)" \
     -target bundle \
-    AppName.app \
-    AppName-signed.app
+    AppName.unsigned.app \
+    AppName.app
+
+rm -rf AppName.unsigned.app
 ```
 
-You can also perform native signing in a single `adt -package` step by repeating the signing options after `-target bundle`:
-
-```bash
-adt -package \
-    -storetype KeychainStore \
-    -alias "Developer ID Application: Your Company (TEAMID)" \
-    -target bundle \
-    -storetype KeychainStore \
-    -alias "Developer ID Application: Your Company (TEAMID)" \
-    AppName.app \
-    AppName-app.xml \
-    -extdir ane/ \
-    -C bin AppName.swf \
-    -C assets .
-```
-
-ADT native signing automatically applies Hardened Runtime with the AIR runtime entitlements and merges any additional entries defined in `<macOS><Entitlements>`.
+ADT native signing copies the bundle to `AppName.app`, applies Hardened Runtime with the AIR runtime entitlements, signs the embedded frameworks, and merges any additional entries defined in `<macOS><Entitlements>`.
 
 ### Option B: Manual Inside-Out Signing with `codesign`
 
-If you prefer to control signing directly (for example, to strip unused legacy files, sign custom helper binaries, or omit unnecessary entitlements):
+If you prefer to control signing directly (for example, to strip unused legacy files, sign custom helper binaries, or omit unnecessary entitlements), rename `AppName.unsigned.app` to `AppName.app` and run the steps below:
 
 #### 1. Clean extended attributes and permissions
 
@@ -198,7 +198,7 @@ Launch `AppName.app` locally to confirm it starts and behaves normally before cr
 
 ## 4. Create and Sign the `.pkg` Installer
 
-Package the signed `.app` bundle into a signed `.pkg` installer using `productbuild` with your **`Developer ID Installer`** certificate:
+Package the signed `AppName.app` bundle into a signed `.pkg` installer using `productbuild` with your **`Developer ID Installer`** certificate:
 
 ```bash
 productbuild \
@@ -206,6 +206,10 @@ productbuild \
     --sign "Developer ID Installer: Your Company (TEAMID)" \
     AppName.pkg
 ```
+
+:::tip[Adding a license agreement screen]
+If you want the macOS Installer wizard to display a license agreement (`.rtf`) or custom installer metadata, see [Appendix: Adding a License Agreement to the Installer](#appendix-adding-a-license-agreement-to-the-installer) at the end of this guide.
+:::
 
 *(If you prefer a drag-to-Applications `.dmg` instead of a wizard-style `.pkg`, create the `.dmg` containing your signed `AppName.app` using `hdiutil`, sign the `.dmg` with your `Developer ID Application` certificate, and follow the same `notarytool` and `stapler` steps below.)*
 
@@ -265,6 +269,54 @@ spctl --assess -vvv --type install AppName.pkg
 ```
 
 `spctl` should report `accepted` with `source=Notarized Developer ID`. Your `.pkg` is now ready for distribution.
+
+---
+
+## Appendix: Adding a License Agreement to the Installer
+
+To show a license agreement (`.rtf`) or custom title and description in the macOS Installer wizard, replace the single `productbuild --component` command in Step 4 with a two-step `pkgbuild` + `productbuild` flow:
+
+1. Create a `config/macdist.xml` distribution file referencing your component package and license file:
+
+   ```xml
+   <?xml version="1.0" encoding="utf-8"?>
+   <installer-gui-script minSpecVersion="1">
+       <title>AppName</title>
+
+       <license file="license.rtf" />
+
+       <options customize="never" />
+       <choices-outline>
+           <line choice="install"/>
+       </choices-outline>
+       <choice id="install" visible="true" title="Install" description="Install AppName">
+           <pkg-ref id="AppName-component.pkg">AppName-component.pkg</pkg-ref>
+       </choice>
+   </installer-gui-script>
+   ```
+
+2. Build the signed component `.pkg` with `pkgbuild` and wrap it into the final distribution `.pkg` with `productbuild`:
+
+   ```bash
+   # 1. Build the signed component package
+   pkgbuild \
+       --sign "Developer ID Installer: Your Company (TEAMID)" \
+       --component AppName.app \
+       --install-location /Applications \
+       AppName-component.pkg
+
+   # 2. Wrap into the final distribution installer with your license file
+   productbuild \
+       --sign "Developer ID Installer: Your Company (TEAMID)" \
+       --package-path . \
+       --distribution config/macdist.xml \
+       --resources . \
+       AppName.pkg
+
+   rm -f AppName-component.pkg
+   ```
+
+Then notarise and staple `AppName.pkg` using Step 5 as usual.
 
 ---
 
