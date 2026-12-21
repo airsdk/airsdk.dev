@@ -59,7 +59,7 @@ You can check the AIR runtime version of any packaged `.apk` or `.aab` in three 
 1. **Inspect `libCore.so` (no device needed)**: Unzip the `.apk` or `.aab`, locate `libCore.so` (under `lib/arm64-v8a/` in an APK, or `base/lib/arm64-v8a/` in an AAB), and run:
 
    ```bash
-   grep -ao '[0-9][0-9]\.[0-9]\.[0-9]\.[0-9]' libCore.so
+   grep -Eao '[0-9]{2}\.[0-9]+\.[0-9]+\.[0-9]+' libCore.so
    ```
 
 2. **Check `adb logcat` on launch**: Install and launch the app with USB debugging connected; AIR logs its version and ABI at startup:

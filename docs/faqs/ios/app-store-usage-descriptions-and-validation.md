@@ -148,10 +148,10 @@ When folders created on macOS are copied to Windows and packaged into an ANE or 
 ### Solution
 
 1. Search your project and ANE build directories for hidden `.DS_Store` and `._*` files and delete them before packaging.
-2. On macOS, you can inspect the signature of an extracted `.ipa` to pinpoint broken files or embedded frameworks:
+2. On macOS, you can verify the signature of an extracted `.ipa` (including nested frameworks and sealed resources) to pinpoint broken files:
 
    ```bash
-   codesign -d -vvv Payload/YourApp.app
+   codesign --verify --deep --strict --verbose=2 Payload/YourApp.app
    ```
 
 ## Related discussions

@@ -40,8 +40,17 @@ By default, iOS AIR applications run full-screen and iPadOS displays `"Split Scr
 
 To enable iPad Split View and Slide Over:
 
-1. Add `<multitasking>true</multitasking>` inside the `<iPhone>` element of your application descriptor.
-2. Ensure your app supports all orientations (`<autoOrients>true</autoOrients>` and `<aspectRatio>any</aspectRatio>` in `<initialWindow>`) and uses a Launch Storyboard (`LaunchScreen.storyboardc` with `UILaunchStoryboardName` in `<InfoAdditions>`), both of which Apple requires for iPad multitasking.
+1. Add `<multitasking>true</multitasking>`, `<launchScreen>`, and `<assetsCar>` inside the `<iPhone>` element of your application descriptor:
+
+   ```xml
+   <iPhone>
+       <launchScreen>LaunchScreen.storyboardc</launchScreen>
+       <assetsCar>Assets.car</assetsCar>
+       <multitasking>true</multitasking>
+   </iPhone>
+   ```
+
+2. Ensure your app supports all orientations (`<autoOrients>true</autoOrients>` and `<aspectRatio>any</aspectRatio>` in `<initialWindow>`), packages `LaunchScreen.storyboardc` and `Assets.car` at the bundle root, and sets `UILaunchStoryboardName` in `<InfoAdditions>`, all of which Apple and ADT require for iPad multitasking.
 3. Listen for `Event.RESIZE` on `stage` and adapt your layout dynamically to `stage.stageWidth`, `stage.stageHeight`, and `Screen.mainScreen.safeArea`.
 
 ## Preserving `EncryptedLocalStore` data across iOS app updates

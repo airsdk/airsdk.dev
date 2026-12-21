@@ -16,8 +16,8 @@ If your iOS app installs cleanly but crashes after roughly a second with a packa
 
 - **Check your licence status first**: Run `adt -license` in a terminal to confirm whether your commercial licence is active. If it expired, renew it and ensure the new `adt.lic` is installed (see the licence precedence note below).
 - **Regenerate `Assets.car` with the AIR assets included**:
-  - **Recommended**: Use [AIR-ImageScripts](https://github.com/distriqt/AIR-ImageScripts) (which also provides a GitHub Action if you do not have a Mac) to compile both your app icons and the required AIR assets into `Assets.car`.
-  - **Manually with Xcode**: Open your Xcode project's `Assets.xcassets`, drag the `air_splash.imageset` folder from `<AIR_SDK>/lib/aot/res` into the asset catalogue alongside `AppIcon`, then compile `Assets.car` with `xcrun actool`.
+  - **Recommended**: Use [AIR-ImageScripts](https://github.com/distriqt/AIR-ImageScripts) (which also provides a GitHub Action if you do not have a Mac) to compile both your app icons and the required AIR assets into `Assets.car`. By default it generates the AIR 51.5+ format (`air_splash.imageset`); if you are building with an earlier AIR SDK (pre-51.5), pass `--asset-version legacy` so it includes `splash_landscape.imageset` and `splash_portrait.imageset` instead.
+  - **Manually with Xcode**: Open your Xcode project's `Assets.xcassets`, drag the splash imageset(s) from `<AIR_SDK>/lib/aot/res` into the asset catalogue alongside `AppIcon` (`air_splash.imageset` for AIR 51.5+, or `splash_landscape.imageset` and `splash_portrait.imageset` for earlier SDKs), then compile `Assets.car` with `xcrun actool`.
 
 ## App Store Connect says "Add a 1024x1024 App Icon in Asset Catalog" or `ITMS-90023`
 
