@@ -513,3 +513,12 @@ When an IPA fails to package, install, or pass App Store validation, start by en
 2. Re-run the packaging step.
 3. Open `~/adt.log` (check the `ld64 command line:` and signing messages).
 
+For solutions to common issues, see the dedicated iOS troubleshooting guides:
+
+- [iOS Code Signing, Provisioning Profiles, and Device Installation](/docs/faqs/ios/signing-provisioning-and-device-installation): Covers certificate issuer errors (such as APNS vs. signing certificates), `ApplicationVerificationFailed` (`0xe8008015`), silent IntelliJ build exits, and wireless IPA installation.
+- [Xcode SDK Paths, Linker Errors, and Windows iOS Builds](/docs/faqs/ios/xcode-sdk-paths-and-linker-errors): Covers broken SDK paths after Xcode updates, `iPhoneSimulator` path mistakes, `ld64` linker errors, and Windows symlink/Swift ANE issues.
+- [App Store Usage Descriptions and Submission Validation](/docs/faqs/ios/app-store-usage-descriptions-and-validation): Covers App Store rejections for placeholder privacy purpose strings, `MinimumOSVersion` (`ITMS-90068`), and invalid signatures (`90035`) from hidden macOS files.
+- [iOS Assets.car and Launch Screens](/docs/faqs/ios/assets-car-and-launch-screens): Covers `Assets.car` packaging crashes, missing 1024x1024 App Store icons (`ITMS-90023`), custom launch screen issues, and deprecated `Default-*.png` hangs.
+- [Packaging on Windows](/docs/tutorials/platform/ios/windows-packaging): Covers copying an `iPhoneOSXX.X.sdk` folder from macOS and configuring the Windows LLVM toolchain for iOS builds.
+
+If your issue is not listed above, search or open a discussion in [airsdk/Adobe-Runtime-Support](https://github.com/airsdk/Adobe-Runtime-Support).

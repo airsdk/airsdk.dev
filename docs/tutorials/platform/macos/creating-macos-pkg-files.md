@@ -1,180 +1,327 @@
 ---
 title: Creating macOS PKG installers
+sidebar_position: 1
+description: Step-by-step guide to creating, signing, notarising, and stapling a macOS .pkg installer for an AIR application distributed outside the Mac App Store.
 ---
 
-:::info
-This tutorial guides you through creating, signing and notarizing a PKG file that can be used to distribute and install your application for macOS, outside of the App Store.
-Put together by [Ender22](https://github.com/Ender22) (see the [original thread on github](https://github.com/airsdk/Adobe-Runtime-Support/discussions/2088#discussioncomment-3622583))
+This tutorial walks through packaging a desktop macOS AIR application as a `.app` bundle, signing it with **Developer ID** certificates, building a signed `.pkg` installer, and notarising it with Apple's `xcrun notarytool` for distribution outside the Mac App Store.
+
+:::info[Releasing to the Mac App Store or TestFlight?]
+Mac App Store and macOS TestFlight releases use different certificates (`Apple Distribution` / `Mac Installer Distribution`), App Sandbox entitlements, and an embedded `.provisionprofile` without `notarytool`. See [Releasing to the Mac App Store](/docs/tutorials/platform/macos/mac-app-store-release) instead.
 :::
 
-:::note
-Important: For distributing application on macOS, you now have just two options:
-  * Deployment on the App Store - for which you need an App Store certificate
-  * Manual deployment outside of this - for which you need a Developer ID certificate
+---
 
-You'll need an Apple developer account in order to obtain these certificates and to complete this process.
+## 1. Prepare Certificates in Keychain Access
 
-It also assumes you already have a working publishing process for iOS and that you use IntelliJ on your Mac PC (although the steps can likely help anyone looking to take their air app to the Mac audience)
+To distribute outside the Mac App Store without Gatekeeper blocking your app, you need an active [Apple Developer Program](https://developer.apple.com/programs/) membership and two certificates installed in your macOS **login** Keychain:
+
+- **`Developer ID Application`**: Signs your `.app` bundle and its embedded frameworks.
+- **`Developer ID Installer`**: Signs the `.pkg` installer created by `productbuild`.
+
+### Create and install both certificates
+
+1. Open **Keychain Access** on your Mac and generate a Certificate Signing Request via **Keychain Access > Certificate Assistant > Request a Certificate From a Certificate Authority...** (select **Saved to disk**).
+2. In the [Apple Developer Portal](https://developer.apple.com/account/resources/certificates/list), go to **Certificates, Identifiers & Profiles > Certificates** and click **`+`**.
+3. Create a **Developer ID Application** certificate using your CSR, download the `.cer` file, and double-click it to install into your **login** keychain.
+4. Repeat the process to create and install a **Developer ID Installer** certificate into your **login** keychain.
+
+:::warning[Avoid duplicate certificates across keychains]
+Install your signing certificates in your **login** keychain only. Installing the same certificate into both the `login` and `System` keychains can cause `codesign` and `productbuild` to fail with an ambiguous identity error. Also avoid editing the certificate's trust settings to **Always Trust** (leave trust at **Use System Defaults**).
 :::
 
-### Prepare your Mac for code signing
+### Verify your signing identities and certificate chain
 
-#### Create and install your 'Developer ID Application' certificate
+Run the following command in Terminal to confirm macOS sees both certificates as valid code-signing identities:
 
-Start by logging into your developer.apple.com account. Proceed to the certificate section and create a new 'Developer ID Application' certificate. Choose the G2 Sub-CA (Xcode 11.4.1 or later) option. If you don't have a 'Certificate Signing Request' follow [this apple guide](https://help.apple.com/developer-account/#/devbfa00fef7) to create one.
-
-Save your new 'Developer ID Application' certificate to your machine.
-
-I found it best to install all my certificates on both my 'System' and 'login' parts of the keychain. To do this open keychain and click the System tab, then double-click your certificate to install it. You'll see the new certificate appear in the list. Next, do the same thing but from the login tab.
-
-#### Prepare the other certificates in the chain
-In Keychain, right-click on your new 'Developer ID Application' certificate and press 'Get Info'. Look at the Common Name in the Issuer Name section for me it's "Developer ID Certificate Authority" with the "G2" organizational unit. Proceed to https://www.apple.com/certificateauthority/ and under "Apple Intermediate Certificates" find the matching certificate i.e. "Developer ID - G2 (Expiring 09/17/2031 00:00:00 UTC)". Download and install this certificate again to the System and Login parts of your keychain.
-
-Repeat the process again this time clicking on your new "Developer ID Certificate Authority" certificate. For this one, my Issuer name is "Apple Root CA" So I went back to the certificate authority and then downloaded and installed that certificate: "Apple Root CA - G2 Root"
-
-That is likely enough, but I also downloaded and installed the "Apple Inc. Root" certificate just in case.
-
-#### Test if you now have a complete certificate signing chain
-
-Click on each of your new certificates in Keychain and ensure they all say "This certificate is valid". Next, we will try to sign a file to see if it works.
-
-First, copy your adl application into a folder so we have something to sign with the following:
-```
-cp /path/to/AIR/SDK/bin/adl .
-```
-Next, try signing it. I recommend using your full certificate name, in my case, I'll pretend my company's name is ECorp:
-```
-codesign -f -s "Developer ID Application: ECorp (XXXXXXXX)" adl
-```
-You should see a message: `replacing existing signature`
-You can see the result with the following:
-```
-codesign -dvvv adl
+```bash
+security find-identity -v -p codesigning
+security find-identity -v -p basic | grep "Developer ID Installer"
 ```
 
-If the signing doesn't work then there is something wrong with the chain of certificates installed and you should ensure you installed all of the correct ones. Reinstalling them can help and make sure you don't edit them and press 'Always Allow' as apparently, that causes issues.
+You should see entries similar to:
 
-
-### Figure out your app bundle command
-
-#### Start with your iOS command.
-
-We will need to create our bundle using the command line rather than IntelliJ.
-If you are like me and find the subtleties of the command line difficult it can help to start from your existing working command line that you use for iOS packaging.
-You can find the command line IntelliJ uses by setting up the `DebugOut` configuration value in the AIR SDK `adt.cfg` file.
-Then build your app like normal and look in the newly created `~/adt.log` file to see what command line had been passed to ADT.
-
-#### Update the command to build a bundle
-
-Next, update the command so that it creates a macOS application bundle (`.app` folder). My final command looked like:
-```
-/path/to/adt -package -storetype KeychainStore -alias "Developer ID Application: ECorp(XXXXXXXXX)" -target bundle /path/to/bundle/you/want/to/create /path/to/your/application.xml -extdir /path/to/anes/if/you/use/them -C /path/to/your/swf ECorp.swf -C /path/to/your/assets . -C /path/to/your/icons . -C /path/to/your/launch/images
+```text
+"Developer ID Application: Your Company (TEAMID)"
+"Developer ID Installer: Your Company (TEAMID)"
 ```
 
-Run the command and if all goes well you'll have a new bundle.app file. This file won't work yet as it is only partially signed.
+If Keychain Access reports an incomplete chain or missing issuer, download and install the **Developer ID - G2** intermediate certificate from [Apple PKI](https://www.apple.com/certificateauthority/) into your **login** keychain.
 
-#### Create an entitlements file
+---
 
-In order to fully sign this, we'll need to sign it with an entitlements file. Create a file called `app.entitlements` in the same directory as your swf with the following contents:
+## 2. Package the macOS Application Bundle (`.app`)
+
+First, build an unsigned macOS captive runtime bundle using `adt -package -target bundle` with a standard PKCS12 (`.p12`) AIR signing certificate (for this initial packaging step, use PKCS12 rather than `KeychainStore`, as `KeychainStore` may not work reliably on the `-package` step):
+
+```bash
+adt -package \
+    -storetype PKCS12 \
+    -keystore ../certs/air_cert.p12 \
+    -tsa http://zeitstempel.dfn.de \
+    -target bundle \
+    AppName.unsigned.app \
+    AppName-app.xml \
+    -C bin AppName.swf \
+    -C bin assets \
+    -C bin icons \
+    -extdir ane
 ```
+
+*(Omit `-storepass` to enter the keystore password interactively, or pass it securely in CI.)*
+
+:::tip[Encrypting the SWF (optional)]
+If you use AIR's `swfencrypt` tool, run it **after** `adt -package` and **before** signing the `.app` bundle (modifying the SWF after signing invalidates the code signature):
+
+```bash
+"$AIR_HOME/bin/swfencrypt" \
+    -in bin/AppName.swf \
+    -out AppName.unsigned.app/Contents/Resources/AppName.swf
+```
+:::
+
+:::tip[Finding your existing IDE `adt` command]
+If you already package for another platform in an IDE (such as IntelliJ IDEA), you can inspect the exact `adt` arguments it uses by enabling **Enable debug log output** under **AIR SDK Manager > Configuration** (which sets `DebugOut=true` in `~/.airsdk/adt.cfg`), running a build, and checking `~/adt.log`.
+:::
+
+If your app requires specific macOS capabilities or privacy prompts (such as camera or microphone access), add your keys under [`<macOS>`](/docs/building/application-descriptor-files/elements/macOS) (`<InfoAdditions>` and `<Entitlements>`) in your application descriptor before packaging.
+
+---
+
+## 3. Sign the `.app` Bundle
+
+Apple requires all Developer ID macOS apps submitted for notarisation to be signed with **Hardened Runtime** (`--options runtime`) and a secure **timestamp** (`--timestamp`).
+
+You can either let **ADT sign the bundle natively** (recommended on AIR SDK 51.1.2.2+) or **sign manually from the inside out with `codesign`** (useful when you want full control in custom build scripts).
+
+### Option A: Native Signing with ADT (Recommended for AIR 51.1.2.2+)
+
+Modern AIR SDKs (51.1.2.2+ include fixes that avoid attaching app entitlements to nested libraries and handle Keychain certificate lookup cleanly) can sign `AppName.unsigned.app` directly against your macOS Keychain via [`adt -sign`](/docs/building/air-developer-tool/commands/sign):
+
+```bash
+adt -sign \
+    -storetype KeychainStore \
+    -alias "Developer ID Application: Your Company (TEAMID)" \
+    -target bundle \
+    AppName.unsigned.app \
+    AppName.app
+
+rm -rf AppName.unsigned.app
+```
+
+ADT native signing copies the bundle to `AppName.app`, applies Hardened Runtime with the AIR runtime entitlements, signs the embedded frameworks, and merges any additional entries defined in `<macOS><Entitlements>`.
+
+### Option B: Manual Inside-Out Signing with `codesign`
+
+If you prefer to control signing directly (for example, to strip unused legacy files, sign custom helper binaries, or omit unnecessary entitlements), rename `AppName.unsigned.app` to `AppName.app` and run the steps below:
+
+#### 1. Clean extended attributes and permissions
+
+AIR outputs some read-only files inside the bundle, and macOS extended attributes (such as quarantine metadata) can cause `codesign` to fail:
+
+```bash
+xattr -cr AppName.app
+chmod -R u+rwX AppName.app
+```
+
+#### 2. Create `app.entitlements`
+
+Because Developer ID notarisation requires **Hardened Runtime** (`--options runtime`), create an `app.entitlements` file with the Hardened Runtime exceptions required by the AIR runtime:
+
+```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
-        <key>com.apple.security.cs.allow-dyld-environment-variables</key>
-        <true/>
-        <key>com.apple.security.cs.allow-jit</key>
-        <true/>
-        <key>com.apple.security.cs.allow-unsigned-executable-memory</key>
-        <true/>
-        <key>com.apple.security.cs.disable-library-validation</key>
-        <true/>
+    <key>com.apple.security.cs.allow-dyld-environment-variables</key>
+    <true/>
+    <key>com.apple.security.cs.allow-jit</key>
+    <true/>
+    <key>com.apple.security.cs.allow-unsigned-executable-memory</key>
+    <true/>
 </dict>
 </plist>
 ```
 
-#### Sign your bundle
-
-Now sign your bundle again with the entitlements and these specific options.
-codesign --entitlements /path/to/app.entitlements -s "Developer ID Application: ECorp (XXXXXXX)" -f -o runtime --strict --timestamp -v /path/to/your/bundle.app
-
-#### Sign your ANEs
-
-Any ANEs will need to be signed. For now, you could skip this step until Apple rejects your notarization process and then come back to it once you know which ANEs aren't yet signed. Once you know which ones, you'll sign their framework folder as follows:
-```
-codesign -f --options runtime -s "Developer ID Application: ECorp (XXXXXXXXX)" "/path/to/bundle.app/Contents/Resources/META-INF/AIR/extensions/extension-name/META-INF/ANE/MacOS-x86-64/ExtName.framework"
-```
-Repeat for each ANE that needs to be signed. Note you may also need to sign other components (`.dylib` files if present) - notarization reports will give this information.
-
-#### Sign the main binary file
-
-After signing the ANEs you'll need to sign the main application bundle files (which gives a final signature to the executable located in the Contents/MacOS folder of your bundle). Here's my command for this:
-```
-codesign --entitlements /path/to/app.entitlements -f --options runtime --strict --timestamp -v -s "Developer ID Application: ECorp (XXXXXXXXX)" "/path/to/bundle.app"
-```
-
-:::note
-It should be possible to request the ADL tool to do "native signing" of the bundle, which eliminates the need for the entitlements and these manual signing steps.
-To do this you need to repeat the signing options after the `-target bundle` command.
-Note that the certificate alias you're using must be present and valid in your Keychain tool with the exact same name, and you will likely get a request to authorise ADL to access your keychain for this process.
-```
-/path/to/adt -package -storetype KeychainStore -alias "Developer ID Application: ECorp(XXXXXXXXX)" -target bundle -storetype KeychainStore -alias "Developer ID Application: ECorp(XXXXXXXXX)" /path/to/bundle/you/want/to/create /path/to/your/application.xml -extdir /path/to/anes/if/you/use/them -C /path/to/your/swf ECorp.swf -C /path/to/your/assets . -C /path/to/your/icons . -C /path/to/your/launch/images
-```
-This option will also incorporate any entitlements that are listed in the application descriptor file under the `<macOS><Entitlements>` block.
+:::note[Entitlements hygiene]
+- When every bundled framework (including `Adobe AIR.framework` and all ANE frameworks) is signed with your own Team ID, `com.apple.security.cs.disable-library-validation` is generally not required and can be omitted. Only add it if your app must load third-party plugins signed by another team.
+- If your app accesses the camera or microphone under Hardened Runtime, also add `<key>com.apple.security.device.camera</key><true/>` and/or `<key>com.apple.security.device.audio-input</key><true/>` (along with the matching `NSCameraUsageDescription` / `NSMicrophoneUsageDescription` keys in `<macOS><InfoAdditions>`).
 :::
 
-The output of this stage should be a suitably signed application bundle folder. It is worth checking that this will run properly at this stage: if something has gone wrong with signing and/or entitlements, this is the time to put this right.
+#### 3. Sign inside-out in a single pass
 
+Sign nested binaries and frameworks from the inside out, always including `--options runtime` and `--timestamp`. Do **not** pass `--deep` when signing (it has been deprecated by Apple since macOS 13.0 and stamps app-level entitlements onto nested frameworks).
 
-### Create your .pkg file
+Modern AIR SDKs (50.2.3.6+) place `Adobe AIR.framework` and macOS ANE frameworks inside `Contents/Frameworks/` (older AIR SDKs placed ANE frameworks under `Contents/Resources/META-INF/AIR/extensions/<extension-name>/META-INF/ANE/MacOS-x86-64/`).
 
-Assuming you want to distribute via a .pkg file you can create one as follows. Apparently, you can also create .dmg files that can contain your application, or just zip your bundle, but this results in a file that your users
-can launch and results in a wizard-style installer.
+```bash
+CERT="Developer ID Application: Your Company (TEAMID)"
+AIR="AppName.app/Contents/Frameworks/Adobe AIR.framework"
 
-#### Get a Developer ID Installer certificate.
+# 1. Sign innermost executables inside Adobe AIR.framework, then the framework itself
+for BIN in \
+  "$AIR/Versions/1.0/Adobe AIR_64 Helper" \
+  "$AIR/Versions/1.0/Adobe AIR_64" \
+  "$AIR/Versions/1.0/Adobe AIR"; do
+  [ -e "$BIN" ] && codesign -f --options runtime --timestamp -s "$CERT" "$BIN"
+done
+codesign -f --options runtime --timestamp -s "$CERT" "$AIR"
 
-Head back to developer.apple.com and create a new certificate. This time it will be of the 'Developer ID Installer' type. Make sure you install it into your System and Login keychains again.
+# 2. Sign each ANE framework (sign any nested .dylib or helper binaries before their framework)
+for FW in AppName.app/Contents/Frameworks/*.framework; do
+  [ "$(basename "$FW")" = "Adobe AIR.framework" ] && continue
+  codesign -f --options runtime --timestamp -s "$CERT" "$FW"
+done
 
-#### Pkg command
-
-Now run the following command taking note that we are using the installer certificate this time:
+# 3. Sign the main .app bundle last with your entitlements (WITHOUT --deep)
+codesign -f --options runtime --strict --timestamp --entitlements app.entitlements -s "$CERT" AppName.app
 ```
-productbuild --sign "Developer ID Installer: ECorp (XXXXXXX)" --component "/path/to/bundle.app" /Applications "/path/to/pkg/to/create/eCorp.pkg" 
+
+### Verify the Signed `.app` Bundle
+
+Before building the installer, verify the signature, entitlements, and local execution of `AppName.app`:
+
+```bash
+# Verify the bundle signature (--deep is valid for --verify)
+codesign --verify --deep --strict --verbose=2 AppName.app
+
+# Inspect app entitlements
+codesign -d --entitlements - --xml AppName.app
+
+# Confirm nested frameworks do not carry app-level entitlements (output should be empty)
+codesign -d --entitlements - --xml "AppName.app/Contents/Frameworks/Adobe AIR.framework"
 ```
 
+Launch `AppName.app` locally to confirm it starts and behaves normally before creating the installer.
 
-### Notarize your .pkg file
+---
 
-If you don't notarize your app users may be unable to install it. As a first step, you'll need to have (or create) an app-specific password for your apple account. This can be done at https://appleid.apple.com a quick google should help if you need it.
+## 4. Create and Sign the `.pkg` Installer
 
-Now we'll upload our pkg file to Apple's notarization service with the following:
+Package the signed `AppName.app` bundle into a signed `.pkg` installer using `productbuild` with your **`Developer ID Installer`** certificate:
+
+```bash
+productbuild \
+    --component AppName.app /Applications \
+    --sign "Developer ID Installer: Your Company (TEAMID)" \
+    AppName.pkg
 ```
-xcrun altool -type osx --notarize-app --primary-bundle-id "com.your.bundle.identifier" --username "your.apple.id@gmail.com" --password "your-app-specific-password" --file "/path/to/pkg/eCorp.pkg"
+
+:::tip[Adding a license agreement screen]
+If you want the macOS Installer wizard to display a license agreement (`.rtf`) or custom installer metadata, see [Appendix: Adding a License Agreement to the Installer](#appendix-adding-a-license-agreement-to-the-installer) at the end of this guide.
+:::
+
+*(If you prefer a drag-to-Applications `.dmg` instead of a wizard-style `.pkg`, create the `.dmg` containing your signed `AppName.app` using `hdiutil`, sign the `.dmg` with your `Developer ID Application` certificate, and follow the same `notarytool` and `stapler` steps below.)*
+
+---
+
+## 5. Notarise and Staple the `.pkg`
+
+Apple requires all Developer ID software distributed outside the Mac App Store to be notarised. Apple retired `xcrun altool --notarize-app`, so notarisation must use **`xcrun notarytool`**.
+
+### 1. Store credentials once in Keychain
+
+You can authenticate with either an **Apple ID + app-specific password** (created at [account.apple.com](https://account.apple.com)) or an **App Store Connect API key** (recommended for CI):
+
+```bash
+# Option 1: Apple ID + app-specific password
+xcrun notarytool store-credentials "NOTARY_PROFILE" \
+    --apple-id "you@example.com" \
+    --team-id "YOUR_TEAM_ID" \
+    --password "your-app-specific-password"
+
+# Option 2: App Store Connect API key (recommended for CI)
+xcrun notarytool store-credentials "NOTARY_PROFILE" \
+    --key ~/.appstoreconnect/private_keys/AuthKey_YOUR_KEY_ID.p8 \
+    --key-id "YOUR_KEY_ID" \
+    --issuer "YOUR_ISSUER_UUID"
 ```
 
-Nothing will happen for a while as the file is uploaded, eventually, you should get an upload success message. You'll be given a reference string, copy this.
-Wait 5-10 minutes then check your email for your rejection email. Apple will say your app wasn't notarized. To find out why we'll need to run the following:
+### 2. Submit the `.pkg` and wait for Apple's result
+
+```bash
+xcrun notarytool submit AppName.pkg \
+    --keychain-profile "NOTARY_PROFILE" \
+    --wait
 ```
-xcrun altool --notarization-info your-ref-string -u "your.apple.id@gmail.com" --password "your-app-specific-password"
+
+If notarisation returns **`Invalid`**, inspect the detailed log using the submission ID printed above:
+
+```bash
+xcrun notarytool log <SUBMISSION_ID> --keychain-profile "NOTARY_PROFILE"
 ```
-You'll get a response back with a URL for a log file. Throw that into your web browser and you'll see a file explaining your rejection reason. i.e. one of your ANEs wasn't signed. Go back to step 2.5, sign the ANEs and then repeat all subsequent steps and try again.
 
-Hopefully, on your next try, you'll get a notarization success email instead.
+The log pinpoints the exact binary, ANE framework, or `.dylib` that failed signature, timestamp, or Hardened Runtime checks. Fix any flagged items, re-sign the `.app`, rebuild the `.pkg`, and submit again.
 
-#### Staple your notarization to your pkg file
+### 3. Staple the notarisation ticket and verify Gatekeeper
 
-In order for your app not to require an internet connection to check its notarization status, you should staple the notarization to it. This can be done with:
+Once notarisation returns **`Accepted`**, staple the ticket to your `.pkg` so macOS Gatekeeper can verify it offline:
+
+```bash
+xcrun stapler staple -v AppName.pkg
 ```
-xcrun stapler staple -v "/path/to/your/pkg/ECorp.pkg"
+
+Run a final validation check to confirm both the stapled ticket and Gatekeeper assessment pass:
+
+```bash
+xcrun stapler validate AppName.pkg
+spctl --assess -vvv --type install AppName.pkg
 ```
-You should get a success message and congrats your pkg is ready for distribution.
 
+`spctl` should report `accepted` with `source=Notarized Developer ID`. Your `.pkg` is now ready for distribution.
 
-### Useful links
+---
 
-The following 2 guides helped me when I got stuck. They have a lot of details but don't quite follow the process that worked for me. Hopefully, they can help if you run into issues.
+## Appendix: Adding a License Agreement to the Installer
 
-https://www.molleindustria.org/blog/notarizing-your-flashair-applications-for-macos/
+To show a license agreement (`.rtf`) or custom title and description in the macOS Installer wizard, replace the single `productbuild --component` command in Step 4 with a two-step `pkgbuild` + `productbuild` flow:
 
-https://lessons.livecode.com/m/4071/l/1122100-codesigning-and-notarizing-your-lc-standalone-for-distribution-outside-the-mac-appstore#addendum-2-the-asc-provider
+1. Create a `config/macdist.xml` distribution file referencing your component package and license file:
 
+   ```xml
+   <?xml version="1.0" encoding="utf-8"?>
+   <installer-gui-script minSpecVersion="1">
+       <title>AppName</title>
+
+       <license file="license.rtf" />
+
+       <options customize="never" />
+       <choices-outline>
+           <line choice="install"/>
+       </choices-outline>
+       <choice id="install" visible="true" title="Install" description="Install AppName">
+           <pkg-ref id="AppName-component.pkg">AppName-component.pkg</pkg-ref>
+       </choice>
+   </installer-gui-script>
+   ```
+
+2. Build the signed component `.pkg` with `pkgbuild` and wrap it into the final distribution `.pkg` with `productbuild`:
+
+   ```bash
+   # 1. Build the signed component package
+   pkgbuild \
+       --sign "Developer ID Installer: Your Company (TEAMID)" \
+       --component AppName.app \
+       --install-location /Applications \
+       AppName-component.pkg
+
+   # 2. Wrap into the final distribution installer with your license file
+   productbuild \
+       --sign "Developer ID Installer: Your Company (TEAMID)" \
+       --package-path . \
+       --distribution config/macdist.xml \
+       --resources . \
+       AppName.pkg
+
+   rm -f AppName-component.pkg
+   ```
+
+Then notarise and staple `AppName.pkg` using Step 5 as usual.
+
+---
+
+## Related Guides
+
+- [Releasing to the Mac App Store](/docs/tutorials/platform/macos/mac-app-store-release)
+- [macOS Signing, Notarisation, and Mac App Store Distribution FAQ](/docs/faqs/macos/signing-notarisation-and-mac-app-store)
+- [Apple: Notarizing macOS Software Before Distribution](https://developer.apple.com/documentation/security/notarizing-macos-software-before-distribution)
