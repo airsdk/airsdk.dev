@@ -1,6 +1,5 @@
 import React, { Component } from 'react';
 import { Octokit } from 'octokit';
-import Platform from 'react-platform-js';
 
 /**
  * Redirects the user to the appropriate AIR SDK Manager download based on platform and architecture.
@@ -137,18 +136,36 @@ class RedirectToDownloadAIRSDKManager extends Component<{
   }
 
   detectOS = () => {
-    const os = Platform.OS.toLowerCase();
-    if (os) {
-      if (os.includes('mac')) {
-        return 'macos';
-      } else if (os.includes('win')) {
-        return 'windows';
-      } else if (os.includes('linux') || os.includes('nix')) {
-        return 'linux';
-      }
+    if (typeof window === 'undefined') return '';
+    const userAgent = navigator.userAgent.toLowerCase();
+    const platform = (navigator.platform || '').toLowerCase();
+    if (
+      userAgent.includes('android') ||
+      userAgent.includes('iphone') ||
+      userAgent.includes('ipad') ||
+      userAgent.includes('ipod')
+    ) {
+      return '';
     }
-    return "";
-  }
+    if (
+      platform.includes('mac') ||
+      userAgent.includes('macintosh') ||
+      userAgent.includes('mac os x')
+    ) {
+      return 'macos';
+    }
+    if (platform.includes('win') || userAgent.includes('windows')) {
+      return 'windows';
+    }
+    if (
+      platform.includes('linux') ||
+      platform.includes('nix') ||
+      userAgent.includes('linux')
+    ) {
+      return 'linux';
+    }
+    return '';
+  };
 
   getExtForPlatform = (platform = this.state.platform) => {
     switch (platform) {

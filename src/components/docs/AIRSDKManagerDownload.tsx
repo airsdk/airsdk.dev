@@ -1,7 +1,6 @@
 import React, { Component } from 'react';
 import styles from './AIRSDKDownload.module.css';
 import { Octokit } from 'octokit';
-import Platform from 'react-platform-js';
 import DownloadButton from './DownloadButton';
 
 class AIRSDKManagerDownload extends Component<{ platform?: string }> {
@@ -88,20 +87,6 @@ class AIRSDKManagerDownload extends Component<{ platform?: string }> {
       }
     }
     return 'amd64';
-  }
-
-  detectOS = () => {
-    const os = Platform.OS.toLowerCase();
-    if (os) {
-      if (os.includes('mac')) {
-        return 'macos';
-      } else if (os.includes('win')) {
-        return 'windows';
-      } else if (os.includes('linux') || os.includes('nix')) {
-        return 'linux';
-      }
-    }
-    return "";
   }
 
   getExtForPlatform = () => {
