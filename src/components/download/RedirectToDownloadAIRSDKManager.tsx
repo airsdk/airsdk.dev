@@ -143,7 +143,8 @@ class RedirectToDownloadAIRSDKManager extends Component<{
       userAgent.includes('android') ||
       userAgent.includes('iphone') ||
       userAgent.includes('ipad') ||
-      userAgent.includes('ipod')
+      userAgent.includes('ipod') ||
+      /\bcros\b/.test(userAgent)
     ) {
       return '';
     }
