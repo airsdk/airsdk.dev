@@ -24,8 +24,7 @@
     "prism-react-renderer": "^2.4.1",
     "prismjs": "^1.30.0",
     "react": "^19.3.1",
-    "react-dom": "^19.3.1",
-    "react-platform-js": "^0.0.1"
+    "react-dom": "^19.3.1"
   },
   "browserslist": {
     "production": [
@@ -55,6 +54,7 @@
     "sharp": "^0.35.6",
     "sockjs": {
       "uuid": "^14.0.0"
-    }
+    },
+    "websocket-driver": "^0.8.3"
   }
 }
