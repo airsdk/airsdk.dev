@@ -144,7 +144,8 @@ class RedirectToDownloadAIRSDKManager extends Component<{
       userAgent.includes('iphone') ||
       userAgent.includes('ipad') ||
       userAgent.includes('ipod') ||
-      /\bcros\b/.test(userAgent)
+      /\bcros\b/.test(userAgent) ||
+      (platform === 'macintel' && (navigator.maxTouchPoints || 0) > 1)
     ) {
       return '';
     }
